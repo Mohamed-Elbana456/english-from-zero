@@ -190,6 +190,7 @@ li{margin:.2rem 0}
   <nav class="nav" id="nav">
     <a href="#/" data-r="home">الرئيسية</a>
     <a href="#/zero" data-r="zero">من الصفر</a>
+    <a href="#/grammar" data-r="gram">قواعد من الصفر</a>
     <a href="#/cur" data-r="cur">المنهج</a>
     <a href="#/sentences" data-r="sent">مسار الجملة</a>
     <a href="#/write" data-r="write">صحّح كتابتك</a>
@@ -766,6 +767,262 @@ const ZERO = [
 ];
 
 ;
+/* ==== gram.js ==== */
+/* قواعد من الصفر — سلّم مرتب من تحت لفوق.
+   كل درجة: شرح قصير بالعربي + أمثلة + جدول + أسئلة بتشرح سبب الخطأ + كتابة بتتصحح بسبب الخطأ.
+   الترتيب مقصود: كل درجة بتعتمد على اللي قبلها بس. */
+
+const GRAM=[
+{
+ id:'g1', title:'الضمائر وفعل to be', sub:'I am / you are / he is — أول حاجة تتبني عليها كل جملة.',
+ goal:'تعرف ضمائر الفاعل، وتختار am / is / are الصح، وتنفي وتختصر.',
+ why:'كل جملة إنجليزي ليها فاعل وفعل. أول فعل تتعلمه هو to be (يكون): am / is / are. مع I بنقول am، مع he / she / it بنقول is، ومع you / we / they بنقول are. النفي بنحط not بعد الفعل: I am not tired. والاختصار في الكلام: I\'m، he\'s، they\'re، isn\'t.',
+ table:{head:['الضمير','to be','مثال'],rows:[['I','am','I am a student.'],['he / she / it','is','She is my sister.'],['you / we / they','are','They are at school.']]},
+ ex:[{en:'I am sixteen years old.',ar:'عندي ١٦ سنة.'},{en:'He is not from Cairo.',ar:'هو مش من القاهرة.'},{en:'We are ready now.',ar:'إحنا جاهزين دلوقتي.'}],
+ quiz:[
+  {q:'اختار الصح: My brother ___ a doctor.',opts:['am','is','are'],a:1,why:['غلط: am مع I بس.','صح: brother = he، فبنقول is.','غلط: are مع you / we / they.']},
+  {q:'إزاي ننفي: I am tired؟',opts:['I not am tired.','I am not tired.','I don\'t am tired.'],a:1,why:['غلط: not بتتحط بعد الفعل مش قبله.','صح: am + not. والاختصار I\'m not.','غلط: don\'t بتيجي مع الأفعال العادية، مش مع am / is / are.']},
+  {q:'اختار الصح: They ___ my friends.',opts:['is','am','are'],a:2,why:['غلط: is مع he / she / it.','غلط: am مع I.','صح: they = جمع، فبنقول are.']}
+ ],
+ task:{ask:'اكتب جملتين: واحدة عن نفسك بفعل to be، وواحدة عن حد تاني (he / she / they).',hint:'I am ... / She is ...',min:6},
+ pats:[
+  {re:/\bi\s+(is|are|was|were)\b/gi,why:'مع I بنقول am (أو was في الماضي)، مش is / are.',fix:m=>m.replace(/\b(is|are|were)\b/i,'am')},
+  {re:/\b(he|she|it)\s+(am|are)\b/gi,why:'مع he / she / it بنقول is.',fix:m=>m.replace(/\b(am|are)\b/i,'is')},
+  {re:/\b(we|they|you)\s+(am|is)\b/gi,why:'مع we / they / you بنقول are.',fix:m=>m.replace(/\b(am|is)\b/i,'are')},
+  {re:/\bam\s+not\b/gi,why:'مفيش جملة إنجليزي فيها am not لوحدها من غير فاعل، لكن لو الفاعل موجود فده صح.',ok:true},
+  {re:/\bI\b/g,lower:true,why:'الضمير I بيتكتب بحرف كبير دايمًا.',ok:true}
+ ]
+},
+{
+ id:'g2', title:'a / an / the', sub:'متى نحط a، ومتى an، ومتى the، وإمتى مفيش حاجة خالص.',
+ goal:'تختار الأداة الصح قبل الاسم، وتعرف إن الجمع مش بياخد a / an.',
+ why:'a قبل كلمة بتبدأ بصوت ساكن: a book, a car. an قبل كلمة بتبدأ بصوت متحرك: an apple, an hour (الـ h ساكتة). the لما الحاجة معروفة أو وحيدة: the sun, the book on the table. ولما تتكلم عن حاجة عامة بالجمع، مفيش أداة: I like books (مش a books).',
+ table:{head:['الحالة','الأداة','مثال'],rows:[['مفرد ساكن','a','a pen'],['مفرد متحرك','an','an orange'],['معروف / وحيد','the','the teacher, the sky'],['جمع عام','—','I like cats.']]},
+ ex:[{en:'I have an English book.',ar:'عندي كتاب إنجليزي.'},{en:'The teacher is in the class.',ar:'المدرس في الفصل.'},{en:'She wants a new phone.',ar:'هي عايزة تليفون جديد.'}],
+ quiz:[
+  {q:'اختار الصح: I eat ___ apple every day.',opts:['a','an','the'],a:1,why:['غلط: a قبل صوت ساكن.','صح: apple بتبدأ بصوت متحرك، فبنقول an apple.','غلط: the لما الحاجة معروفة، وهنا بتتكلم عن تفاحة أي واحدة.']},
+  {q:'اختار الصح: I like ___ books.',opts:['a','an','(مفيش أداة)'],a:2,why:['غلط: a للمفرد بس.','غلط: an للمفرد اللي بيبدأ بحرف متحرك.','صح: كلام عام عن الجمع، فمفيش أداة: I like books.']},
+  {q:'اختار الصح: He waited for ___ hour.',opts:['a','an','the'],a:1,why:['غلط: hour بتبدأ بصوت متحرك لأن الـ h ساكتة.','صح: hour صوتها يبدأ بـ«آو»، فبنقول an hour.','غلط: the هنا مش محتاجة لأنها مش معروفة.']}
+ ],
+ task:{ask:'اكتب جملتين: واحدة فيها a أو an، وواحدة فيها the.',hint:'I have a ... / The ... is ...',min:6},
+ pats:[
+  {re:/\ba\s+([aeiouAEIOU]\w*)/g,why:'قبل صوت متحرك بنقول an مش a.',fix:m=>m.replace(/^a\b/i,'an')},
+  {re:/\ban\s+([^aeiouAEIOU\s\d]\w*)/g,why:'قبل صوت ساكن بنقول a مش an.',fix:m=>m.replace(/^an\b/i,'a')},
+  {re:/\b(a|an)\s+([a-z]+(?:s|es))\b/gi,why:'الجمع مش بياخد a / an. قول books مش a books.',fix:m=>m.replace(/^(a|an)\s+/i,'')}
+ ]
+},
+{
+ id:'g3', title:'المفرد والجمع', sub:'إضافة s و es، والجموع الشاذة اللي بتتغير.',
+ goal:'تجمع الاسم صح: +s، +es، أو جمع شاذ (children, men, women, people).',
+ why:'أغلب الأسماء بتاخد s: book → books. الأسماء اللي بتخلص بـ s / sh / ch / x / o بتاخد es: box → boxes, watch → watches. اللي بتخلص بحرف ساكن + y بتتحول لـ ies: city → cities. وفي جموع شاذة لازم تحفظها: child → children, man → men, woman → women, person → people, foot → feet, tooth → teeth.',
+ table:{head:['القاعدة','مثال'],rows:[['+s','book → books'],['+es بعد s/sh/ch/x/o','watch → watches'],['ساكن + y → ies','city → cities'],['شاذة','child → children, man → men']]},
+ ex:[{en:'I have two brothers.',ar:'عندي أخين.'},{en:'There are three boxes on the shelf.',ar:'فيه تلات صناديق على الرف.'},{en:'The children are playing.',ar:'الأطفال بيلعبوا.'}],
+ quiz:[
+  {q:'جمع watch؟',opts:['watchs','watches','watchies'],a:1,why:['غلط: watch بتخلص بـ ch فبتاخد es.','صح: watches.','غلط: ies بتيجي بعد ساكن + y زي city.']},
+  {q:'جمع child؟',opts:['childs','childes','children'],a:2,why:['غلط: child جمعها شاذ.','غلط: es مش بتتحط هنا.','صح: child → children.']},
+  {q:'اختار الصح: I saw three ___ in the street.',opts:['man','mans','men'],a:2,why:['غلط: man مفرد، وفيه three.','غلط: man جمعها شاذة مش +s.','صح: three men.']}
+ ],
+ task:{ask:'اكتب جملة فيها رقم أكتر من واحد واسم جمع (جرب واحد شاذ).',hint:'I have two ... / There are three ...',min:5},
+ pats:[
+  {re:/\b(two|three|four|five|six|seven|eight|nine|ten|many|several)\s+(book|pen|friend|brother|sister|day|year|word|sentence|student|teacher|lesson|house|car|city|class|watch|box|room|table)\b/gi,why:'بعد رقم أكتر من واحد الاسم بيبقى جمع (+s / +es).',fix:m=>m.replace(/\b(book|pen|friend|brother|sister|day|year|word|sentence|student|teacher|lesson|house|car|city|class|watch|box|room|table)\b/i,(w)=>/[sxz]$|ch$|sh$/i.test(w)?w+'es':/y$/i.test(w)?w.slice(0,-1)+'ies':w+'s')},
+  {re:/\b(two|three|many|several)\s+(child|man|woman|person|foot|tooth)\b/gi,why:'دي جموع شاذة: children / men / women / people / feet / teeth.',fix:m=>m.replace(/\b(child|man|woman|person|foot|tooth)\b/i,w=>({child:'children',man:'men',woman:'women',person:'people',foot:'feet',tooth:'teeth'}[w.toLowerCase()]))}
+ ]
+},
+{
+ id:'g4', title:'this / that / these / those', sub:'قريب وبعيد، مفرد وجمع.',
+ goal:'تفرّق بين this (قريب مفرد) و that (بعيد مفرد) و these (قريب جمع) و those (بعيد جمع).',
+ why:'this و these للحاجة القريبة، that و those للبعيدة. this و that مع المفرد، these و those مع الجمع. يعني: this book / these books / that car / those cars. ومتخلطش: this books غلط لأن this مفرد.',
+ table:{head:['','قريب','بعيد'],rows:[['مفرد','this','that'],['جمع','these','those']]},
+ ex:[{en:'This is my pen.',ar:'ده قلمي.'},{en:'These are my books.',ar:'دي كتبي.'},{en:'Those boys are my friends.',ar:'الولاد دول أصحابي.'}],
+ quiz:[
+  {q:'اختار الصح: ___ books are mine.',opts:['This','These','That'],a:1,why:['غلط: this مع المفرد.','صح: books جمع قريب، فبنقول These.','غلط: that مع المفرد.']},
+  {q:'اختار الصح: ___ is my school.',opts:['These','Those','This'],a:2,why:['غلط: these مع الجمع.','غلط: those مع الجمع.','صح: school مفرد، ولو قريب بنقول This.']},
+  {q:'إيه الغلط في: this books are new؟',opts:['this لازم تبقى these','are لازم تبقى is','مفيش غلط'],a:0,why:['صح: books جمع، فلازم these books are new.','غلط: are صح مع الجمع.','غلط: فيه غلط في هذا / these.']}
+ ],
+ task:{ask:'اكتب جملتين: واحدة بـ this أو these، وواحدة بـ that أو those.',hint:'This is ... / Those are ...',min:6},
+ pats:[
+  {re:/\bthis\s+([a-z]+s)\b/gi,why:'this مع المفرد بس. مع الجمع بنقول these.',fix:m=>m.replace(/^this\b/i,'these')},
+  {re:/\bthese\s+([a-z]+(?<!s))\b/gi,why:'these مع الجمع بس. مع المفرد بنقول this.',fix:m=>m.replace(/^these\b/i,'this')},
+  {re:/\bthat\s+([a-z]+s)\b/gi,why:'that مع المفرد. مع الجمع البعيد بنقول those.',fix:m=>m.replace(/^that\b/i,'those')},
+  {re:/\bthose\s+([a-z]+(?<!s))\b/gi,why:'those مع الجمع. مع المفرد البعيد بنقول that.',fix:m=>m.replace(/^those\b/i,'that')}
+ ]
+},
+{
+ id:'g5', title:'المضارع البسيط', sub:'الحاجات اللي بتعملها كل يوم، و s اللي بتزيد مع he / she / it.',
+ goal:'تكتب المضارع البسيط صح، وتضيف s مع he / she / it، وتستعمل do / does في النفي والسؤال.',
+ why:'المضارع البسيط للحقيقة والعادة: I study every day. القاعدة المهمة: مع he / she / it بنضيف s للفعل: he plays, she likes, it works. مع I / you / we / they الفعل بيفضل زي ما هو. وفي النفي والسؤال بنستخدم do / does: I don\'t play — He doesn\'t play — Do you play?',
+ table:{head:['الفاعل','الفعل','مثال'],rows:[['I / you / we / they','فعل عادي','They play football.'],['he / she / it','فعل + s','She plays football.'],['نفي','don\'t / doesn\'t + فعل','He doesn\'t play.']]},
+ ex:[{en:'I go to school every morning.',ar:'أنا بروح المدرسة كل صباح.'},{en:'She studies English at night.',ar:'هي بتدرس إنجليزي بالليل.'},{en:'He doesn\'t like coffee.',ar:'هو مش بيحب القهوة.'}],
+ quiz:[
+  {q:'اختار الصح: My father ___ in a hospital.',opts:['work','works','working'],a:1,why:['غلط: father = he، فلازم s.','صح: works — he works.','غلط: working بتيجي مع am / is / are (مضارع مستمر).']},
+  {q:'إزاي ننفي: She likes tea؟',opts:['She doesn\'t like tea.','She don\'t like tea.','She not likes tea.'],a:0,why:['صح: doesn\'t + الفعل الأصلي من غير s.','غلط: مع she بنقول doesn\'t مش don\'t.','غلط: النفي محتاج doesn\'t.']},
+  {q:'اختار الصح: ___ you play tennis?',opts:['Does','Do','Are'],a:1,why:['غلط: does مع he / she / it.','صح: Do you play tennis?','غلط: are بتيجي مع الاسم أو الصفة، مش مع الفعل العادي.']}
+ ],
+ task:{ask:'اكتب جملتين عن عاداتك اليومية: واحدة بـ I وواحدة بـ he أو she.',hint:'I ... every day. / She ... every morning.',min:6},
+ pats:[
+  {re:/\b(he|she|it)\s+(go|like|want|need|play|study|work|read|write|eat|drink|watch|help|live|make|take)\b/gi,why:'مع he / she / it بنضيف s للفعل في المضارع البسيط.',fix:m=>m.replace(/\b(go|like|want|need|play|study|work|read|write|eat|drink|watch|help|live|make|take)\b/i,w=>/^(go|do)$/i.test(w)?w+'es':/y$/i.test(w)?w.slice(0,-1)+'ies':w+'s')},
+  {re:/\b(i|we|they|you)\s+(goes|likes|wants|needs|plays|studies|works|reads|writes|eats)\b/gi,why:'مع I / we / they / you الفعل من غير s.',fix:m=>m.replace(/\b(goes|likes|wants|needs|plays|studies|works|reads|writes|eats)\b/i,w=>w.replace(/es$/,'').replace(/ies$/,'y').replace(/s$/,''))},
+  {re:/\b(he|she|it)\s+(don't|do)\b/gi,why:'مع he / she / it بنقول doesn\'t / does.',fix:m=>m.replace(/\b(don't|do)\b/i,w=>/don/i.test(w)?"doesn't":'does')}
+ ]
+},
+{
+ id:'g6', title:'المضارع المستمر', sub:'am / is / are + فعل + ing — للحاجة اللي بتحصل دلوقتي.',
+ goal:'تفرّق بين المضارع البسيط والمستمر، وتكتب is / are + ing صح.',
+ why:'المستمر للحاجة اللي بتحصل في اللحظة دي أو حوليها: I am studying now. التركيب: am / is / are + فعل + ing. البسيط للعادة، والمستمر للحظة. كلمات بتدلك على المستمر: now, right now, at the moment, look! وزيادة: الفعل اللي آخره e بنشيله (write → writing)، والفعل القصير بنضاعف الحرف (run → running).',
+ table:{head:['الفاعل','التركيب','مثال'],rows:[['I','am + ing','I am studying.'],['he / she / it','is + ing','She is running.'],['you / we / they','are + ing','They are playing.']]},
+ ex:[{en:'I am writing a sentence now.',ar:'أنا بكتب جملة دلوقتي.'},{en:'Look! It is raining.',ar:'بص! الدنيا بتمطر.'},{en:'They are not listening.',ar:'هم مش بيسمعوا.'}],
+ quiz:[
+  {q:'اختار الصح: Look! The baby ___ .',opts:['cries','is crying','cry'],a:1,why:['غلط: cries عادة مش لحظة.','صح: Look! معناها دلوقتي، فبنستخدم is crying.','غلط: cry مش معاها is.']},
+  {q:'إيه الغلط في: She are studying now؟',opts:['are لازم تبقى is','studying لازم تبقى study','مفيش غلط'],a:0,why:['صح: she → is.','غلط: بعد is بنستخدم ing.','غلط: فيه غلط في are.']},
+  {q:'اختار الصح: I ___ TV at the moment.',opts:['watch','am watching','watches'],a:1,why:['غلط: watch عادة.','صح: at the moment معناها دلوقتي، فبنقول am watching.','غلط: watches مع he / she / it.']}
+ ],
+ task:{ask:'اكتب جملتين: واحدة عن حاجة بتعملها كل يوم، وواحدة عن حاجة بتعملها دلوقتي.',hint:'Every day I ... / Now I am ...',min:7},
+ pats:[
+  {re:/\b(am|is|are)\s+(go|play|study|write|read|work|eat|drink|run|do|watch|listen|talk|sit|swim)\b/gi,why:'بعد am / is / are الفعل بيبقى + ing.',fix:m=>m.replace(/\b(go|play|study|write|read|work|eat|drink|run|do|watch|listen|talk|sit|swim)\b/i,w=>{w=w.toLowerCase();if(/e$/.test(w))return w.slice(0,-1)+'ing';if(/^(run|sit|swim|stop|plan)$/.test(w))return w+w.slice(-1)+'ing';return w+'ing';})},
+  {re:/\b(now|at the moment|right now)\b[^.!?]*\b(go|play|study|write|read|work|eat|watch|listen|talk)\b(?!ing)/gi,why:'مع now / at the moment بنستخدم المضارع المستمر (am / is / are + ing).',fix:null},
+  {re:/\b(he|she|it)\s+are\b/gi,why:'مع he / she / it بنقول is.',fix:m=>m.replace(/\bare\b/i,'is')}
+ ]
+},
+{
+ id:'g7', title:'الماضي البسيط', sub:'الفعل + ed، والأفعال الشاذة، و did في النفي والسؤال.',
+ goal:'تحكي عن حاجة خلصت: فعل + ed أو فعل شاذ، و did في النفي والسؤال.',
+ why:'الماضي البسيط لحاجة حصلت وخلصت: yesterday, last week, two days ago. الأفعال العادية بتاخد ed: play → played, watch → watched. الأفعال الشاذة بتتغير: go → went, eat → ate, see → saw, take → took, make → made, buy → bought, come → came. في النفي والسؤال بنستخدم did والفعل يرجع لأصله: I didn\'t go — Did you go?',
+ table:{head:['النوع','مثال'],rows:[['عادي + ed','play → played'],['e في الآخر + d','like → liked'],['شاذ','go → went, see → saw'],['نفي / سؤال','didn\'t go / Did you go?']]},
+ ex:[{en:'I visited my grandmother yesterday.',ar:'زرت جدتي أمس.'},{en:'She went to the market last Friday.',ar:'هي راحت السوق الجمعة اللي فاتت.'},{en:'We didn\'t watch the match.',ar:'إحنا ما شفناش الماتش.'}],
+ quiz:[
+  {q:'ماضي go؟',opts:['goed','went','gone'],a:1,why:['غلط: go فعل شاذ مش +ed.','صح: go → went.','غلط: gone بتتبعت مع have / has (present perfect).']},
+  {q:'اختار الصح: Yesterday I ___ my homework.',opts:['do','did','does'],a:1,why:['غلط: do مضارع.','صح: did — ماضي do.','غلط: does مضارع مع he / she / it.']},
+  {q:'إيه الغلط في: I didn\'t went to school؟',opts:['went لازم تبقى go','didn\'t لازم تبقى don\'t','مفيش غلط'],a:0,why:['صح: بعد didn\'t الفعل بيرجع لأصله: didn\'t go.','غلط: didn\'t صح لأن الكلام عن الماضي.','غلط: فيه غلط في went.']}
+ ],
+ task:{ask:'اكتب جملتين عن حاجة عملتها أمس أو الأسبوع اللي فات.',hint:'Yesterday I ... / Last week I ...',min:7},
+ pats:[
+  {re:/\b(yesterday|last night|last week|last month|last year|two days ago|three days ago)\b[^.!?]*\b(go|eat|see|take|make|buy|come|do|have|give|write|say)\b(?!ed)/gi,why:'مع yesterday / last ... الفعل بيبقى ماضي: went / ate / saw / took / made / bought / came / did / had / gave / wrote / said.',fix:m=>m.replace(/\b(go|eat|see|take|make|buy|come|do|have|give|write|say)\b/i,w=>({go:'went',eat:'ate',see:'saw',take:'took',make:'made',buy:'bought',come:'came',do:'did',have:'had',give:'gave',write:'wrote',say:'said'}[w.toLowerCase()]))},
+  {re:/\bdidn't\s+(\w+ed|went|ate|saw|took|made|bought|came)\b/gi,why:'بعد didn\'t الفعل بيرجع لأصله: didn\'t go مش didn\'t went.',fix:m=>m.replace(/\b(\w+ed|went|ate|saw|took|made|bought|came)\b/i,w=>{const l=w.toLowerCase();const irr={went:'go',ate:'eat',saw:'see',took:'take',made:'make',bought:'buy',came:'come'};if(irr[l])return irr[l];return l.replace(/ed$/,'').replace(/ied$/,'y');})},
+  {re:/\bdid\s+(\w+ed|went|ate|saw|took)\b/gi,why:'في السؤال بـ did الفعل بيرجع لأصله: Did you go?',fix:null}
+ ]
+},
+{
+ id:'g8', title:'السؤال والنفي', sub:'do / does / did، وترتيب السؤال الصح.',
+ goal:'تسأل وتنفي في المضارع والماضي من غير ما تخلط بين do و does و did.',
+ why:'النفي: don\'t / doesn\'t / didn\'t + الفعل الأصلي. السؤال: Do / Does / Did + الفاعل + الفعل الأصلي؟ يعني Do you like tea? — Does she like tea? — Did they like the film? لاحظ: الفعل بعد does / did بيرجع لأصله من غير s ومن غير ed. وأسئلة wh- بتبدأ بكلمة السؤال: Where do you live?',
+ table:{head:['الزمن','نفي','سؤال'],rows:[['مضارع (I/you/we/they)','don\'t + فعل','Do you ...?'],['مضارع (he/she/it)','doesn\'t + فعل','Does he ...?'],['ماضي','didn\'t + فعل','Did you ...?']]},
+ ex:[{en:'Do you speak English?',ar:'بتتكلم إنجليزي؟'},{en:'She doesn\'t eat meat.',ar:'هي مش بتاكل لحمة.'},{en:'Did you see the match?',ar:'شفت الماتش؟'}],
+ quiz:[
+  {q:'اختار الصح: ___ she live in Cairo?',opts:['Do','Does','Is'],a:1,why:['غلط: do مع I / you / we / they.','صح: Does she live in Cairo?','غلط: is بتيجي مع الاسم / الصفة مش الفعل العادي.']},
+  {q:'إيه الغلط في: Did you went home؟',opts:['went لازم تبقى go','Did لازم تبقى Do','مفيش غلط'],a:0,why:['صح: بعد did الفعل أصلي: Did you go home?','غلط: Did صح لأن الكلام عن الماضي.','غلط: فيه غلط في went.']},
+  {q:'إزاي ننفي: He plays tennis؟',opts:['He doesn\'t play tennis.','He doesn\'t plays tennis.','He not plays tennis.'],a:0,why:['صح: doesn\'t + الفعل الأصلي play.','غلط: بعد doesn\'t مفيش s.','غلط: النفي محتاج doesn\'t.']}
+ ],
+ task:{ask:'اكتب سؤال واحد وواحد نفي في المضارع أو الماضي.',hint:'Do you ...? / She doesn\'t ... / Did you ...?',min:7},
+ pats:[
+  {re:/\b(he|she|it)\s+(don't|do)\b/gi,why:'مع he / she / it بنستخدم doesn\'t / does.',fix:m=>m.replace(/\b(don't|do)\b/i,w=>/don/i.test(w)?"doesn't":'does')},
+  {re:/\b(i|we|they|you)\s+(doesn't|does)\b/gi,why:'مع I / we / they / you بنستخدم don\'t / do.',fix:m=>m.replace(/\b(doesn't|does)\b/i,w=>/n't/i.test(w)?"don't":'do')},
+  {re:/\b(does|doesn't|did|didn't)\s+(\w+)(s|ed)\b/gi,why:'بعد does / did الفعل بيرجع لأصله من غير s ومن غير ed.',fix:m=>m.replace(/\b(\w+?)(s|ed)\b$/i,'$1')},
+  {re:/\b(do|does|did)\s+(he|she|it|you|they|we|i)\s+(\w+)\b/gi,why:'ترتيب السؤال: do / does / did + الفاعل + الفعل الأصلي. لو مفيش علامة سؤال (?) ضيفها.',ok:true}
+ ]
+},
+{
+ id:'g9', title:'حروف الجر: in / on / at', sub:'المكان والزمان بأبسط شكل.',
+ goal:'تختار in / on / at صح للمكان والوقت.',
+ why:'الزمان: at لساعة محددة (at 7 o\'clock, at night)، on ليوم أو تاريخ (on Monday, on 5 May)، in لشهر أو سنة أو فترة (in June, in 2026, in the morning). المكان: in جوه حاجة (in the room, in Cairo)، on على سطح (on the table, on the wall)، at نقطة محددة (at the door, at school).',
+ table:{head:['','الاستخدام','مثال'],rows:[['at','ساعة / نقطة','at 7, at night, at school'],['on','يوم / سطح','on Monday, on the table'],['in','شهر / سنة / جوه','in June, in 2026, in the box']]},
+ ex:[{en:'I get up at six o\'clock.',ar:'بصحى الساعة ستة.'},{en:'We have English on Sunday.',ar:'عندنا إنجليزي يوم الحد.'},{en:'She was born in 2010.',ar:'هي اتولدت سنة ٢٠١٠.'}],
+ quiz:[
+  {q:'اختار الصح: The lesson starts ___ 9 o\'clock.',opts:['in','on','at'],a:2,why:['غلط: in للشهر أو السنة.','غلط: on لليوم.','صح: at مع الساعة.']},
+  {q:'اختار الصح: My birthday is ___ May.',opts:['in','on','at'],a:0,why:['صح: in مع الشهر.','غلط: on لليوم المحدد (on 5 May).','غلط: at للساعة.']},
+  {q:'اختار الصح: The book is ___ the table.',opts:['in','on','at'],a:1,why:['غلط: in جوه.','صح: on على السطح.','غلط: at لنقطة محددة.']}
+ ],
+ task:{ask:'اكتب جملتين فيهم حرف جر للزمان وحرف جر للمكان.',hint:'I ... at 7 o\'clock. / The pen is on the ...',min:6},
+ pats:[
+  {re:/\bin\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/gi,why:'مع أيام الأسبوع بنقول on: on Monday.',fix:m=>m.replace(/^in\b/i,'on')},
+  {re:/\bat\s+the\s+(morning|afternoon|evening)\b/gi,why:'بنقول in the morning / in the afternoon / in the evening، و at night.',fix:m=>m.replace(/^at\b/i,'in')},
+  {re:/\bon\s+(20\d\d|january|february|march|april|may|june|july|august|september|october|november|december)\b/gi,why:'مع الشهر أو السنة بنقول in: in May, in 2026.',fix:m=>m.replace(/^on\b/i,'in')},
+  {re:/\bin\s+(night)\b/gi,why:'بنقول at night مش in night.',fix:m=>m.replace(/^in\b/i,'at')}
+ ]
+},
+{
+ id:'g10', title:'الصفات والمقارنة', sub:'big / bigger / the biggest، و more / most.',
+ goal:'تقارن بين حاجتين وتقول الأكبر فيهم.',
+ why:'الصفة بتوصف الاسم: a big room. للمقارنة بين اتنين: صفة قصيرة + er + than (bigger than)، أو more + صفة طويلة (more beautiful than). للأكبر في مجموعة: the + صفة + est، أو the most + صفة طويلة. شواذ مهمة: good → better → the best، bad → worse → the worst.',
+ table:{head:['النوع','مقارنة','تفضيل'],rows:[['قصيرة','bigger than','the biggest'],['طويلة','more difficult than','the most difficult'],['شاذة','better / worse','the best / the worst']]},
+ ex:[{en:'My room is bigger than yours.',ar:'أوضتي أكبر من أوضتك.'},{en:'English is more useful than I thought.',ar:'الإنجليزي أنفع مما كنت فاكر.'},{en:'This is the best lesson in the book.',ar:'ده أحسن درس في الكتاب.'}],
+ quiz:[
+  {q:'مقارنة big؟',opts:['more big','bigger','biggest'],a:1,why:['غلط: الصفة القصيرة بتاخد er مش more.','صح: bigger than.','غلط: biggest للتفضيل مش للمقارنة بين اتنين.']},
+  {q:'اختار الصح: This book is ___ than that one.',opts:['interesting','more interesting','most interesting'],a:1,why:['غلط: محتاج مقارنة.','صح: صفة طويلة → more interesting than.','غلط: most للتفضيل.']},
+  {q:'تفضيل good؟',opts:['the goodest','the best','the most good'],a:1,why:['غلط: good شاذة.','صح: good → better → the best.','غلط: most مش مع good.']}
+ ],
+ task:{ask:'اكتب جملتين مقارنة: واحدة بين حاجتين وواحدة تفضيل.',hint:'... is bigger than ... / ... is the best ...',min:7},
+ pats:[
+  {re:/\bmore\s+(big|small|easy|happy|fast|old|young|cheap|tall|short|long|nice)\b/gi,why:'الصفة القصيرة بتاخد er مش more.',fix:m=>m.replace(/\b(big|small|easy|happy|fast|old|young|cheap|tall|short|long|nice)\b/i,w=>{const l=w.toLowerCase();if(/y$/.test(l))return l.slice(0,-1)+'ier';if(/^(big|hot|fat|thin)$/.test(l))return l+l.slice(-1)+'er';if(/e$/.test(l))return l+'r';return l+'er';})},
+  {re:/\b(bigger|smaller|easier|faster|older|younger|cheaper|taller|shorter|longer|better|worse)\s+that\b/gi,why:'المقارنة بتاخد than مش that.',fix:m=>m.replace(/\bthat\b/i,'than')},
+  {re:/\bthe\s+most\s+(big|small|easy|fast|old|cheap|tall|short|long)\b/gi,why:'الصفة القصيرة تفضيلها the + est: the biggest.',fix:m=>m.replace(/the\s+most\s+(\w+)/i,(x,w)=>{const l=w.toLowerCase();if(/y$/.test(l))return 'the '+l.slice(0,-1)+'iest';if(/^(big|hot|fat|thin)$/.test(l))return 'the '+l+l.slice(-1)+'est';return 'the '+l+'est';})}
+ ]
+},
+{
+ id:'g11', title:'ربط الجمل: and / but / so / because', sub:'تحوّل جملتين قصيرتين لجملة واحدة مفهومة.',
+ goal:'تستخدم أدوات الربط الأربعة صح، وكل جزء يبقى جملة كاملة.',
+ why:'and للإضافة: I like tea, and I like coffee. but للتناقض: The lesson is long, but it is useful. so للنتيجة: I was tired, so I slept early. because للسبب: I study because I want to pass. القاعدة: كل جزء لازم يبقى جملة كاملة (فاعل + فعل). ولو أداة الربط في النص، بنحط فاصلة قبلها في الجمل الطويلة.',
+ table:{head:['الأداة','الوظيفة','مثال'],rows:[['and','إضافة','I read, and I write.'],['but','تناقض','It is hard, but I try.'],['so','نتيجة','I was late, so I ran.'],['because','سبب','I ran because I was late.']]},
+ ex:[{en:'I like English, and I practise it every day.',ar:'بحب الإنجليزي، وبتدرب عليه كل يوم.'},{en:'The exam was difficult, but I answered everything.',ar:'الامتحان كان صعب، لكن جاوبت على كل حاجة.'},{en:'I went home early because I was tired.',ar:'رحت البيت بدري لأني كنت تعبان.'}],
+ quiz:[
+  {q:'اختار الأداة الصح: I was hungry, ___ I ate something.',opts:['so','because','although'],a:0,why:['صح: النتيجة بعد السبب → so.','غلط: because بتحط السبب بعدها، وهنا الأكل نتيجة.','غلط: although للتنازل.']},
+  {q:'اختار الأداة الصح: I stayed home ___ it was raining.',opts:['so','because','but'],a:1,why:['غلط: so للنتيجة.','صح: because + السبب.','غلط: but للتناقض.']},
+  {q:'إيه الغلط في: I like football, and my brother.',opts:['الجزء التاني مش جملة كاملة','and لازم تبقى but','مفيش غلط'],a:0,why:['صح: بعد and لازم جملة كاملة: and my brother likes it too.','غلط: and صح في المعنى هنا.','غلط: فيه غلط.']}
+ ],
+ task:{ask:'اكتب جملتين: واحدة بـ because وواحدة بـ but أو so.',hint:'I ... because ... / The lesson is ..., but ...',min:8},
+ pats:[
+  {re:/\b(and|but|so|because)\s*$/gim,why:'أداة الربط محتاجة جملة تانية بعدها.',fix:null},
+  {re:/\bbecause\s+of\s+(i|he|she|they|we)\b/gi,why:'because + جملة كاملة (because I was tired). because of + اسم (because of the rain).',fix:null},
+  {re:/,\s*(and|but|so)\s+([a-z])/g,why:'بعد الفاصلة بنكتب بحرف كبير مش صغير.',fix:null}
+ ]
+},
+{
+ id:'g12', title:'اللي بيوصلك للمنهج: have/has + p.p. والوصف بـ who / which', sub:'آخر درجة قبل قواعد الكتاب: الأزمنة المركبة والجمل الوصفية.',
+ goal:'تستخدم have / has + التصريف الثالث، وتوصف اسم بـ who / which / that.',
+ why:'حاجتين بيفتحوا لك قواعد منهج تانية بكالوريا: (١) المضارع التام: have / has + التصريف الثالث (I have finished, she has gone) لحاجة حصلت ولسه ليها أثر. (٢) الجملة الوصفية: who للناس، which / that للأشياء: The teacher who teaches us is kind. ولما تختصرها بتبقى participial phrase زي قواعد الوحدة الأولى: The students sitting at the back are quiet.',
+ table:{head:['التركيب','مثال'],rows:[['have / has + p.p.','I have finished. / She has gone.'],['who + فعل','The man who called is my uncle.'],['which / that','The book which I read was useful.'],['اختصار وصفي','The students sitting at the back are quiet.']]},
+ ex:[{en:'I have finished my homework.',ar:'خلصت واجبي (وأثره لسه موجود).'},{en:'She has lived here for five years.',ar:'هي ساكنة هنا من خمس سنين.'},{en:'The teacher who explains slowly helps us.',ar:'المدرس اللي بيشرح بهدوء بيساعدنا.'}],
+ quiz:[
+  {q:'اختار الصح: She ___ finished her work.',opts:['have','has','is'],a:1,why:['غلط: have مع I / you / we / they.','صح: she → has finished.','غلط: is finished معناها حاجة تانية (مبني للمجهول).']},
+  {q:'اختار الصح: The book ___ I read was useful.',opts:['who','which','whose'],a:1,why:['غلط: who للناس.','صح: which للأشياء.','غلط: whose للملكية.']},
+  {q:'اختار الصح: I ___ never been to Alexandria.',opts:['have','has','am'],a:0,why:['صح: I have never been.','غلط: has مع he / she / it.','غلط: am been غلط.']}
+ ],
+ task:{ask:'اكتب جملتين: واحدة بـ have / has + التصريف الثالث، وواحدة فيها who أو which.',hint:'I have ... / The person who ... is ...',min:8},
+ pats:[
+  {re:/\b(has|have)\s+(go|eat|see|do|write|take|make|buy|come|give|speak)\b/gi,why:'بعد have / has بنستخدم التصريف الثالث: gone / eaten / seen / done / written / taken / made / bought / come / given / spoken.',fix:m=>m.replace(/\b(go|eat|see|do|write|take|make|buy|come|give|speak)\b/i,w=>({go:'gone',eat:'eaten',see:'seen',do:'done',write:'written',take:'taken',make:'made',buy:'bought',come:'come',give:'given',speak:'spoken'}[w.toLowerCase()]))},
+  {re:/\b(he|she|it)\s+have\b/gi,why:'مع he / she / it بنقول has.',fix:m=>m.replace(/\bhave\b/i,'has')},
+  {re:/\b(i|we|they|you)\s+has\b/gi,why:'مع I / we / they / you بنقول have.',fix:m=>m.replace(/\bhas\b/i,'have')},
+  {re:/\bwho\s+(it|which)\b/gi,why:'who للناس، which / that للأشياء.',fix:null}
+ ]
+}
+];
+
+/* فحص كتابة الدرجة: قواعد الدرجة نفسها + مصحح القواعد العام */
+function gradeRule(text,ruleId){
+  const r=GRAM.find(x=>x.id===ruleId)||{pats:[]};
+  const issues=[]; const notes=[];
+  const base=ruleCorrect(text);
+  base.issues.forEach(i=>{if(!issues.some(x=>x.why===i.why))issues.push({wrong:i.wrong,right:i.right,why:i.why});});
+  (r.pats||[]).forEach(p=>{
+    if(p.ok)return;
+    const re=new RegExp(p.re.source,p.re.flags.indexOf('g')>=0?p.re.flags:p.re.flags+'g');
+    let m,guard=0;
+    while((m=re.exec(text))!==null&&guard++<8){
+      const wrong=m[0];
+      const right=p.fix?p.fix(wrong):'';
+      if(right&&right.toLowerCase()===wrong.toLowerCase())continue;
+      if(issues.some(x=>x.wrong===wrong&&(x.why===p.why||x.right===right)))continue;
+      if(issues.some(x=>x.wrong===wrong))continue;
+      issues.push({wrong:wrong,right:right,why:p.why});
+    }
+  });
+  let corrected=base.corrected;
+  issues.forEach(i=>{if(i.wrong&&i.right&&i.wrong!==i.right){try{corrected=corrected.replace(new RegExp(i.wrong.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),i.right);}catch(e){}}});
+  corrected=corrected.replace(/\bi\b/g,'I').replace(/(^|[.!?]\s+)([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+  const w=(text.trim().match(/[A-Za-z][A-Za-z'’\-]*/g)||[]).length;
+  return {corrected:corrected,issues:issues,notes:notes,words:w};
+}
+
+;
 /* ==== cur-extra-1.js ==== */
 /* محتوى الوحدات ١–٥: شرح، قواعد، كتابة، وأسئلة بتفسير. مبني على خريطة كتاب الوزارة. */
 const EXTRA_A = {
@@ -1224,7 +1481,10 @@ function num(n){return String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d])
 
 /* ---------- المسار والخطوة الجاية ---------- */
 const PATH=[];
-ZERO.forEach(lv=>lv.lessons.forEach(l=>PATH.push({key:'z:'+l.id,href:'#/zero/'+lv.id+'/'+l.id,title:l.title,sub:lv.title})));
+ZERO.forEach(lv=>{
+  lv.lessons.forEach(l=>PATH.push({key:'z:'+l.id,href:'#/zero/'+lv.id+'/'+l.id,title:l.title,sub:lv.title}));
+  if(lv.id==='l0')GRAM.forEach((g,i)=>PATH.push({key:'g:'+g.id,href:'#/gram/'+g.id,title:g.title,sub:'قواعد من الصفر — درجة '+num(i+1)}));
+});
 CUR.forEach(u=>u.lessons.forEach(l=>PATH.push({key:'c:'+u.n+':'+l.code,href:'#/cur/'+u.n+'/'+l.code,title:l.title,sub:'الوحدة '+u.n+' — '+u.title})));
 function isDone(k){return !!P.done[k];}
 function nextStep(){for(const p of PATH){if(!isDone(p.key))return p;}return null;}
@@ -1336,6 +1596,8 @@ function go(){
     else if(p[0]==='cur'&&p.length===1)viewCur(app);
     else if(p[0]==='cur'&&p.length===2)viewUnit(app,p[1]);
     else if(p[0]==='cur'&&p.length===3)viewCurLesson(app,p[1],p[2]);
+    else if(p[0]==='grammar')viewGrammar(app);
+    else if(p[0]==='gram'&&p.length===2)viewRule(app,p[1]);
     else if(p[0]==='sentences')viewSentences(app);
     else if(p[0]==='sent'&&p.length===2)viewRung(app,p[1]);
     else if(p[0]==='write')viewWrite(app);
@@ -1359,6 +1621,7 @@ function viewHome(app){
   h+='<a class="cta alt" href="#/cur"><b>منهج تانية بكالوريا</b><span>١٠ وحدات · ٥٠ درسًا · مفردات وقواعد وكتابة</span></a></div></div>';
   h+='<div class="card"><div class="kv"><span>تقدمك: <b>'+num(dc)+'</b> من '+num(total)+' خطوة</span><span>مستواك الحالي: <b>'+lvlName(L)+'</b></span><span>نقطتك: <b>'+num(P.xp)+'</b></span></div>'+bar(dc,total)+'</div>';
   if(n){h+='<div class="card flat"><div class="small muted">كمّل من هنا</div><a class="row" href="'+n.href+'"><span class="n">›</span><span class="t"><b>'+esc(n.title)+'</b><small>'+esc(n.sub)+'</small></span></a></div>';}
+  h+='<div class="card flat"><a class="row" href="#/grammar"><span class="n">Aa</span><span class="t"><b>قواعد من الصفر — '+num(GRAM.length)+' درجة</b><small>من الضمائر و to be لحد الأزمنة والجمل الوصفية، وكل درجة فيها كتابة بتتصحح</small></span></a></div>';
   h+='<div class="sec-title"><h2>مسارك</h2><span class="muted">اضغط أي محطة</span></div><div class="chips">';
   ZERO.forEach(lv=>{const d=lv.lessons.filter(l=>isDone('z:'+l.id)).length;h+='<a class="chip'+(d===lv.lessons.length?' ok':'')+'" href="#/zero/'+lv.id+'">'+esc(lv.n)+' · '+esc(lv.title)+' ('+num(d)+'/'+num(lv.lessons.length)+')</a>';});
   h+='</div><div class="chips">';
@@ -1383,7 +1646,11 @@ function viewZero(app){
     const d=lv.lessons.filter(l=>isDone('z:'+l.id)).length;
     h+='<a class="row'+(d===lv.lessons.length?' done':'')+'" href="#/zero/'+lv.id+'"><span class="n">'+esc(lv.n.replace('المستوى ',''))+'</span><span class="t"><b>'+esc(lv.title)+'</b><small>'+esc(lv.sub)+' · '+num(d)+'/'+num(lv.lessons.length)+'</small></span></a>';
   });
-  h+='</div>'+nextCard();
+  h+='</div>';
+  const gd=GRAM.filter(g=>isDone('g:'+g.id)).length;
+  h+='<div class="sec-title"><h2>قواعد من الصفر</h2><span class="muted">'+num(gd)+'/'+num(GRAM.length)+' درجة</span></div>';
+  h+='<a class="card cta" href="#/grammar"><b>سلّم القواعد: من الضمائر وفعل to be لحد قواعد الكتاب</b><span>'+num(GRAM.length)+' درجة بالترتيب، كل درجة شرح وأمثلة وأسئلة وكتابة بتتصحح بسبب الخطأ.</span></a>';
+  h+=nextCard();
   app.innerHTML=h;
 }
 function viewLevel(app,id){
@@ -1436,6 +1703,77 @@ function viewZeroLesson(app,lvId,lid){
   if(nx)h+='<a class="card cta" href="#/zero/'+lv.id+'/'+nx.id+'"><b>الدرس الجاي: '+esc(nx.title)+'</b><span>'+esc(nx.goal||'')+'</span></a>';
   else h+=nextCard();
   app.innerHTML=h; mountQuiz(key,qs);
+}
+
+/* ---------- قواعد من الصفر ---------- */
+function viewGrammar(app){
+  navActive('gram');
+  const tot=GRAM.length, dn=GRAM.filter(g=>isDone('g:'+g.id)).length;
+  let h=crumb([{t:'الرئيسية',href:'#/'},{t:'من الصفر',href:'#/zero'},{t:'قواعد من الصفر'}]);
+  h+='<h1>قواعد من الصفر</h1><p class="muted">سلّم واحد بالترتيب: كل درجة بتعتمد على اللي قبلها بس. اقرا الشرح، بص على الأمثلة، جاوب الأسئلة، وبعدها اكتب جملة والموقع يصححها ويقولك سبب كل خطأ.</p>';
+  h+='<div class="card"><div class="kv"><span>الدرجات: <b>'+num(dn)+'/'+num(tot)+'</b></span><span class="muted">من الضمائر وفعل to be لحد قواعد الكتاب</span></div>'+bar(dn,tot)+'</div>';
+  h+='<div class="list">';
+  GRAM.forEach((g,i)=>{
+    const d=P.done['g:'+g.id];
+    h+='<a class="row'+(d?' done':'')+'" href="#/gram/'+g.id+'"><span class="n">'+num(i+1)+'</span><span class="t"><b>'+esc(g.title)+'</b><small>'+esc(g.sub)+(d?' · تم':'')+'</small></span></a>';
+  });
+  h+='</div>'+nextCard();
+  app.innerHTML=h;
+}
+function viewRule(app,id){
+  navActive('gram');
+  const g=GRAM.find(x=>x.id===id); if(!g){location.hash='#/grammar';return;}
+  const i=GRAM.indexOf(g), nx=GRAM[i+1], pv=GRAM[i-1];
+  const key='g:'+g.id;
+  let h=crumb([{t:'قواعد من الصفر',href:'#/grammar'},{t:g.title}]);
+  h+='<h1>'+esc(g.title)+'</h1><p class="muted">'+esc(g.sub)+'</p>';
+  h+='<div class="card"><div class="small muted">الهدف</div><p>'+esc(g.goal||'')+'</p><div class="small muted">الشرح</div><p>'+esc(g.why)+'</p></div>';
+  if(g.table){
+    h+='<div class="card"><h3>الخلاصة في جدول</h3><table><tr>'+g.table.head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr>';
+    g.table.rows.forEach(r=>{h+='<tr>'+r.map((c,ci)=>'<td'+(ci===r.length-1?'':' class="w"')+'>'+(ci===r.length-1?wrapEn(c):esc(c))+'</td>').join('')+'</tr>';});
+    h+='</table></div>';
+  }
+  if(g.ex&&g.ex.length){h+='<div class="card"><h3>أمثلة مسموعة</h3>';g.ex.forEach(e=>{h+='<div class="ex">'+enBox(e.en)+speakBtn(e.en)+copyBtn(e.en)+'<div class="ar">'+esc(e.ar)+'</div></div>';});h+='</div>';}
+  h+='<div class="card"><h3>أسئلة الدرجة</h3><p class="small muted">كل إجابة بتطلعلك تفسيرها.</p><div id="quiz-'+key+'">'+quizHTML(g.quiz,key)+'</div></div>';
+  h+='<div class="card"><h3>اكتب بنفسك</h3><p class="small">'+esc(g.task.ask)+'</p><div class="small muted en">'+wrapEn(g.task.hint)+speakBtn(g.task.hint)+'</div>';
+  h+='<textarea class="sent-in" id="gt-'+g.id+'" placeholder="Write here..."></textarea>';
+  h+='<div class="kv small" style="margin-top:.35rem"><span>كلمات: <b id="gwc-'+g.id+'">'+num(0)+'</b></span><span id="gst-'+g.id+'"></span></div>';
+  h+='<div class="sent-out" id="gout-'+g.id+'"></div></div>';
+  if(nx)h+='<a class="card cta" href="#/gram/'+nx.id+'"><b>الدرجة الجاية: '+esc(nx.title)+'</b><span>'+esc(nx.sub)+'</span></a>';
+  else h+='<div class="card okbox">دي آخر درجة في السلّم. بعدها روح على <a href="#/cur">منهج تانية بكالوريا</a> — قواعد الوحدات مبنية على اللي اتعلمته هنا.</div>';
+  if(pv)h+='<div class="btn-row"><a class="btn" href="#/gram/'+pv.id+'">الدرجة السابقة: '+esc(pv.title)+'</a></div>';
+  app.innerHTML=h;
+  mountQuiz(key,g.quiz);
+  const ta=document.getElementById('gt-'+g.id);
+  if(ta){
+    let tmr=null;
+    const run=()=>{
+      const res=gradeRule(ta.value,g.id);
+      document.getElementById('gwc-'+g.id).textContent=num(res.words);
+      const st=document.getElementById('gst-'+g.id);
+      st.innerHTML=res.words>=g.task.min?('<span class="chip ok">الطول مناسب</span>'):('<span class="chip">محتاج '+num(Math.max(0,g.task.min-res.words))+' كلمة كمان</span>');
+      renderRule(res,ta.value,g,document.getElementById('gout-'+g.id));
+      if(res.words>=g.task.min&&res.issues.length===0){P.done['g:'+g.id]=P.done['g:'+g.id]||{score:1,total:1,ts:Date.now()};saveP();}
+    };
+    ta.addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(run,450);});
+  }
+}
+function renderRule(res,mine,g,out){
+  if(!out)return;
+  let h='';
+  if(!mine.trim()){out.innerHTML='';return;}
+  if(res.issues.length){
+    h+='<div class="fixbox"><div class="small muted">النسخة الأفضل</div><div class="en">'+wrapEn(res.corrected)+'</div>'+speakBtn(res.corrected)+'</div>';
+    res.issues.forEach(it=>{
+      h+='<div class="issue">';
+      if(it.wrong||it.right)h+='<div class="io"><span class="x">'+esc(it.wrong||'—')+'</span><span>←</span><span class="v">'+esc(it.right||'—')+'</span></div>';
+      h+='<div class="iw">'+esc(String(it.why||'').replace(/^\s*(غلط|صح)\s*[:：]\s*/,''))+'</div></div>';
+    });
+  } else {
+    h+='<div class="okbox">مفيش أخطاء في قاعدة الدرجة دي. '+(res.words>=g.task.min?'والطول كويس — خد الدرجة اللي بعدها.':'ضيف شوية كلمات عشان توصل لطول الدرجة.')+'</div>';
+    h+='<div class="fixbox"><div class="small muted">اللي كتبته</div><div class="en">'+wrapEn(res.corrected)+'</div></div>';
+  }
+  out.innerHTML=h;
 }
 
 /* ---------- المنهج ---------- */
@@ -1715,8 +2053,7 @@ function gradeCheck(text,rungId){
   const w=words(text).length, ss=sentences(text);
   const base=ruleCorrect(text);
   base.issues.forEach(i=>out.issues.push({why:i.why,wrong:i.wrong,right:i.right}));
-  if(w<3)out.notes.push('اكتب جملة كاملة على الأقل (٣ كلمات).');
-  if(countVerbs(text)===0&&w>2){out.verbMissing=true;out.issues.push({why:'الجملة ناقصة فعل. الإنجليزي محتاج فعل في كل جملة: is / has / likes / went… ضيف الفعل بعد الفاعل مباشرة.',wrong:'',right:''});}
+  if(w<3)out.notes.push('اكتب جملة كاملة على الأقل (٣ كلمات).');  if(countVerbs(text)===0&&w>2){out.verbMissing=true;out.issues.push({why:'الجملة ناقصة فعل. الإنجليزي محتاج فعل في كل جملة: is / has / likes / went… ضيف الفعل بعد الفاعل مباشرة.',wrong:'',right:''});}
   ss.forEach(s=>{
     const n=words(s).length;
     if(n>34)out.issues.push({why:'الجملة دي '+n+' كلمة، وده طويل على قارئ. قسّمها لجملتين.',wrong:'',right:''});
@@ -2057,6 +2394,11 @@ function viewMe(app){
     h+='<div class="kv small" style="justify-content:space-between"><span>'+({vocab:'المفردات',grammar:'القواعد',writing:'الكتابة',reading:'القراءة'}[k]||k)+'</span><span>'+a+'% ('+s[1]+' سؤال)</span></div>'+bar(s[0],s[1]);
   });
   h+='</div>';
+  if(typeof GRAM!=='undefined'){
+    const gt=GRAM.length, gdn=GRAM.filter(g=>P.done['g:'+g.id]).length;
+    h+='<div class="card"><h3>قواعد من الصفر</h3><div class="kv small" style="justify-content:space-between"><span>الدرجات</span><span>'+num(gdn)+'/'+num(gt)+'</span></div>'+bar(gdn,gt);
+    h+='<a class="btn" href="#/grammar">افتح سلّم القواعد</a></div>';
+  }
   if(typeof RUNGS!=='undefined'){
     const tot=RUNGS.reduce((a,r)=>a+r.drills.length,0);
     const dn=RUNGS.reduce((a,r)=>a+r.drills.filter(d=>P.done['s:'+d.id]).length,0);
