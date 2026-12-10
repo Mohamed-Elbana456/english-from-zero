@@ -3068,7 +3068,7 @@ function viewLibSec(app,id){
     PREP.forEach((g,gi)=>{
       h+='<div class="card"><h3>'+esc(g.t)+((typeof PREP_EN!=='undefined'&&PREP_EN[gi])?' <span class="en small">· '+esc(PREP_EN[gi])+'</span>':'')+'</h3><table><tr><th>الحرف</th><th>الاستخدام</th><th>مثال</th></tr>';
       let pi=0;
-      PREP.forEach(gx=>{if(gx!==g)pi+=gx.rows.length;});
+      for(const gx of PREP){if(gx===g)break;pi+=gx.rows.length;}
       g.rows.forEach((r,ri)=>{const en=(typeof PREP_EN_ROWS!=='undefined'&&PREP_EN_ROWS[pi+ri])||'';h+='<tr><td class="w">'+esc(r[0])+'</td><td><span class="en">'+esc(en)+'</span><br><span>'+esc(r[1])+'</span></td><td class="en">'+wrapEn(r[2])+'</td></tr>';});
       h+='</table></div>';
     });
