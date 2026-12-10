@@ -1049,7 +1049,7 @@ const TENSES=[
  signals:['every day','usually','always','often','sometimes','never','on Mondays'],
  form:{aff:'I / you / we / they + فعل · he / she / it + فعل + s',neg:'don\'t / doesn\'t + فعل',que:'Do / Does + فاعل + فعل?'},
  ex:[{en:'I study English every evening.',ar:'بدرس إنجليزي كل مساء.'},{en:'She works in a hospital.',ar:'هي بتشتغل في مستشفى.'},{en:'Water boils at 100 degrees.',ar:'الميه بتغلي عند ١٠٠ درجة.'}],
- mistakes:[{wrong:'She work here.',right:'She works here.',why:'مع he / she / it بنضيف s للفعل.'},{wrong:'He don\'t like tea.',right:'He doesn\'t like tea.',why:'مع he / she / it بنقول doesn\'t.'}],
+ mistakes:[{wrong:'She work here.',right:'She works here.',whyEn:"Add s to the verb with he, she and it.",why:'مع he / she / it بنضيف s للفعل.'},{wrong:'He don\'t like tea.',right:'He doesn\'t like tea.',whyEn:"With he, she and it the negative is doesn't.",why:'مع he / she / it بنقول doesn\'t.'}],
  quiz:[{q:'اختار: My brother ___ football every Friday.',opts:['play','plays','is playing'],a:1,why:['غلط: الفاعل مفرد غايب فلازم s.','صح: plays مع he / she / it.','غلط: is playing لحظة مش عادة.']},
   {q:'أنهي كلمة بتدل على المضارع البسيط؟',opts:['now','yesterday','usually'],a:2,why:['غلط: now للمستمر.','غلط: yesterday للماضي.','صح: usually عادة، فمضارع بسيط.']}]},
 
@@ -1057,7 +1057,7 @@ const TENSES=[
  signals:['now','right now','at the moment','look!','listen!','these days','tomorrow (مرتّب)'],
  form:{aff:'am / is / are + فعل + ing',neg:'am / is / are + not + فعل + ing',que:'Am / Is / Are + فاعل + فعل + ing?'},
  ex:[{en:'I am writing a sentence now.',ar:'أنا بكتب جملة دلوقتي.'},{en:'They are playing in the garden.',ar:'هم بيلعبوا في الجنينة.'},{en:'She is meeting her teacher tomorrow.',ar:'هي مقابلة مدرسها بكرة (موعد متفق عليه).'}],
- mistakes:[{wrong:'He is study now.',right:'He is studying now.',why:'بعد am / is / are الفعل بياخد ing.'},{wrong:'I am knowing the answer.',right:'I know the answer.',why:'أفعال زي know / like / want / believe مش بتستخدم في المستمر.'}],
+ mistakes:[{wrong:'He is study now.',right:'He is studying now.',whyEn:"After am, is and are the verb takes ing.",why:'بعد am / is / are الفعل بياخد ing.'},{wrong:'I am knowing the answer.',right:'I know the answer.',whyEn:"Verbs like know, like, want and believe are not used in the continuous.",why:'أفعال زي know / like / want / believe مش بتستخدم في المستمر.'}],
  quiz:[{q:'اختار: Listen! Someone ___ at the door.',opts:['knocks','is knocking','knocked'],a:1,why:['غلط: knocks عادة.','صح: Listen! معناها دلوقتي.','غلط: knocked ماضي.']},
   {q:'إيه الغلط في: She are reading؟',opts:['are لازم is','reading لازم read','مفيش غلط'],a:0,why:['صح: she → is.','غلط: بعد is بنستخدم ing.','غلط: فيه غلط.']}]},
 
@@ -1065,7 +1065,7 @@ const TENSES=[
  signals:['just','already','yet','ever','never','since','for','so far','recently'],
  form:{aff:'have / has + التصريف التالت',neg:'haven\'t / hasn\'t + التصريف التالت',que:'Have / Has + فاعل + التصريف التالت?'},
  ex:[{en:'I have finished my homework.',ar:'خلصت واجبي (وأثره لسه).'},{en:'She has lived here since 2020.',ar:'هي ساكنة هنا من ٢٠٢٠.'},{en:'Have you ever been to Alexandria?',ar:'زار الإسكندرية قبل كده؟'}],
- mistakes:[{wrong:'I have finished it yesterday.',right:'I finished it yesterday.',why:'مع وقت محدد في الماضي بنستخدم الماضي البسيط.'},{wrong:'She has went home.',right:'She has gone home.',why:'بعد has بنستخدم التصريف التالت gone مش went.'}],
+ mistakes:[{wrong:'I have finished it yesterday.',right:'I finished it yesterday.',whyEn:"With a definite past time use the past simple, not the present perfect.",why:'مع وقت محدد في الماضي بنستخدم الماضي البسيط.'},{wrong:'She has went home.',right:'She has gone home.',whyEn:"After has use the third form (gone), not went.",why:'بعد has بنستخدم التصريف التالت gone مش went.'}],
  quiz:[{q:'اختار: I ___ my keys. I can\'t find them.',opts:['lose','lost','have lost'],a:2,why:['غلط: lose مضارع.','غلط: lost ماضي بوقت محدد، والجملة مش بتحدد وقت.','صح: have lost — النتيجة لسه موجودة دلوقتي.']},
   {q:'اختار: She has worked here ___ 2019.',opts:['for','since','from'],a:1,why:['غلط: for + مدة.','صح: since + نقطة بداية.','غلط: from مش مع المضارع التام كده.']}]},
 
@@ -1073,7 +1073,7 @@ const TENSES=[
  signals:['for','since','all day','lately','how long'],
  form:{aff:'have / has been + فعل + ing',neg:'haven\'t / hasn\'t been + فعل + ing',que:'Have / Has + فاعل + been + فعل + ing?'},
  ex:[{en:'I have been studying for two hours.',ar:'بذاكر من ساعتين (ولسه).'},{en:'She has been working here since 2019.',ar:'هي بتشتغل هنا من ٢٠١٩.'},{en:'It has been raining all day.',ar:'الدنيا بتمطر طول اليوم.'}],
- mistakes:[{wrong:'I have been knowing him for years.',right:'I have known him for years.',why:'know مش بيتستخدم في المستمر.'},{wrong:'I am studying since morning.',right:'I have been studying since morning.',why:'since مع المضارع التام المستمر.'}],
+ mistakes:[{wrong:'I have been knowing him for years.',right:'I have known him for years.',whyEn:"know is not used in the continuous.",why:'know مش بيتستخدم في المستمر.'},{wrong:'I am studying since morning.',right:'I have been studying since morning.',whyEn:"since here needs the present perfect continuous, not the present continuous.",why:'since مع المضارع التام المستمر.'}],
  quiz:[{q:'اختار: My eyes are red because I ___ TV all evening.',opts:['watch','have been watching','watched'],a:1,why:['غلط: watch مضارع بسيط.','صح: النشاط لسه مأثر دلوقتي.','غلط: watched ماضي بوقت محدد.']},
   {q:'اختار: How long ___ English?',opts:['do you learn','have you been learning','are you learning'],a:1,why:['غلط: do you learn عادة.','صح: how long + مضارع تام مستمر.','غلط: are you learning دلوقتي بس.']}]},
 
@@ -1081,7 +1081,7 @@ const TENSES=[
  signals:['yesterday','last week','in 2010','two days ago','then','when'],
  form:{aff:'فعل + ed أو تصريف تاني شاذ',neg:'didn\'t + فعل أصلي',que:'Did + فاعل + فعل أصلي?'},
  ex:[{en:'I visited my uncle yesterday.',ar:'زرت عمي أمس.'},{en:'They went to the market last Friday.',ar:'هم راحوا السوق الجمعة اللي فاتت.'},{en:'Did you watch the match?',ar:'شفت الماتش؟'}],
- mistakes:[{wrong:'I didn\'t went there.',right:'I didn\'t go there.',why:'بعد didn\'t الفعل أصلي.'},{wrong:'He goed home.',right:'He went home.',why:'go فعل شاذ: went.'}],
+ mistakes:[{wrong:'I didn\'t went there.',right:'I didn\'t go there.',whyEn:"After didn't use the base verb.",why:'بعد didn\'t الفعل أصلي.'},{wrong:'He goed home.',right:'He went home.',whyEn:"go is irregular: went.",why:'go فعل شاذ: went.'}],
  quiz:[{q:'اختار: We ___ the film last night.',opts:['see','saw','have seen'],a:1,why:['غلط: see مضارع.','صح: last night ماضي محدد.','غلط: have seen مع وقت مش محدد.']},
   {q:'إيه الغلط في: Did she cooked dinner؟',opts:['cooked لازم cook','Did لازم Does','مفيش غلط'],a:0,why:['صح: بعد did الفعل أصلي.','غلط: Did صح للماضي.','غلط: فيه غلط.']}]},
 
@@ -1089,7 +1089,7 @@ const TENSES=[
  signals:['while','when','at 8 o\'clock yesterday','all morning'],
  form:{aff:'was / were + فعل + ing',neg:'wasn\'t / weren\'t + فعل + ing',que:'Was / Were + فاعل + فعل + ing?'},
  ex:[{en:'I was studying at 8 o\'clock yesterday.',ar:'كنت بذاكر الساعة ٨ أمس.'},{en:'While she was cooking, the phone rang.',ar:'وهي بتطبخ، التليفون رن.'},{en:'They weren\'t listening.',ar:'هم ما كانوش بيسمعوا.'}],
- mistakes:[{wrong:'I was study all night.',right:'I was studying all night.',why:'بعد was / were بنستخدم ing.'},{wrong:'While I cooked, he called.',right:'While I was cooking, he called.',why:'while بياخد ماضي مستمر للحدث الطويل.'}],
+ mistakes:[{wrong:'I was study all night.',right:'I was studying all night.',whyEn:"After was and were use verb + ing.",why:'بعد was / were بنستخدم ing.'},{wrong:'While I cooked, he called.',right:'While I was cooking, he called.',whyEn:"while takes the past continuous for the longer action.",why:'while بياخد ماضي مستمر للحدث الطويل.'}],
  quiz:[{q:'اختار: While we ___ football, it started to rain.',opts:['played','were playing','have played'],a:1,why:['غلط: played حدث قصير.','صح: while + ماضي مستمر.','غلط: have played مش مناسب.']},
   {q:'اختار: She ___ TV when I arrived.',opts:['watched','was watching','watches'],a:1,why:['غلط: watched حدث تام.','صح: كانت بتتفرج لما وصلت.','غلط: watches مضارع.']}]},
 
@@ -1097,7 +1097,7 @@ const TENSES=[
  signals:['before','after','by the time','already','when (مع حدثين)'],
  form:{aff:'had + التصريف التالت',neg:'hadn\'t + التصريف التالت',que:'Had + فاعل + التصريف التالت?'},
  ex:[{en:'The train had left before I arrived.',ar:'القطر كان مشي قبل ما أوصل.'},{en:'She had finished her work by 8.',ar:'هي كانت خلصت شغلها قبل ٨.'},{en:'Had you seen him before that day?',ar:'كنت شفته قبل اليوم ده؟'}],
- mistakes:[{wrong:'When I arrived, he already left.',right:'When I arrived, he had already left.',why:'الحدث الأسبق بياخد had + تصريف تالت.'},{wrong:'I had went before he came.',right:'I had gone before he came.',why:'بعد had التصريف التالت gone.'}],
+ mistakes:[{wrong:'When I arrived, he already left.',right:'When I arrived, he had already left.',whyEn:"The earlier action takes had + past participle.",why:'الحدث الأسبق بياخد had + تصريف تالت.'},{wrong:'I had went before he came.',right:'I had gone before he came.',whyEn:"After had use the third form (gone).",why:'بعد had التصريف التالت gone.'}],
  quiz:[{q:'اختار: By the time we arrived, the film ___.',opts:['started','had started','has started'],a:1,why:['غلط: started مش بيوضح الأسبقية.','صح: had started — بدأ قبل وصولنا.','غلط: has started مضارع تام.']},
   {q:'اختار: She told me she ___ the book before.',opts:['reads','had read','has read'],a:1,why:['غلط: reads مضارع.','صح: had read — قبل الكلام.','غلط: has read مش متناسب مع told.']}]},
 
@@ -1105,7 +1105,7 @@ const TENSES=[
  signals:['for','since','all day before','how long'],
  form:{aff:'had been + فعل + ing',neg:'hadn\'t been + فعل + ing',que:'Had + فاعل + been + فعل + ing?'},
  ex:[{en:'He had been waiting for an hour before the bus came.',ar:'كان مستني ساعة قبل ما الأتوبيس يجي.'},{en:'She had been working there for years.',ar:'كانت بتشتغل هناك سنين.'},{en:'Had it been raining before you left?',ar:'كانت بتمطر قبل ما تمشي؟'}],
- mistakes:[{wrong:'He had been wait for an hour.',right:'He had been waiting for an hour.',why:'بعد been بنستخدم ing.'},{wrong:'I had been knowing her.',right:'I had known her.',why:'know مش في المستمر.'}],
+ mistakes:[{wrong:'He had been wait for an hour.',right:'He had been waiting for an hour.',whyEn:"After been use verb + ing.",why:'بعد been بنستخدم ing.'},{wrong:'I had been knowing her.',right:'I had known her.',whyEn:"know is not used in the continuous.",why:'know مش في المستمر.'}],
  quiz:[{q:'اختار: They ___ for two hours when the bus finally came.',opts:['waited','had been waiting','have been waiting'],a:1,why:['غلط: waited مش بيوضح المدة قبل الحدث.','صح: had been waiting — مدة مستمرة قبل حدث ماضي.','غلط: have been waiting بيربط بالحاضر.']},
   {q:'اختار: She was tired because she ___ all day.',opts:['worked','had been working','works'],a:1,why:['غلط: worked مش بيوضح الاستمرار.','صح: had been working all day.','غلط: works مضارع.']}]},
 
@@ -1113,7 +1113,7 @@ const TENSES=[
  signals:['tomorrow','next week','I think','probably','I promise','maybe'],
  form:{aff:'will + فعل أصلي',neg:'won\'t + فعل أصلي',que:'Will + فاعل + فعل أصلي?'},
  ex:[{en:'I will call you tomorrow.',ar:'هكلمك بكرة.'},{en:'It will probably rain.',ar:'غالبًا هتمطر.'},{en:'Will you help me?',ar:'هتساعدني؟'}],
- mistakes:[{wrong:'I will to go.',right:'I will go.',why:'بعد will الفعل من غير to.'},{wrong:'She will goes.',right:'She will go.',why:'بعد will الفعل أصلي دايًما.'}],
+ mistakes:[{wrong:'I will to go.',right:'I will go.',whyEn:"After will the verb takes no to.",why:'بعد will الفعل من غير to.'},{wrong:'She will goes.',right:'She will go.',whyEn:"After will the verb never takes s.",why:'بعد will الفعل أصلي دايًما.'}],
  quiz:[{q:'اختار: Don\'t worry, I ___ you with it.',opts:['help','will help','am helping'],a:1,why:['غلط: help مضارع.','صح: وعد/قرار لحظي → will.','غلط: am helping دلوقتي.']},
   {q:'إيه الغلط في: He will to come؟',opts:['to لازم تتشال','will لازم would','مفيش غلط'],a:0,why:['صح: will + فعل من غير to.','غلط: would لسياق تاني.','غلط: فيه غلط.']}]},
 
@@ -1121,7 +1121,7 @@ const TENSES=[
  signals:['at 8 tomorrow','this time next week','all day tomorrow'],
  form:{aff:'will be + فعل + ing',neg:'won\'t be + فعل + ing',que:'Will + فاعل + be + فعل + ing?'},
  ex:[{en:'At 8 tomorrow I will be studying.',ar:'الساعة ٨ بكرة هكون بذاكر.'},{en:'This time next week we will be travelling.',ar:'نفس الوقت الأسبوع الجاي هنكون مسافرين.'},{en:'Will you be using the computer tonight?',ar:'هتستخدم الكمبيوتر الليلة؟'}],
- mistakes:[{wrong:'I will studying at 8.',right:'I will be studying at 8.',why:'المستقبل المستمر محتاج be + ing.'},{wrong:'She will be study.',right:'She will be studying.',why:'بعد be بنستخدم ing.'}],
+ mistakes:[{wrong:'I will studying at 8.',right:'I will be studying at 8.',whyEn:"The future continuous needs be + verb + ing.",why:'المستقبل المستمر محتاج be + ing.'},{wrong:'She will be study.',right:'She will be studying.',whyEn:"After be use verb + ing.",why:'بعد be بنستخدم ing.'}],
  quiz:[{q:'اختار: This time tomorrow I ___ the exam.',opts:['take','will be taking','will take'],a:1,why:['غلط: take مضارع.','صح: هكون في نص الامتحان → will be taking.','غلط: will take مش بيوضح الاستمرار.']},
   {q:'اختار: Don\'t call at 9, I ___ dinner then.',opts:['will have','will be having','have'],a:1,why:['غلط: will have (ملكية) مش المقصود.','صح: will be having — هكون بتعشى.','غلط: have مضارع.']}]},
 
@@ -1129,7 +1129,7 @@ const TENSES=[
  signals:['by','by the time','before + وقت مستقبل','by then'],
  form:{aff:'will have + التصريف التالت',neg:'won\'t have + التصريف التالت',que:'Will + فاعل + have + التصريف التالت?'},
  ex:[{en:'By 2027 I will have finished school.',ar:'قبل ٢٠٢٧ هكون خلصت المدرسة.'},{en:'She will have left before we arrive.',ar:'هتكون مشيت قبل ما نوصل.'},{en:'Will you have written the report by Sunday?',ar:'هتكون كتبت التقرير قبل الحد؟'}],
- mistakes:[{wrong:'By next year I will finish it.',right:'By next year I will have finished it.',why:'by + وقت مستقبل معناها خلص قبل كده → will have + تصريف تالت.'},{wrong:'I will have went.',right:'I will have gone.',why:'التصريف التالت gone.'}],
+ mistakes:[{wrong:'By next year I will finish it.',right:'By next year I will have finished it.',whyEn:"by plus a future time means the action is finished before it, so will have + past participle.",why:'by + وقت مستقبل معناها خلص قبل كده → will have + تصريف تالت.'},{wrong:'I will have went.',right:'I will have gone.',whyEn:"The third form of go is gone.",why:'التصريف التالت gone.'}],
  quiz:[{q:'اختار: By the end of this month, we ___ the course.',opts:['finish','will finish','will have finished'],a:2,why:['غلط: finish مضارع.','غلط: will finish مش بيوضح إنها خلصت قبل الحد.','صح: will have finished.']},
   {q:'اختار: By the time you read this, I ___ .',opts:['will leave','will have left','leave'],a:1,why:['غلط: will leave مش بيوضح الأسبقية.','صح: will have left.','غلط: leave مضارع.']}]},
 
@@ -1137,7 +1137,7 @@ const TENSES=[
  signals:['by … for','by the time … for'],
  form:{aff:'will have been + فعل + ing',neg:'won\'t have been + فعل + ing',que:'Will + فاعل + have been + فعل + ing?'},
  ex:[{en:'By June I will have been studying English for six years.',ar:'قبل يونيو هكون بدرس إنجليزي ست سنين.'},{en:'Next month she will have been working here for a decade.',ar:'الشهر الجاي هتكون شغالة هنا عشر سنين.'},{en:'Will you have been living here for a year by then?',ar:'هتكون ساكن هنا سنة قبل كده؟'}],
- mistakes:[{wrong:'By June I will study English for six years.',right:'By June I will have been studying English for six years.',why:'مدة مستمرة لحد نقطة مستقبلية → will have been + ing.'},{wrong:'He will have been work here.',right:'He will have been working here.',why:'بعد been بنستخدم ing.'}],
+ mistakes:[{wrong:'By June I will study English for six years.',right:'By June I will have been studying English for six years.',whyEn:"A length of time up to a future point takes will have been + verb + ing.",why:'مدة مستمرة لحد نقطة مستقبلية → will have been + ing.'},{wrong:'He will have been work here.',right:'He will have been working here.',whyEn:"After been use verb + ing.",why:'بعد been بنستخدم ing.'}],
  quiz:[{q:'اختار: Next month they ___ married for ten years.',opts:['will be','will have been','are'],a:1,why:['غلط: will be مش بيوضح المدة.','صح: will have been married for ten years.','غلط: are مضارع.']},
   {q:'اختار: By 2030, I ___ in this school for eight years.',opts:['will teach','will have been teaching','teach'],a:1,why:['غلط: will teach مش بيوضح المدة المستمرة.','صح: will have been teaching.','غلط: teach مضارع.']}]}
 ];
@@ -1150,7 +1150,7 @@ const CONTRASTS=[
    ['She is working on a project this week.','مؤقت'],
    ['He always plays tennis.','always مع البسيط'],
    ['He is always losing his keys!','always + مستمر = ازعاج/تكرار مزعج']],
-  why:'البسيط للحاجة الثابتة أو المتكررة، والمستمر للحاجة المؤقتة اللي بتحصل حوليها.'},
+  notesEn:["a fixed habit", "happening now", "her job", "temporary, this week only", "always with the simple = habit", "always + continuous = an annoying repeated action"],whyEn:"The simple is for something fixed or repeated; the continuous is for something temporary happening around now.",why:'البسيط للحاجة الثابتة أو المتكررة، والمستمر للحاجة المؤقتة اللي بتحصل حوليها.'},
  {id:'c2',t:'Past Simple ضد Present Perfect',rows:[
    ['I saw him yesterday.','وقت محدد خلص'],
    ['I have seen him today.','الفترة لسه مفتوحة'],
@@ -1158,7 +1158,7 @@ const CONTRASTS=[
    ['She has lived in Cairo for five years.','لسه ساكنة'],
    ['When did you arrive?','سؤال بـ when = ماضي بسيط'],
    ['Have you ever been to Luxor?','تجربة في العمر، من غير وقت']],
-  why:'لو فيه وقت محدد في الماضي → ماضي بسيط. لو بتتكلم عن تجربة أو نتيجة لسه موجودة → مضارع تام.'},
+  notesEn:["a finished time", "the period is still open", "she does not live there now", "she still lives there", "when asks about a finished past time, so past simple", "a life experience with no time"],whyEn:"A definite past time takes the past simple. A life experience or a result that still matters takes the present perfect.",why:'لو فيه وقت محدد في الماضي → ماضي بسيط. لو بتتكلم عن تجربة أو نتيجة لسه موجودة → مضارع تام.'},
  {id:'c3',t:'will ضد going to',rows:[
    ['I will help you.','قرار لحظي أو وعد'],
    ['I am going to study tonight.','نية متخذة قبل الكلام'],
@@ -1166,7 +1166,7 @@ const CONTRASTS=[
    ['I think it will rain tomorrow.','توقع برأي'],
    ['The phone is ringing. I will answer it.','قرار في اللحظة'],
    ['We are going to visit my uncle on Friday.','خطة']],
-  why:'will للقرار اللحظي والوعد والتوقع بالرأي. going to للنية اللي اتقررت قبل الكلام والتوقع اللي فيه دليل.'}
+  notesEn:["a decision now, or a promise", "an intention decided before speaking", "a prediction from evidence you can see", "a prediction as an opinion", "a decision at the moment", "a plan"],whyEn:"will is for a decision at the moment, a promise, or a prediction based on opinion. going to is for an intention decided earlier and a prediction based on evidence you can see.",why:'will للقرار اللحظي والوعد والتوقع بالرأي. going to للنية اللي اتقررت قبل الكلام والتوقع اللي فيه دليل.'}
 ];
 
 ;
@@ -2924,7 +2924,7 @@ function viewTense(app,id){
   h+='</div>';
   h+='<div class="card"><h3>الكلمات اللي بتدل عليه</h3><div class="chips">'+t.signals.map(s=>'<span class="chip en">'+esc(s)+'</span>').join('')+'</div></div>';
   h+='<div class="card"><h3>أمثلة</h3>'+t.ex.map(e=>'<div class="ex">'+enBox(e.en)+speakBtn(e.en)+copyBtn(e.en)+'<div class="ar">'+esc(e.ar)+'</div></div>').join('')+'</div>';
-  if(t.mistakes&&t.mistakes.length){h+='<div class="card"><h3>أخطاء شائعة</h3>'+t.mistakes.map(m=>'<div class="issue"><div class="io"><span class="x en">'+esc(m.wrong)+'</span><span>←</span><span class="v en">'+esc(m.right)+'</span></div><div class="iw">'+esc(m.why)+'</div></div>').join('')+'</div>';}
+  if(t.mistakes&&t.mistakes.length){h+='<div class="card"><h3>أخطاء شائعة</h3>'+t.mistakes.map(m=>'<div class="issue"><div class="io"><span class="x en">'+esc(m.wrong)+'</span><span>←</span><span class="v en">'+esc(m.right)+'</span></div><div class="iw"><span class="en">'+esc(m.whyEn||'')+'</span><br><span>'+esc(m.why)+'</span></div></div>').join('')+'</div>';}
   h+='<div class="card"><h3>تدريب</h3><div id="quiz-'+t.id+'">'+quizHTML(t.quiz,t.id)+'</div></div>';
   if(nx)h+='<a class="card cta" href="#/tense/'+nx.id+'"><b>الزمن اللي بعده: '+esc(nx.name)+'</b><span>'+esc(nx.ar)+'</span></a>';
   h+='<div class="btn-row"><a class="btn" href="#/contrasts">صفحة الفروق</a><a class="btn ghost" href="#/grammar">سلّم القواعد</a></div>';
@@ -2936,8 +2936,9 @@ function viewContrasts(app){
   let h=crumb([{t:'الأزمنة',href:'#/tenses'},{t:'الفروق'}]);
   h+='<h1>الفروق اللي بتتلخبط</h1>';
   CONTRASTS.forEach(c=>{
-    h+='<div class="card"><h3>'+esc(c.t)+'</h3><div class="small muted">'+esc(c.why)+'</div><table><tr><th>الجملة</th><th>معناها</th></tr>';
-    c.rows.forEach(r=>{h+='<tr><td class="en">'+wrapEn(r[0])+speakBtn(r[0])+'</td><td>'+esc(r[1])+'</td></tr>';});
+    h+='<div class="card"><h3>'+esc(c.t)+'</h3>'+bi(c.whyEn||'',c.why)+'<table><tr><th>الجملة</th><th>المعنى · Meaning</th></tr>';
+    const ne=c.notesEn||[];
+    c.rows.forEach((r,ri)=>{h+='<tr><td class="en">'+wrapEn(r[0])+speakBtn(r[0])+'</td><td><span class="en">'+esc(ne[ri]||'')+'</span><br><span>'+esc(r[1])+'</span></td></tr>';});
     h+='</table></div>';
   });
   h+='<div class="btn-row"><a class="btn primary" href="#/tenses">كل الأزمنة</a><a class="btn" href="#/grammar">سلّم القواعد</a></div>';
