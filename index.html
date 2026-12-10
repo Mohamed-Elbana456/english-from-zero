@@ -1185,20 +1185,143 @@ const IRREG=[
 ];
 
 const TOPWORDS=[
- ['the','الـ (أداة تعريف)'],['be','يكون'],['and','و'],['of','من / بتاع'],['a','أداة تنكير'],['in','في'],['to','إلى / عشان'],['have','يملك / عنده'],['it','هو / هي (لغير العاقل)'],['you','انت / انتو'],
- ['he','هو'],['she','هي'],['they','هم'],['we','إحنا'],['I','أنا'],['not','مش / لا'],['that','ده / اللي'],['for','لـ / لمدة'],['on','على'],['with','مع'],
- ['as','كـ / زي'],['do','يعمل'],['at','عند / في (وقت)'],['this','ده'],['but','لكن'],['his','بتاعه (للمذكر)'],['from','من'],['by','بواسطة / جنب'],['they','هم'],['we','إحنا'],
- ['say','يقول'],['her','بتاعها / إياها'],['she','هي'],['or','أو'],['an','أداة تنكير قبل متحرك'],['will','هيكون / هيعمل'],['my','بتاعي'],['one','واحد'],['all','كل'],['would','كان هـ'],
- ['there','هناك / فيه'],['their','بتاعهم'],['what','إيه'],['so','فـ / كده'],['up','فوق'],['out','بره'],['if','لو'],['about','عن / حوالي'],['who','مين'],['get','يحصل على'],
- ['which','اللي (للأشياء)'],['go','يروح'],['me','إيايا'],['when','إمتى'],['make','يعمل / يصنع'],['can','يقدر'],['like','يحب / زي'],['time','وقت'],['no','لأ / مفيش'],['just','بالظبط / لسه'],
- ['him','إياه'],['know','يعرف'],['take','ياخد'],['people','ناس'],['into','جوه'],['year','سنة'],['your','بتاعك'],['good','كويس'],['some','شوية / بعض'],['could','كان يقدر'],
- ['them','إياهم'],['see','يشوف'],['other','تاني'],['than','من (في المقارنة)'],['then','بعد كده'],['now','دلوقتي'],['look','يبص'],['only','بس'],['come','يجي'],['its','بتاعه (لغير العاقل)'],
- ['over','فوق / خلص'],['think','يفكر / يظن'],['also','كمان'],['back','ورا / يرجع'],['after','بعد'],['use','يستخدم'],['two','اتنين'],['how','إزاي'],['our','بتاعنا'],['work','شغل / يشتغل'],
- ['first','أول'],['well','كويس'],['way','طريق / طريقة'],['even','حتى'],['new','جديد'],['want','عايز'],['because','عشان / لأن'],['any','أي'],['these','دول'],['give','يدي'],
- ['day','يوم'],['most','أغلب'],['us','إحنا (مفعول)'],['is','يكون (مع he/she/it)'],['are','يكون (مع you/we/they)'],['was','كان (مفرد)'],['were','كانوا'],['has','عنده (مع he/she/it)'],['had','كان عنده'],['did','عمل (ماضي)'],
- ['does','بيعمل (مع he/she/it)'],['going','رايح'],['been','كان (التصريف التالت)'],['before','قبل'],['more','أكتر'],['here','هنا'],['through','من خلال'],['where','فين'],['much','كتير'],['should','لازم / المفروض'],
- ['very','جدًا'],['still','لسه'],['between','بين'],['both','الاتنين'],['each','كل واحد'],['few','قليل'],['many','كتير (للمعدود)'],['own','بتاعه / نفسه'],['same','نفس'],['right','صح / يمين'],
- ['left','شمال / ساب'],['life','حياة'],['water','ميه'],['school','مدرسة'],['friend','صاحب'],['family','عيلة'],['food','أكل'],['health','صحة'],['money','فلوس'],['study','يدرس']
+["the","الـ (أداة تعريف)"],
+["be","يكون"],
+["and","و"],
+["of","من / بتاع"],
+["a","أداة تنكير"],
+["in","في"],
+["to","إلى / عشان"],
+["have","يملك / عنده"],
+["it","هو / هي (لغير العاقل)"],
+["you","انت / انتو"],
+["he","هو"],
+["she","هي"],
+["they","هم"],
+["we","إحنا"],
+["I","أنا"],
+["not","مش / لا"],
+["that","ده / اللي"],
+["for","لـ / لمدة"],
+["on","على"],
+["with","مع"],
+["as","كـ / زي"],
+["do","يعمل"],
+["at","عند / في (وقت)"],
+["this","ده"],
+["but","لكن"],
+["his","بتاعه (للمذكر)"],
+["from","من"],
+["by","بواسطة / جنب"],
+["say","يقول"],
+["her","بتاعها / إياها"],
+["or","أو"],
+["an","أداة تنكير قبل متحرك"],
+["will","هيكون / هيعمل"],
+["my","بتاعي"],
+["one","واحد"],
+["all","كل"],
+["would","كان هـ"],
+["there","هناك / فيه"],
+["their","بتاعهم"],
+["what","إيه"],
+["so","فـ / كده"],
+["up","فوق"],
+["out","بره"],
+["if","لو"],
+["about","عن / حوالي"],
+["who","مين"],
+["get","يحصل على"],
+["which","اللي (للأشياء)"],
+["go","يروح"],
+["me","إيايا"],
+["when","إمتى"],
+["make","يعمل / يصنع"],
+["can","يقدر"],
+["like","يحب / زي"],
+["time","وقت"],
+["no","لأ / مفيش"],
+["just","بالظبط / لسه"],
+["him","إياه"],
+["know","يعرف"],
+["take","ياخد"],
+["people","ناس"],
+["into","جوه"],
+["year","سنة"],
+["your","بتاعك"],
+["good","كويس"],
+["some","شوية / بعض"],
+["could","كان يقدر"],
+["them","إياهم"],
+["see","يشوف"],
+["other","تاني"],
+["than","من (في المقارنة)"],
+["then","بعد كده"],
+["now","دلوقتي"],
+["look","يبص"],
+["only","بس"],
+["come","يجي"],
+["its","بتاعه (لغير العاقل)"],
+["over","فوق / خلص"],
+["think","يفكر / يظن"],
+["also","كمان"],
+["back","ورا / يرجع"],
+["after","بعد"],
+["use","يستخدم"],
+["two","اتنين"],
+["how","إزاي"],
+["our","بتاعنا"],
+["work","شغل / يشتغل"],
+["first","أول"],
+["well","كويس"],
+["way","طريق / طريقة"],
+["even","حتى"],
+["new","جديد"],
+["want","عايز"],
+["because","عشان / لأن"],
+["any","أي"],
+["these","دول"],
+["give","يدي"],
+["day","يوم"],
+["most","أغلب"],
+["us","إحنا (مفعول)"],
+["is","يكون (مع he/she/it)"],
+["are","يكون (مع you/we/they)"],
+["was","كان (مفرد)"],
+["were","كانوا"],
+["has","عنده (مع he/she/it)"],
+["had","كان عنده"],
+["did","عمل (ماضي)"],
+["does","بيعمل (مع he/she/it)"],
+["going","رايح"],
+["been","كان (التصريف التالت)"],
+["before","قبل"],
+["more","أكتر"],
+["here","هنا"],
+["through","من خلال"],
+["where","فين"],
+["much","كتير"],
+["should","لازم / المفروض"],
+["very","جدًا"],
+["still","لسه"],
+["between","بين"],
+["both","الاتنين"],
+["each","كل واحد"],
+["few","قليل"],
+["many","كتير (للمعدود)"],
+["own","بتاعه / نفسه"],
+["same","نفس"],
+["right","صح / يمين"],
+["left","شمال / ساب"],
+["life","حياة"],
+["water","ميه"],
+["school","مدرسة"],
+["friend","صاحب"],
+["family","عيلة"],
+["food","أكل"],
+["health","صحة"],
+["money","فلوس"],
+["study","يدرس"]
 ];
 
 const NUMREF={
@@ -1276,6 +1399,88 @@ const EXAMTIPS=[
  ['راجع في الآخر','راجع: s / ed / a / an / حروف كبيرة / نقاط. الأخطاء دي بتاخد درجات أكتر مما تتخيل.'],
  ['خد نفسك','التوتر بيضيّع وقت. لو قفلت من سؤال، سيبه وارجع له.']
 ];
+
+/* ===== English side of the reference library (paired with the Arabic above) ===== */
+const MISTAKES_EN=[
+ 'agree is a verb, not an adjective, so it needs no am.',
+ 'A singular job needs a: He is a teacher.',
+ 'Age is be + years old, not have.',
+ 'explain takes to before the person.',
+ 'discuss takes no about.',
+ 'information has no plural.',
+ 'advice is uncountable: a piece of advice.',
+ "After didn't use the base verb.",
+ "With she the negative is doesn't.",
+ 'since takes the present perfect, not the continuous.',
+ 'for plus a length of time takes the present perfect.',
+ 'depend on, not depend of.',
+ 'married to, not married with.',
+ 'at the same time, not in the same time.',
+ 'Do not use er together with more.',
+ 'good becomes better, not more good.',
+ 'on foot, not by foot.',
+ 'homework is uncountable.',
+ 'people is plural, so it takes are.',
+ 'suggest does not take to plus a person.',
+ 'After look forward to use verb + ing.',
+ 'despite takes no of.',
+ 'bored describes how you feel; boring describes the thing.',
+ 'who is for people, which is for things.',
+ 'arrive in a city, arrive at a small place.'
+];
+const CHECKLIST_EN=[
+ 'I read the whole question and know what it asks for (paragraph, letter or opinion).',
+ 'I wrote a clear first sentence with my idea.',
+ 'Every sentence has a subject and a verb.',
+ 'I used linking words (because / but / so / for example).',
+ 'I checked the s with he, she and it.',
+ 'I checked ed and the third form of the verb.',
+ 'Capital letters at the start of sentences, for places and for days.',
+ 'A full stop at the end of every sentence.',
+ 'The number of words is within what the question asks.',
+ 'No Arabic word written in English letters.'
+];
+const EXAMTIPS_EN=[
+ ['Read the whole paper first','Spend two minutes looking at every question before you start, and mark which ones are easy and which take time.'],
+ ['Divide your time','If the paper is two hours with four sections, give each section the time it deserves and keep five minutes for checking.'],
+ ['Start with what you know','You do not have to answer in order. Do the ones you are sure of first, then come back to the hard ones.'],
+ ['Reading: read the question before the passage','Then you know what to look for while you read, which saves time.'],
+ ['Grammar: rule out the two wrong choices','Usually one is wrong in the tense and one is wrong in agreement, and one answer is left.'],
+ ['Writing: plan for three minutes','Write your points first (idea, example, conclusion), then write the paragraph from them.'],
+ ['Write with a pen and clear handwriting','An answer the marker cannot read loses marks.'],
+ ['Never leave a question blank','Even if you are not sure, choose the closest answer. A blank scores zero.'],
+ ['Check at the end','Check s / ed / a / an / capital letters / full stops. These mistakes lose marks you already earned.'],
+ ['Breathe','Stress wastes time. If a question blocks you, leave it and come back to it.']
+];
+const TEMPLATES_EN={
+ para:{goal:'A topic sentence, two supporting sentences and a closing sentence.',
+  frame:['Topic sentence with your idea: "In my opinion, social media has both benefits and risks."','Support with an example: "For example, it helps students share ideas quickly."','Second support: "However, spending too much time online can affect sleep."','Closing: "Therefore, we should use it carefully."'],
+  tip:'One idea per sentence. If a sentence gets too long, split it.'},
+ letter:{goal:'Greeting, reason for writing, details, closing.',
+  frame:['Dear Ahmed,','Thanks for your last message. I am writing to tell you about my new school.','It is bigger than my old one, and the teachers are helpful.','Write back soon!','Best wishes,','Mohamed'],
+  tip:'Informal letter: Dear plus the name, closing Best wishes. Formal letter: Dear Sir or Madam, closing Yours sincerely.'},
+ opinion:{goal:'Your opinion, two reasons, one opposing view and a conclusion.',
+  frame:['In my opinion, learning English early is important.','Firstly, children learn sounds faster.','Secondly, it opens more study choices later.','Some people argue that it is too early, but I disagree.','Therefore, schools should start early.'],
+  tip:'Do not add a new opinion in the conclusion. The conclusion sums up what you already said.'}
+};
+const IRREG_EN=['The three forms never change','ought / aught','i to a to u','o to e to en','ew to own','Only one letter changes','Third form ends in en','Fully irregular verbs'];
+const PREP_EN=['Time','Place','Movement','Prepositions fixed to a word (learn them with the word)'];
+const LIB_EN={
+ verbs:'Eight pattern groups; each verb shows its three forms and an example.',
+ words:'Ordered by how common the word is, with its Arabic meaning, and a mark on words you met in a lesson.',
+ nums:'From zero to a million, the days and months, and how to say the time and a price.',
+ prep:'Time, place and movement, plus the prepositions that come fixed to a word.',
+ mist:'The wrong form, the right form, and one reason why.',
+ templ:'A paragraph, a letter and an opinion piece, with sentence starters and a checklist before you hand in.',
+ exam:'How to divide the time, read the question, and protect the marks you have earned.',
+ tenses:'Every tense in full, plus the page for the ones that get mixed up.'
+};
+
+const TOPWORDS_EN={"the": "the one already known","be": "to exist or to have a quality","and": "joins two ideas","of": "shows belonging or amount","a": "one, not a particular one","in": "inside a space or a period","to": "towards; or before a verb","have": "to own or to hold","it": "the thing already mentioned","you": "the person spoken to","he": "a male person","she": "a female person","they": "more than one person","we": "the speaker and others","I": "the speaker","not": "makes a sentence negative","that": "points to something further; or joins a clause","for": "purpose, or a length of time","on": "on a surface, or on a day","with": "together, or using something","as": "in the role of; or while","do": "to perform an action; or helps questions","at": "at a point in time or place","this": "points to something near","but": "shows a contrast","his": "belonging to a male person","from": "the starting point","by": "next to; or how something is done","say": "to speak words","her": "belonging to a female person","or": "gives a second choice","an": "one, before a vowel sound","will": "the future, or a promise","my": "belonging to the speaker","one": "the number 1","all": "every part, the whole","would": "a polite wish or a imagined situation","there": "in that place; or introduces that something exists","their": "belonging to them","what": "asks about a thing","so": "therefore; or very","up": "towards a higher place","out": "away from inside","if": "on one condition","about": "on the subject of; or nearly","who": "asks or refers to a person","get": "to receive or to become","which": "refers to a thing","go": "to move to another place","me": "the speaker as an object","when": "asks about a time","make": "to create or to cause","can": "to be able to","like": "similar to; or to enjoy","time": "hours, days and moments","no": "the opposite of yes; not any","just": "only a moment ago; or only","him": "a male person as an object","know": "to have information in your mind","take": "to move something with you","people": "more than one person","into": "towards the inside","year": "twelve months","your": "belonging to you","good": "of high quality","some": "an unstated amount","could": "past of can; or a possibility","them": "more than one person as an object","see": "to notice with your eyes","other": "a different one","than": "used when comparing","then": "at that time; or next","now": "at this moment","look": "to turn your eyes to something","only": "no more than that","come": "to move towards the speaker","its": "belonging to a thing","over": "above; or finished","think": "to use your mind","also": "in addition","back": "to the previous place","after": "later than","use": "to do something with a thing","two": "the number 2","how": "asks about the way","our": "belonging to us","work": "a job, or to do a job","first": "number one in order","well": "in a good way","way": "a method, or a road","even": "used to add a stronger example","new": "not old","want": "to wish to have","because": "gives the reason","any": "one of them, it does not matter which","these": "points to things near, plural","give": "to hand something to someone","day": "twenty-four hours","most": "the largest part","us": "we as an object","is": "be with he, she or it","are": "be with you, we or they","was": "be in the past, singular","were": "be in the past, plural","has": "have with he, she or it","had": "have in the past","did": "do in the past; or helps questions","does": "do with he, she or it","going": "moving; or about to do something","been": "the third form of be","before": "earlier than","more": "a larger amount","here": "in this place","through": "from one side to the other","where": "asks about a place","much": "a large amount, uncountable","should": "the right thing to do","very": "to a high degree","still": "continuing until now","between": "in the space separating two things","both": "the two together","each": "every one, one by one","few": "a small number","many": "a large number, countable","own": "belonging to you","same": "not different","right": "correct; or the opposite of left","left": "the opposite of right; or went away","life": "the time you are alive","water": "the liquid we drink","school": "the place where you study","friend": "a person you like and trust","family": "your parents and relatives","food": "what you eat","health": "how well your body is","money": "coins and notes you pay with","study": "to learn about a subject"};
+
+const PREP_EN_ROWS=["a clock time or a moment", "a day or a date", "a month, a year or a part of the day", "a length of time", "a starting point in the past", "inside a period", "before, or up to a point", "up to that time", "inside something, or in a city or country", "on a surface", "a point", "below / above", "between two / among a group", "beside / close to", "facing", "at the back / at the front", "towards a place", "towards the inside", "from the inside to the outside", "the start and the end of a journey", "from one side to the other", "following the length of something", "you like it and want to know more", "you do it well", "it makes you scared", "it is decided by that", "you pay attention to the sound", "you stay until it comes", "at a small place / in a city or country", "your husband or wife", "you feel good about it", "your mind is on it", "you say sorry for it", "you make it clear to that person"];
+const NUMREF_EN=["21 = twenty-one (a hyphen between tens and units).", "100 = a hundred, 200 = two hundred (no s).", "1,000 = a thousand, 2,000 = two thousand.", "1,000,000 = a million.", "The year 2026 is said 'twenty twenty-six' or 'two thousand and twenty-six'.", "Numbers after the decimal point are said digit by digit: 3.75 = three point seven five."];
+const DATEREF_EN=["A date is written 5 May 2026 or May 5th, 2026.", "It is said 'the fifth of May' or 'May the fifth'.", "With a day: on Monday. With a date: on 5 May. With a month alone: in May. With a year: in 2026.", "Time: 7:00 = seven o'clock, 7:15 = quarter past seven, 7:30 = half past seven, 7:45 = quarter to eight, 7:10 = ten past seven."];
 
 ;
 /* ==== qbank.js ==== */
@@ -2814,11 +3019,11 @@ const LIB=[
 function viewLibrary(app){
   navActive('lib');
   let h=crumb([{t:'الرئيسية',href:'#'},{t:'المكتبة'}]);
-  h+='<h1>المكتبة</h1><p class="muted">مرجع مفتوح في أي وقت، مش درس تمشي فيه بالترتيب. كل كلمة أو عبارة إنجليزية قابلة للضغط عشان تسمع نطقها.</p><div class="list">';
+  h+='<h1>المكتبة <span class="en small">· Reference library</span></h1><p class="muted">مرجع مفتوح في أي وقت، مش درس تمشي فيه بالترتيب. كل كلمة أو عبارة إنجليزية قابلة للضغط عشان تسمع نطقها.</p><div class="list">';
   LIB.forEach((x,i)=>{
     const href=x.id==='tenses'?'#/tenses':'#/lib/'+x.id;
     const cnt=x.n?(' · '+num(x.n())+' عنصر'):'';
-    h+='<a class="row" href="'+href+'"><span class="n">'+num(i+1)+'</span><span class="t"><b>'+esc(x.t)+'</b><small>'+esc(x.s)+cnt+'</small></span></a>';
+    h+='<a class="row" href="'+href+'"><span class="n">'+num(i+1)+'</span><span class="t"><b>'+esc(x.t)+'</b><small>'+esc(x.s)+cnt+'</small><small class="en">'+esc((typeof LIB_EN!=='undefined'&&LIB_EN[x.id])||'')+'</small></span></a>';
   });
   h+='</div>'+nextCard();
   app.innerHTML=h;
@@ -2829,65 +3034,69 @@ function viewLibSec(app,id){
   let h='';
   if(id==='verbs'){
     h=crumb([{t:'المكتبة',href:'#/library'},{t:'الأفعال الشاذة'}]);
-    h+='<h1>الأفعال الشاذة بالأنماط</h1><p class="muted">مجمّعة بالنمط مش بالحروف: لما تحفظ نمط، تحفظ معاه كل الأفعال اللي زيه.</p>';
-    IRREG.forEach(g=>{
-      h+='<div class="card"><h3>'+esc(g.g)+'</h3><table><tr><th>الأساس</th><th>الماضي</th><th>التالت</th><th>مثال</th></tr>';
+    h+='<h1>الأفعال الشاذة بالأنماط <span class="en small">· Irregular verbs by pattern</span></h1><p class="muted">مجمّعة بالنمط مش بالحروف: لما تحفظ نمط، تحفظ معاه كل الأفعال اللي زيه.</p>';
+    IRREG.forEach((g,gi)=>{
+      h+='<div class="card"><h3>'+esc(g.g)+((typeof IRREG_EN!=='undefined'&&IRREG_EN[gi])?' <span class="en small">· '+esc(IRREG_EN[gi])+'</span>':'')+'</h3><table><tr><th>الأساس</th><th>الماضي</th><th>التالت</th><th>مثال</th></tr>';
       g.rows.forEach(r=>{h+='<tr><td class="w">'+r[0]+speakBtn(r[0])+'</td><td class="w">'+r[1]+speakBtn(r[1])+'</td><td class="w">'+r[2]+speakBtn(r[2])+'</td><td class="en">'+wrapEn(r[3])+'</td></tr>';});
       h+='</table></div>';
     });
     h+=back;
   } else if(id==='words'){
     h=crumb([{t:'المكتبة',href:'#/library'},{t:'أشيع الكلمات'}]);
-    h+='<h1>أشيع الكلمات الإنجليزية</h1><p class="muted">بالترتيب حسب الشيوع. اللي عليه ✓ انت شفته في درس أو في المنهج.</p>';
-    h+='<div class="card"><table><tr><th>#</th><th>الكلمة</th><th>المعنى</th></tr>';
+    h+='<h1>أشيع الكلمات الإنجليزية <span class="en small">· The most common English words</span></h1><p class="muted">بالترتيب حسب الشيوع. اللي عليه ✓ انت شفته في درس أو في المنهج.</p>';
+    h+='<div class="card"><table><tr><th>#</th><th>الكلمة · Word</th><th>المعنى بالإنجليزي · Meaning</th><th>بالعربي</th></tr>';
     TOPWORDS.forEach((w,i)=>{
       const known=!!DICT[w[0].toLowerCase()];
-      h+='<tr><td>'+num(i+1)+'</td><td class="w"><span class="w" data-w="'+esc(w[0])+'">'+esc(w[0])+'</span>'+speakBtn(w[0])+'</td><td>'+esc(known?DICT[w[0].toLowerCase()]:w[1])+(known?' ✓':'')+'</td></tr>';
+      const en=(typeof TOPWORDS_EN!=='undefined'&&TOPWORDS_EN[w[0]])||'';
+      h+='<tr><td>'+num(i+1)+'</td><td class="w"><span class="w" data-w="'+esc(w[0])+'">'+esc(w[0])+'</span>'+speakBtn(w[0])+'</td><td class="en">'+esc(en)+'</td><td>'+esc(known?DICT[w[0].toLowerCase()]:w[1])+(known?' ✓':'')+'</td></tr>';
     });
     h+='</table></div>'+back;
   } else if(id==='nums'){
     h=crumb([{t:'المكتبة',href:'#/library'},{t:'الأرقام والوقت'}]);
-    h+='<h1>الأرقام والتواريخ والوقت والسعر</h1>';
+    h+='<h1>الأرقام والتواريخ والوقت والسعر <span class="en small">· Numbers, dates, time and price</span></h1>';
     h+='<div class="card"><h3>الأرقام</h3><table><tr><th>الرقم</th><th>بالإنجليزي</th><th>بالعربي</th></tr>';
     NUMREF.digits.forEach(r=>{h+='<tr><td>'+esc(r[0])+'</td><td class="w">'+esc(r[1])+speakBtn(r[1])+'</td><td>'+esc(r[2])+'</td></tr>';});
-    h+='</table><ul>'+NUMREF.rules.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+    h+='</table><ul>'+(typeof NUMREF_EN!=='undefined'?NUMREF_EN.map(x=>'<li class="en">'+esc(x)+'</li>').join(''):'')+NUMREF.rules.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
     h+='<div class="card"><h3>الأيام</h3><table><tr><th>اليوم</th><th>بالعربي</th></tr>'+DATEREF.days.map(r=>'<tr><td class="w">'+esc(r[0])+speakBtn(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join('')+'</table></div>';
     h+='<div class="card"><h3>الشهور</h3><table><tr><th>الشهر</th><th>بالعربي</th></tr>'+DATEREF.months.map(r=>'<tr><td class="w">'+esc(r[0])+speakBtn(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join('')+'</table></div>';
-    h+='<div class="card"><h3>التاريخ والوقت والسعر</h3><ul>'+DATEREF.rules.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+    h+='<div class="card"><h3>التاريخ والوقت والسعر</h3><ul>'+(typeof DATEREF_EN!=='undefined'?DATEREF_EN.map(x=>'<li class="en">'+esc(x)+'</li>').join(''):'')+DATEREF.rules.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
     h+='<div class="ex">'+enBox('The meeting is at half past nine on 5 May.')+speakBtn('The meeting is at half past nine on 5 May.')+'</div>';
     h+='<div class="ex">'+enBox('It costs two pounds fifty.')+speakBtn('It costs two pounds fifty.')+'</div></div>'+back;
   } else if(id==='prep'){
     h=crumb([{t:'المكتبة',href:'#/library'},{t:'حروف الجر'}]);
-    h+='<h1>حروف الجر بالموقف</h1><p class="muted">أكتر حاجة بتتلخبط: مش حفظ قائمة، لكن الموقف بيقول أنهي حرف.</p>';
-    PREP.forEach(g=>{
-      h+='<div class="card"><h3>'+esc(g.t)+'</h3><table><tr><th>الحرف</th><th>الاستخدام</th><th>مثال</th></tr>';
-      g.rows.forEach(r=>{h+='<tr><td class="w">'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td class="en">'+wrapEn(r[2])+'</td></tr>';});
+    h+='<h1>حروف الجر بالموقف <span class="en small">· Prepositions by situation</span></h1><p class="muted">أكتر حاجة بتتلخبط: مش حفظ قائمة، لكن الموقف بيقول أنهي حرف.</p>';
+    PREP.forEach((g,gi)=>{
+      h+='<div class="card"><h3>'+esc(g.t)+((typeof PREP_EN!=='undefined'&&PREP_EN[gi])?' <span class="en small">· '+esc(PREP_EN[gi])+'</span>':'')+'</h3><table><tr><th>الحرف</th><th>الاستخدام</th><th>مثال</th></tr>';
+      let pi=0;
+      PREP.forEach(gx=>{if(gx!==g)pi+=gx.rows.length;});
+      g.rows.forEach((r,ri)=>{const en=(typeof PREP_EN_ROWS!=='undefined'&&PREP_EN_ROWS[pi+ri])||'';h+='<tr><td class="w">'+esc(r[0])+'</td><td><span class="en">'+esc(en)+'</span><br><span>'+esc(r[1])+'</span></td><td class="en">'+wrapEn(r[2])+'</td></tr>';});
       h+='</table></div>';
     });
     h+=back;
   } else if(id==='mist'){
     h=crumb([{t:'المكتبة',href:'#/library'},{t:'أخطاء شائعة'}]);
-    h+='<h1>أخطاء المصريين الشائعة</h1><p class="muted">الغلط اللي بيتكرر من طلاب كتير، والصح، والسبب في سطر.</p>';
+    h+='<h1>أخطاء المصريين الشائعة <span class="en small">· Common Egyptian-learner mistakes</span></h1><p class="muted">الغلط اللي بيتكرر من طلاب كتير، والصح، والسبب في سطر.</p>';
     h+='<div class="card">';
     MISTAKES.forEach((m,i)=>{
-      h+='<div class="issue"><div class="io"><span class="x en">'+esc(m[0])+'</span><span>←</span><span class="v en">'+esc(m[1])+'</span></div><div class="iw">'+esc(m[2])+'</div></div>';
+      h+='<div class="issue"><div class="io"><span class="x en">'+esc(m[0])+'</span><span>←</span><span class="v en">'+esc(m[1])+'</span></div><div class="iw"><span class="en">'+esc((typeof MISTAKES_EN!=='undefined'&&MISTAKES_EN[i])||'')+'</span><br><span>'+esc(m[2])+'</span></div></div>';
     });
     h+='</div>'+back;
   } else if(id==='templ'){
     h=crumb([{t:'المكتبة',href:'#/library'},{t:'قوالب الكتابة'}]);
-    h+='<h1>قوالب كتابة للامتحان</h1><p class="muted">قالب مش موضوع جاهز: انت بتحط أفكارك، والقالب بيمنعك تتوه.</p>';
+    h+='<h1>قوالب كتابة للامتحان <span class="en small">· Writing templates for the exam</span></h1><p class="muted">قالب مش موضوع جاهز: انت بتحط أفكارك، والقالب بيمنعك تتوه.</p>';
     TEMPLATES.forEach(t=>{
-      h+='<div class="card"><h3>'+esc(t.t)+'</h3><div class="small muted">'+esc(t.goal)+'</div>';
+      const TE=(typeof TEMPLATES_EN!=='undefined'&&TEMPLATES_EN[t.id])||{};
+      h+='<div class="card"><h3>'+esc(t.t)+'</h3><div class="small muted">الهدف · Goal</div>'+bi(TE.goal||'',t.goal);
       h+='<div class="chips">'+t.starters.map(s=>'<span class="chip en">'+esc(s)+'</span>').join('')+'</div>';
       h+='<div class="small muted" style="margin-top:.4rem">الهيكل</div><ol>'+t.frame.map(f=>'<li class="en">'+esc(f)+'</li>').join('')+'</ol>';
-      h+='<div class="okbox small">'+esc(t.tip)+'</div></div>';
+      h+='<div class="okbox small"><span class="en">'+esc(TE.tip||'')+'</span><br><span>'+esc(t.tip)+'</span></div></div>';
     });
-    h+='<div class="card"><h3>قائمة مراجعة قبل التسليم</h3><div id="chkList">'+CHECKLIST.map((c,i)=>'<label class="chk"><input type="checkbox" data-ci="'+i+'"> <span>'+esc(c)+'</span></label>').join('')+'</div><div class="kv small"><span id="chkCount">٠/'+num(CHECKLIST.length)+'</span></div></div>';
+    h+='<div class="card"><h3>قائمة مراجعة قبل التسليم</h3><div id="chkList">'+CHECKLIST.map((c,i)=>'<label class="chk"><input type="checkbox" data-ci="'+i+'"> <span>'+esc(c)+((typeof CHECKLIST_EN!=='undefined'&&CHECKLIST_EN[i])?'<br><span class="en small">'+esc(CHECKLIST_EN[i])+'</span>':'')+'</span></label>').join('')+'</div><div class="kv small"><span id="chkCount">٠/'+num(CHECKLIST.length)+'</span></div></div>';
     h+='<div class="btn-row"><a class="btn primary" href="#/write">اكتب فقرتك وصححها</a></div>'+back;
   } else if(id==='exam'){
     h=crumb([{t:'المكتبة',href:'#/library'},{t:'تقنيات الامتحان'}]);
-    h+='<h1>تقنيات ورقة البكالوريا</h1>';
-    h+='<div class="card"><ol>'+EXAMTIPS.map(t=>'<li style="margin-bottom:.6rem"><b>'+esc(t[0])+'</b><div class="small muted">'+esc(t[1])+'</div></li>').join('')+'</ol></div>';
+    h+='<h1>تقنيات ورقة البكالوريا <span class="en small">· Exam technique</span></h1>';
+    h+='<div class="card"><ol>'+EXAMTIPS.map((t,i)=>{const e=(typeof EXAMTIPS_EN!=='undefined'&&EXAMTIPS_EN[i])||['',''];return '<li style="margin-bottom:.7rem"><b class="en">'+esc(e[0]||'')+'</b><div class="small en">'+esc(e[1]||'')+'</div><b>'+esc(t[0])+'</b><div class="small muted">'+esc(t[1])+'</div></li>';}).join('')+'</ol></div>';
     h+='<div class="card flat small muted">النصايح دي خبرة عامة في الامتحانات، مش من كتاب الوزارة. أنواع الأسئلة نفسها (قراءة، استماع، تحدث، كتابة) موجودة في كتاب الوزارة في صفحة مهارات التقييم.</div>'+back;
   } else { location.hash='#/library'; return; }
   app.innerHTML=h+nextCard();
