@@ -245,13 +245,16 @@ const DICT_EXTRA = {
 const ZERO = [
 {
   id:'l0', n:'المستوى ١', title:'الحروف والأصوات',
+  titleEn:"Letters and sounds",
   sub:'نبدأ من الحرف نفسه: شكله، صوته، والكلمات اللي فيها حروف ما بتتنطقش.',
   lessons:[
     {
       id:'l0-1', title:'الأبجدية: اسم الحرف وصوته',
+      titleEn:"The alphabet: letter names and letter sounds",
       goal:'تفرّق بين اسم الحرف وصوته، وتقرأ أول ٢٦ كلمة.',
+      goalEn:"Tell a letter name from its sound, and read your first 26 words.",
       blocks:[
-        {t:'p', x:'أهم فكرة في الدرس ده: الحرف له اسم، وله صوت. حرف B اسمه «بي» لكن صوته «بـ». لما تقرا كلمة، انت بتقرا الأصوات مش الأسماء. عشان كده كلمة cat بتتنطق «كات» مش «سي إيه تي».'},
+        {t:'p', x:'أهم فكرة في الدرس ده: الحرف له اسم، وله صوت. حرف B اسمه «بي» لكن صوته «بـ». لما تقرا كلمة، انت بتقرا الأصوات مش الأسماء. عشان كده كلمة cat بتتنطق «كات» مش «سي إيه تي».', xEn:"The main idea of this lesson: a letter has a name, and it has a sound. The letter B is called 'bee' but its sound is /b/. When you read a word you read the sounds, not the names. That is why cat is said 'kat', not 'see-ay-tee'."},
         {t:'alpha'}
       ],
       ex:[
@@ -280,16 +283,18 @@ const ZERO = [
     },
     {
       id:'l0-2', title:'أصوات مش موجودة في العربي',
+      titleEn:"Sounds Arabic does not have",
       goal:'تنطق p / v / th / ch / ng من غير ما تستبدلها بصوت عربي.',
+      goalEn:"Say p / v / th / ch / ng without replacing them with an Arabic sound.",
       blocks:[
-        {t:'p', x:'المصري بيدوّر أقرب صوت عربي، فبيطلع الكلمة غلط. الحل مش حفظ، الحل إنك تعرف الفرق وتحسّه في بقك.'},
+        {t:'p', x:'المصري بيدوّر أقرب صوت عربي، فبيطلع الكلمة غلط. الحل مش حفظ، الحل إنك تعرف الفرق وتحسّه في بقك.', xEn:"An Egyptian learner reaches for the nearest Arabic sound, so the word comes out wrong. The answer is not memorising: it is knowing the difference and feeling it in your mouth."},
         {t:'table', head:['الصوت','إزاي تعمله','أمثلة','الخطأ الشائع'], rows:[
           ['p','اقفل شفتيك واطلق هوا من غير صوت من الحلق','pen, happy, stop','بتنطقها b فتبقى ben'],
           ['v','حط سنانك العلوية على شفتك السفلية وطلّع صوت','very, love, seven','بتنطقها f فتبقى fery'],
           ['th','طرف لسانك بين سنانك','think, this, mother','بتنطقها t أو s'],
           ['ch','زي «تش» في الشاي','chair, teacher, watch','بتنطقها ش'],
           ['ng','صوت من الأنف في آخر الكلمة','sing, going, long','بتنطقها نج']]},
-        {t:'ul', items:['تمرين سريع: قول pen / Ben ورا بعض. لو حسّيت اهتزاز في الحلق مع Ben، فانت نطقتها صح.','نفس الحكاية: fan / van.']}
+        {t:'ul', itemsEn:["Quick practice: say pen / Ben one after the other. If you feel a buzz in your throat with Ben, you said it right.", "Same thing: fan / van."], items:['تمرين سريع: قول pen / Ben ورا بعض. لو حسّيت اهتزاز في الحلق مع Ben، فانت نطقتها صح.','نفس الحكاية: fan / van.']}
       ],
       ex:[
         {en:'I think this is very cheap.', ar:'أنا أظن إن ده رخيص جدًا — فيها th وv وch في جملة واحدة'},
@@ -312,13 +317,15 @@ const ZERO = [
     },
     {
       id:'l0-3', title:'الحروف الساكتة والمقاطع',
+      titleEn:"Silent letters and syllables",
       goal:'تقرا الكلمات الطويلة بتقسيمها مقاطع، وتعرف الحروف اللي بتتكتب وما بتتنطقش.',
+      goalEn:"Read long words by splitting them into syllables, and spot letters that are written but not said.",
       blocks:[
-        {t:'p', x:'في الإنجليزي حروف مكتوبة وساكتة. مش لازم تحفظها كلها مرة واحدة، بس اعرف أشهرها عشان ما تتفاجئش.'},
+        {t:'p', x:'في الإنجليزي حروف مكتوبة وساكتة. مش لازم تحفظها كلها مرة واحدة، بس اعرف أشهرها عشان ما تتفاجئش.', xEn:"English has letters that are written and never said. You do not have to learn them all at once; just know the most common ones so they do not surprise you."},
         {t:'table', head:['الكلمة','النطق','الحرف الساكت'], rows:[
           ['knife','نايف','k'],['write','رايت','w'],['hour','آور','h'],['listen','ليسن','t'],
           ['island','آيلاند','s'],['comb','كووم','b'],['Wednesday','ونزدي','d'],['half','هاف','l']]},
-        {t:'p', x:'المقاطع: كل كلمة طويلة بتتقسّم لمقاطع، وفي كل مقطع صوت متحرك واحد. com-pu-ter، beau-ti-ful، Eng-lish.'}
+        {t:'p', x:'المقاطع: كل كلمة طويلة بتتقسّم لمقاطع، وفي كل مقطع صوت متحرك واحد. com-pu-ter، beau-ti-ful، Eng-lish.', xEn:"Syllables: every long word splits into beats, and each beat has one vowel sound. com-pu-ter, beau-ti-ful, Eng-lish."}
       ],
       ex:[
         {en:'I write with a knife, not a pen.', ar:'أنا بكتب بسكينة مش بقلم — فيها write و knife، وw وk ساكتين'},
@@ -342,18 +349,21 @@ const ZERO = [
 },
 {
   id:'l1', n:'المستوى ٢', title:'أول ٢٠٠ كلمة',
+  titleEn:"Your first 200 words",
   sub:'الكلمات اللي بتتكرر في كل جملة إنجليزية، وأول جملة كاملة تكتبها.',
   lessons:[
     {
       id:'l1-1', title:'الضمائر وفعل be',
+      titleEn:"Pronouns and the verb be",
       goal:'تقول مين انت، وتوصف حاجة بجملة كاملة.',
+      goalEn:"Say who you are and describe something in a full sentence.",
       blocks:[
-        {t:'p', x:'في العربي بنقول «أنا طالب» من غير فعل. في الإنجليزي لازم فعل be: I am a student. لو شلت am الجملة تبقى ناقصة.'},
+        {t:'p', x:'في العربي بنقول «أنا طالب» من غير فعل. في الإنجليزي لازم فعل be: I am a student. لو شلت am الجملة تبقى ناقصة.', xEn:"In Arabic we say 'I student' with no verb. In English you need the verb be: I am a student. Take am away and the sentence is broken."},
         {t:'table', head:['الضمير','be','مثال','معناها'], rows:[
           ['I','am','I am a student.','أنا طالب'],
           ['he / she / it','is','She is a teacher.','هي مدرّسة'],
           ['you / we / they','are','They are friends.','هما أصحاب']]},
-        {t:'ul', items:['النفي: add not بعد be — I am not tired.','السؤال: قدّم be — Are you ready?','الاختصار: I\u2019m / he\u2019s / they\u2019re.']}
+        {t:'ul', itemsEn:["Negative: add not after be - I am not tired.", "Question: move be to the front - Are you ready?", "Contraction: I'm / he's / they're."], items:['النفي: add not بعد be — I am not tired.','السؤال: قدّم be — Are you ready?','الاختصار: I\u2019m / he\u2019s / they\u2019re.']}
       ],
       ex:[
         {en:'I am a student and this is my school.', ar:'أنا طالب وده مدرستي'},
@@ -377,14 +387,16 @@ const ZERO = [
     },
     {
       id:'l1-2', title:'الأرقام والوقت والأيام',
+      titleEn:"Numbers, time and days",
       goal:'تقول رقمك وسنّك واليوم والساعة.',
+      goalEn:"Say your number, your age, the day and the time.",
       blocks:[
-        {t:'p', x:'الأرقام من ١ لـ ٢٠ لازم يبقوا على طرف لسانك، وبعدها العشرات بتتبني بسهولة: twenty-one, twenty-two…'},
+        {t:'p', x:'الأرقام من ١ لـ ٢٠ لازم يبقوا على طرف لسانك، وبعدها العشرات بتتبني بسهولة: twenty-one, twenty-two…', xEn:"Learn the numbers from 1 to 20 by heart first; after that the tens build easily: twenty-one, twenty-two..."},
         {t:'table', head:['الرقم','بالإنجليزي','ملاحظة'], rows:[
           ['١٢','twelve','شاذة، احفظها'],['١٣','thirteen','لاحظ thirteen مش threeteen'],
           ['٢٠','twenty',''],['٣٠','thirty',''],['٤٠','forty','من غير u'],
           ['٥٠','fifty',''],['١٠٠','a hundred','']]},
-        {t:'p', x:'السن: مش «I have 18 years» زي العربي. الصح I am 18 years old. والعمر فعل be مش have.'}
+        {t:'p', x:'السن: مش «I have 18 years» زي العربي. الصح I am 18 years old. والعمر فعل be مش have.', xEn:"Age is not 'I have 18 years' as in Arabic. Say I am 18 years old. Age uses be, not have."}
       ],
       ex:[
         {en:'I am seventeen years old.', ar:'عندي ١٧ سنة'},
@@ -408,9 +420,11 @@ const ZERO = [
     },
     {
       id:'l1-3', title:'كلمات البيت والمدرسة والأكل',
+      titleEn:"Home, school and food words",
       goal:'تتكلم عن يومك بأسماء تعرفها.',
+      goalEn:"Talk about your day with nouns you already know.",
       blocks:[
-        {t:'p', x:'الاسم في الإنجليزي بيتغيّر مع الجمع: كتاب واحد book، كتب books. لكن في أسماء ما بتتجمعش بـ s خالص، وهنشوفها بعدين.'},
+        {t:'p', x:'الاسم في الإنجليزي بيتغيّر مع الجمع: كتاب واحد book، كتب books. لكن في أسماء ما بتتجمعش بـ s خالص، وهنشوفها بعدين.', xEn:"A noun changes in the plural: one book, two books. Some nouns never take s, and we will meet them later."},
         {t:'table', head:['المفرد','الجمع','القاعدة'], rows:[
           ['book','books','+s'],['box','boxes','+es بعد x, s, ch, sh'],
           ['city','cities','y بتتحول ies'],['man','men','شاذة'],['child','children','شاذة']]}
@@ -437,9 +451,11 @@ const ZERO = [
     },
     {
       id:'l1-4', title:'أفعال تحتاجها كل يوم',
+      titleEn:"Verbs you need every day",
       goal:'تكوّن أول ١٠ جمل عن نفسك بأفعال حقيقية.',
+      goalEn:"Build your first 10 sentences about yourself with real verbs.",
       blocks:[
-        {t:'p', x:'أفعال زي go, eat, want, like, need, work, study هي العمود الفقري. أول جملة كاملة: فاعل + فعل + باقي الجملة.'},
+        {t:'p', x:'أفعال زي go, eat, want, like, need, work, study هي العمود الفقري. أول جملة كاملة: فاعل + فعل + باقي الجملة.', xEn:"Verbs like go, eat, want, like, need, work and study are the backbone. Your first full sentence is subject + verb + the rest."},
         {t:'table', head:['الفعل','المعنى','مثال'], rows:[
           ['go','يروح','I go to school.'],['eat','ياكل','We eat lunch at 2.'],['want','عايز','I want water.'],
           ['like','يحب','She likes tea.'],['need','محتاج','They need help.'],['study','يدرس','I study English.']]}
@@ -468,15 +484,18 @@ const ZERO = [
 },
 {
   id:'l2', n:'المستوى ٣', title:'الجملة والأزمنة',
+  titleEn:"The sentence and the tenses",
   sub:'من جملة واحدة لثلاث أزمنة تكتب بيها أي حكاية.',
   lessons:[
     {
       id:'l2-1', title:'a / an / the والقاعدة اللي بتنسى',
+      titleEn:"a / an / the, and the rule you forget",
       goal:'تحط الأداة الصح قبل الاسم أو تسيبها من غيرها.',
+      goalEn:"Put the right article before a noun, or leave it out.",
       blocks:[
-        {t:'p', x:'a قبل اسم مفرد بيبدأ بصوت ساكن، an قبل صوت متحرك (a book, an apple). the لما الحاجة معروفة أو مذكورة قبل كده.'},
-        {t:'p', x:'وأهم حاجة: الجمع العام من غير the. «الناس» اللي في العربي بتبقى people مش the people. ونفس الكلام في life و society.'},
-        {t:'ul', items:['مش بنحط a/an قبل الجمع أو الأسماء اللي ما بتتعدش: information, water, money.','an hour صح لأن الـ h ساكتة فالصوت متحرك.']}
+        {t:'p', x:'a قبل اسم مفرد بيبدأ بصوت ساكن، an قبل صوت متحرك (a book, an apple). the لما الحاجة معروفة أو مذكورة قبل كده.', xEn:"Use a before a singular noun that starts with a consonant sound, and an before a vowel sound (a book, an apple). Use the when the thing is known or was mentioned before."},
+        {t:'p', x:'وأهم حاجة: الجمع العام من غير the. «الناس» اللي في العربي بتبقى people مش the people. ونفس الكلام في life و society.', xEn:"Most important: a general plural takes no the. 'People' in general is people, not the people. The same for life and society."},
+        {t:'ul', itemsEn:["Do not use a/an before plurals or uncountable nouns: information, water, money.", "an hour is correct because the h is silent, so the sound is a vowel."], items:['مش بنحط a/an قبل الجمع أو الأسماء اللي ما بتتعدش: information, water, money.','an hour صح لأن الـ h ساكتة فالصوت متحرك.']}
       ],
       ex:[
         {en:'I saw a film. The film was about an engineer.', ar:'شفت فيلم. الفيلم كان عن مهندس'},
@@ -498,9 +517,11 @@ const ZERO = [
     },
     {
       id:'l2-2', title:'المضارع البسيط و s اللي بتنسى',
+      titleEn:"Present simple and the s you forget",
       goal:'تحكي عن الروتين وتضيف s مع he/she/it.',
+      goalEn:"Talk about a routine and add s with he, she and it.",
       blocks:[
-        {t:'p', x:'المضارع البسيط للحاجات المتكررة والحقائق. مع he/she/it الفعل بياخد s: he plays, she studies, it works.'},
+        {t:'p', x:'المضارع البسيط للحاجات المتكررة والحقائق. مع he/she/it الفعل بياخد s: he plays, she studies, it works.', xEn:"The present simple is for repeated actions and facts. With he, she and it the verb takes s: he plays, she studies, it works."},
         {t:'table', head:['الفاعل','الفعل','ملاحظة'], rows:[
           ['I / you / we / they','play','من غير s'],['he / she / it','plays','+s'],
           ['he / she / it','studies','y → ies'],['he / she / it','watches','+es بعد ch, sh, s, x'],
@@ -527,10 +548,12 @@ const ZERO = [
     },
     {
       id:'l2-3', title:'النفي والسؤال بـ do',
+      titleEn:"Negatives and questions with do",
       goal:'تنفي وتسأل من غير ما تخلط بين الزمن.',
+      goalEn:"Make negatives and questions without mixing up the tenses.",
       blocks:[
-        {t:'p', x:'في المضارع: don\u2019t مع I/you/we/they، و doesn\u2019t مع he/she/it، وبعدها الفعل بيرجع للمجرد من غير s.'},
-        {t:'p', x:'في الماضي: didn\u2019t مع كل الضمائر، والفعل بيرجع للمجرد كمان. «I didn\u2019t went» غلط لأن didn\u2019t شايلة الماضي خلاص.'},
+        {t:'p', x:'في المضارع: don\u2019t مع I/you/we/they، و doesn\u2019t مع he/she/it، وبعدها الفعل بيرجع للمجرد من غير s.', xEn:"In the present: don't with I/you/we/they, doesn't with he/she/it, and the verb goes back to its base form without s."},
+        {t:'p', x:'في الماضي: didn\u2019t مع كل الضمائر، والفعل بيرجع للمجرد كمان. «I didn\u2019t went» غلط لأن didn\u2019t شايلة الماضي خلاص.', xEn:"In the past: didn't with every subject, and the verb goes back to its base form too. 'I didn't went' is wrong because didn't already carries the past."},
         {t:'ul', items:['Do you like tea? — Yes, I do.','Does she work here? — No, she doesn\u2019t.','Did they arrive? — Yes, they did.']}
       ],
       ex:[
@@ -553,10 +576,12 @@ const ZERO = [
     },
     {
       id:'l2-4', title:'المضارع المستمر',
+      titleEn:"Present continuous",
       goal:'تحكي عن حاجة بتحصل دلوقتي.',
+      goalEn:"Talk about something happening right now.",
       blocks:[
-        {t:'p', x:'am/is/are + فعل + ing. بتستعملها للحاجة اللي بتحصل في اللحظة أو في الفترة الحالية.'},
-        {t:'ul', items:['I am studying now. / She is working this week.','النفي: I am not studying.','السؤال: Are you studying?','أفعال زي like, want, know, need ما بتاخدش ing عادةً.']}
+        {t:'p', x:'am/is/are + فعل + ing. بتستعملها للحاجة اللي بتحصل في اللحظة أو في الفترة الحالية.', xEn:"am/is/are + verb + ing. Use it for something happening at this moment, or around this period."},
+        {t:'ul', itemsEn:["I am studying now. / She is working this week.", "Negative: I am not studying.", "Question: Are you studying?", "Verbs like like, want, know and need usually take no ing."], items:['I am studying now. / She is working this week.','النفي: I am not studying.','السؤال: Are you studying?','أفعال زي like, want, know, need ما بتاخدش ing عادةً.']}
       ],
       ex:[
         {en:'I am writing a paragraph about my school.', ar:'أنا بكتب فقرة عن مدرستي'},
@@ -578,13 +603,15 @@ const ZERO = [
     },
     {
       id:'l2-5', title:'الماضي البسيط',
+      titleEn:"Past simple",
       goal:'تحكي حاجة حصلت وخلصت.',
+      goalEn:"Talk about something that happened and finished.",
       blocks:[
         {t:'table', head:['النوع','القاعدة','مثال'], rows:[
           ['منتظم','+ed','work → worked'],['ينتهي بـ e','+d','like → liked'],
           ['ساكن + y','y → ied','study → studied'],['شاذ','صيغة تانية','go → went, see → saw, eat → ate']]},
-        {t:'p', x:'مع الماضي بنستخدم كلمات بتحدده: yesterday, last week, in 2020, two days ago.'},
-        {t:'p', x:'فعل be في الماضي: was مع I/he/she/it، و were مع you/we/they.'}
+        {t:'p', x:'مع الماضي بنستخدم كلمات بتحدده: yesterday, last week, in 2020, two days ago.', xEn:"With the past we use words that fix the time: yesterday, last week, in 2020, two days ago."},
+        {t:'p', x:'فعل be في الماضي: was مع I/he/she/it، و were مع you/we/they.', xEn:"The verb be in the past: was with I/he/she/it, and were with you/we/they."}
       ],
       ex:[
         {en:'I went to the library yesterday and studied for three hours.', ar:'روحت المكتبة امبارح ودرست تلات ساعات'},
@@ -609,17 +636,20 @@ const ZERO = [
 },
 {
   id:'l3', n:'المستوى ٤', title:'من الجملة للفقرة',
+  titleEn:"From sentence to paragraph",
   sub:'تتعلم تربط جمل وتكتب فقرة ٦٠–٨٠ كلمة بتفهمها.',
   lessons:[
     {
       id:'l3-1', title:'أدوات الربط الأساسية',
+      titleEn:"Basic linking words",
       goal:'تستخدم and / but / because / so / also صح.',
+      goalEn:"Use and / but / because / so / also correctly.",
       blocks:[
         {t:'table', head:['الأداة','وظيفتها','مثال'], rows:[
           ['and','إضافة','I like tea and coffee.'],['but','تناقض','I like tea but I don\u2019t like coffee.'],
           ['because','سبب','I stayed home because I was ill.'],['so','نتيجة','I was ill, so I stayed home.'],
           ['also','إضافة في جملة تانية','She also studies French.'],['however','لكن (بداية جملة رسمية)','However, the cost is high.']]},
-        {t:'p', x:'الخطأ الأشهر: because مع so في نفس الجملة. اختار واحد بس.'}
+        {t:'p', x:'الخطأ الأشهر: because مع so في نفس الجملة. اختار واحد بس.', xEn:"The most common mistake: because together with so in the same sentence. Choose one."}
       ],
       ex:[
         {en:'I was tired, so I went to bed early because I had school.', ar:'كنت تعبان فنمت بدري عشان عندي مدرسة'},
@@ -641,13 +671,15 @@ const ZERO = [
     },
     {
       id:'l3-2', title:'شكل الفقرة: جملة رئيسية + دعم + خاتمة',
+      titleEn:"Paragraph shape: topic sentence, support, closing",
       goal:'تكتب فقرة منظمة في ٥ جمل.',
+      goalEn:"Write an organised paragraph in five sentences.",
       blocks:[
-        {t:'ul', items:[
+        {t:'ul', itemsEn:["The first sentence (topic sentence) states your idea clearly.", "The sentences after it give details or examples that support the idea.", "The last sentence closes the idea, or gives an opinion built on what you wrote."], items:[
           'الجملة الأولى (topic sentence): تقول فكرتك بوضوح.',
           'الجمل اللي بعدها: تفاصيل أو أمثلة تدعم الفكرة.',
           'الجملة الأخيرة: تقفل الفكرة أو تعطي رأي مبني على اللي كتبته.']},
-        {t:'p', x:'مثال على الهيكل: «Sport is important for students. First, it keeps the body healthy. Second, it teaches teamwork. Also, it reduces stress before exams. For these reasons, every school should give students time to play.»'}
+        {t:'p', x:'مثال على الهيكل: «Sport is important for students. First, it keeps the body healthy. Second, it teaches teamwork. Also, it reduces stress before exams. For these reasons, every school should give students time to play.»', xEn:"An example of the structure: 'Sport is important for students. First, it keeps the body healthy. Second, it teaches teamwork. Also, it reduces stress before exams. For these reasons, every school should give students time to play.'"}
       ],
       ex:[
         {en:'Sport is important for students. First, it keeps the body healthy. For these reasons, schools should protect time for it.', ar:'نموذج فقرة كاملة بجملة رئيسية ودعم وخاتمة'}
@@ -668,10 +700,12 @@ const ZERO = [
     },
     {
       id:'l3-3', title:'أول فقرة تكتبها (٦٠–٨٠ كلمة)',
+      titleEn:"Your first paragraph (60-80 words)",
       goal:'تكتب فقرة كاملة وتصححها بنفسك.',
+      goalEn:"Write a full paragraph and check it yourself.",
       blocks:[
-        {t:'p', x:'اكتب عن موضوع تعرفه: مدرستك، يومك، صاحبك. الفكرة اللي ما تعرفهاش ما تكتبهاش. الجملة القصيرة الواضحة أحسن من جملة طويلة غلط.'},
-        {t:'p', x:'بعد ما تكتب، راجع أربع حاجات: (١) كل جملة فيها فعل، (٢) أول الجملة بحرف كبير، (٣) آخر الجملة نقطة، (٤) مفيش تكرار لكلمة في كل جملة.'},
+        {t:'p', x:'اكتب عن موضوع تعرفه: مدرستك، يومك، صاحبك. الفكرة اللي ما تعرفهاش ما تكتبهاش. الجملة القصيرة الواضحة أحسن من جملة طويلة غلط.', xEn:"Write about a subject you know: your school, your day, your friend. Do not write about an idea you do not know. A short clear sentence beats a long wrong one."},
+        {t:'p', x:'بعد ما تكتب، راجع أربع حاجات: (١) كل جملة فيها فعل، (٢) أول الجملة بحرف كبير، (٣) آخر الجملة نقطة، (٤) مفيش تكرار لكلمة في كل جملة.', xEn:"After you write, check four things: (1) every sentence has a verb, (2) the first letter is capital, (3) the sentence ends with a full stop, (4) you are not repeating the same word in every sentence."},
         {t:'ul', items:['مثال افتتاحية: My school is small but busy.','مثال دعم: It has twenty classrooms and a big library.','مثال خاتمة: I like it because I learn something new every day.']}
       ],
       ex:[
@@ -693,11 +727,14 @@ const ZERO = [
 },
 {
   id:'l4', n:'المستوى ٥', title:'الجسر للمنهج',
+  titleEn:"The bridge to the curriculum",
   sub:'المفردات الأكاديمية وأنواع الأسئلة وطريقة الكتابة اللي المنهج بيطلبها.',
   lessons:[
     {
       id:'l4-1', title:'مفردات أكاديمية تظهر في كل وحدة',
+      titleEn:"Academic words that appear in every unit",
       goal:'تفهم كلمات زي evidence و suggest و impact في نصوص المنهج.',
+      goalEn:"Understand words like evidence, suggest and impact in curriculum texts.",
       blocks:[
         {t:'table', head:['الكلمة','المعنى','الاستخدام في الامتحان'], rows:[
           ['evidence','دليل','The text gives evidence that…'],
@@ -706,7 +743,7 @@ const ZERO = [
           ['factor','عامل','one factor is…'],
           ['approach','أسلوب / نهج','a new approach to…'],
           ['significant','كبير / مهم','a significant change']]},
-        {t:'p', x:'لاحظ إن suggest في النصوص الأكاديمية معناها «يشير إلى»، مش «يقترح» بس.'}
+        {t:'p', x:'لاحظ إن suggest في النصوص الأكاديمية معناها «يشير إلى»، مش «يقترح» بس.', xEn:"Notice that in academic texts suggest means 'indicates', not only 'proposes'."}
       ],
       ex:[
         {en:'The study suggests that screen time has a significant impact on sleep.', ar:'الدراسة بتشير إلى أن وقت الشاشة له أثر كبير على النوم'}
@@ -724,7 +761,9 @@ const ZERO = [
     },
     {
       id:'l4-2', title:'أنواع أسئلة الامتحان وإزاي تجاوبها',
+      titleEn:"Exam question types and how to answer them",
       goal:'تعرف شكل السؤال قبل ما تحل.',
+      goalEn:"Know the shape of the question before you answer it.",
       blocks:[
         {t:'table', head:['نوع السؤال','المطلوب','نصيحة'], rows:[
           ['اختيار من متعدد','إجابة واحدة','استبعد الاختيارين الغلط الواضحين الأول'],
@@ -752,16 +791,18 @@ const ZERO = [
     },
     {
       id:'l4-3', title:'JRE والتحوّط: كتابة المنهج',
+      titleEn:"JRE and hedging: writing for the curriculum",
       goal:'تكتب فقرة تحليلية ١٥٠–١٨٠ كلمة بالطريقة اللي الكتاب بيطلبها.',
+      goalEn:"Write a 150-180 word analytical paragraph the way the book asks.",
       blocks:[
-        {t:'p', x:'المنهج بيطلب منك رأي مدعوم، وبطريقة اسمها JRE: Justify (قول رأيك) — Reason (اشرح السبب) — Evidence (ادعم بدليل من النص).'},
+        {t:'p', x:'المنهج بيطلب منك رأي مدعوم، وبطريقة اسمها JRE: Justify (قول رأيك) — Reason (اشرح السبب) — Evidence (ادعم بدليل من النص).', xEn:"The curriculum asks for a supported opinion, in a pattern called JRE: Justify (state your opinion), Reason (explain why), Evidence (support it from the text)."},
         {t:'table', head:['الخطوة','بدايات جمل جاهزة'], rows:[
           ['الرأي','I believe that… / In my opinion,…'],
           ['السبب','This is because…'],
           ['الدليل','The text shows that… / The study suggests that…'],
           ['التنازل','However, … / Admittedly, …'],
           ['الخاتمة','Therefore, … / For these reasons, …']]},
-        {t:'p', x:'التحوّط (hedging): بدل «Social media destroys confidence» اكتب «Heavy social media use may affect some teenagers’ confidence». الجملة المتحفظة أدق، والامتحان بيكافئها.'}
+        {t:'p', x:'التحوّط (hedging): بدل «Social media destroys confidence» اكتب «Heavy social media use may affect some teenagers’ confidence». الجملة المتحفظة أدق، والامتحان بيكافئها.', xEn:"Hedging: instead of 'Social media destroys confidence', write 'Heavy social media use may affect some teenagers' confidence'. The careful sentence is more accurate, and the exam rewards it."}
       ],
       ex:[
         {en:'I believe that personal responsibility matters. This is because habits are built daily. The text shows that self-efficacy predicts healthy behaviour. However, structural barriers limit real choice. Therefore, responsibility is shared.', ar:'نموذج JRE مختصر: رأي، سبب، دليل، تنازل، خاتمة'}
@@ -2195,10 +2236,10 @@ function viewLevel(app,id){
   navActive('zero');
   const lv=ZERO.find(x=>x.id===id); if(!lv){location.hash='#/zero';return;}
   let h=crumb([{t:'الرئيسية',href:'#/'},{t:'من الصفر',href:'#/zero'},{t:lv.title}]);
-  h+='<h1>'+esc(lv.n)+': '+esc(lv.title)+'</h1><p class="muted">'+esc(lv.sub)+'</p><div class="list">';
+  h+='<h1>'+esc(lv.n)+': '+esc(lv.title)+' <span class="en small">· '+esc(lv.titleEn||'')+'</span></h1><p class="muted">'+esc(lv.sub)+'</p><div class="list">';
   lv.lessons.forEach((l,i)=>{
     const k='z:'+l.id, d=P.done[k];
-    h+='<a class="row'+(d?' done':'')+'" href="#/zero/'+lv.id+'/'+l.id+'"><span class="n">'+(i+1)+'</span><span class="t"><b>'+esc(l.title)+'</b><small>'+esc(l.goal||'')+(d?' · تم ('+num(d.score)+'/'+num(d.total)+')':'')+'</small></span></a>';
+    h+='<a class="row'+(d?' done':'')+'" href="#/zero/'+lv.id+'/'+l.id+'"><span class="n">'+(i+1)+'</span><span class="t"><b>'+esc(l.title)+'</b>'+(l.titleEn?'<small class="en">'+esc(l.titleEn)+'</small>':'')+'<small>'+esc(l.goalEn||'')+'<br>'+esc(l.goal||'')+(d?' · تم ('+num(d.score)+'/'+num(d.total)+')':'')+'</small></span></a>';
   });
   h+='</div>'+nextCard();
   app.innerHTML=h;
@@ -2211,9 +2252,10 @@ function vocabTable(list,limit){
   return h+'</table>';
 }
 function blockHTML(b){
-  if(b.t==='p')return '<p>'+esc(b.x)+'</p>';
-  if(b.t==='ul')return '<ul>'+b.items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>';
-  if(b.t==='table'){let h='<table><tr>'+b.head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr>';
+  if(b.t==='p')return (b.xEn?bi(b.xEn,b.x):'<p>'+esc(b.x)+'</p>');
+  if(b.t==='ul')return '<ul>'+b.items.map((i,ii)=>{const en=(b.itemsEn&&b.itemsEn[ii])||'';return '<li>'+(en?'<span class="en">'+esc(en)+'</span><br><span>'+esc(i)+'</span>':esc(i))+'</li>';}).join('')+'</ul>';
+  if(b.t==='table'){const HEAD_EN={'الضمير':'Pronoun','معناها':'Meaning','مثال':'Example','الأداة':'Word','وظيفتها':'Function','الكلمة':'Word','المعنى':'Meaning','الصيغة':'Form','الاستخدام':'Use','الحرف':'Letter','صوته':'Sound','الكلمات':'Words','الصوت':'Sound','الفرق':'Difference','الزمن':'Tense','السؤال':'Question','الجملة':'Sentence','العربية':'Arabic','الإنجليزية':'English','الرقم':'Number','ملاحظة':'Note','المقطع':'Syllable','النوع':'Type'};
+    let h='<table><tr>'+b.head.map(x=>'<th>'+esc(x)+(HEAD_EN[x]?' <span class="en small">'+HEAD_EN[x]+'</span>':'')+'</th>').join('')+'</tr>';
     b.rows.forEach(r=>{h+='<tr>'+r.map((c,ci)=>'<td'+(ci===0?' class="w"':'')+'>'+(ci===0?wrapEn(c):esc(c))+'</td>').join('')+'</tr>';});return h+'</table>';}
   if(b.t==='alpha'){
     const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
@@ -2231,7 +2273,7 @@ function viewZeroLesson(app,lvId,lid){
   if(!l){location.hash='#/zero';return;}
   const key='z:'+l.id; const i=lv.lessons.indexOf(l); const nx=lv.lessons[i+1];
   let h=crumb([{t:'من الصفر',href:'#/zero'},{t:lv.title,href:'#/zero/'+lv.id},{t:l.title}]);
-  h+='<h1>'+esc(l.title)+'</h1><p class="muted">'+esc(l.goal||'')+'</p>';
+  h+='<h1>'+esc(l.title)+'</h1>'+(l.titleEn?'<p class="en" style="margin:-.2rem 0 .2rem">'+esc(l.titleEn)+'</p>':'')+(l.goalEn?'<p class="en">'+esc(l.goalEn)+'</p>':'')+'<p class="muted">'+esc(l.goal||'')+'</p>';
   h+='<div class="card">'+l.blocks.map(blockHTML).join('')+'</div>';
   if(l.ex&&l.ex.length){h+='<div class="card"><h3>أمثلة مسموعة</h3>';l.ex.forEach(e=>{h+='<div class="ex">'+enBox(e.en)+speakBtn(e.en)+copyBtn(e.en)+'<div class="ar">'+esc(e.ar)+'</div></div>';});h+='</div>';}
   if(l.vocab&&l.vocab.length){h+='<div class="card"><h3>مفردات الدرس</h3>'+vocabTable(l.vocab)+'</div>';}
