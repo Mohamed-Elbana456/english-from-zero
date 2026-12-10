@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إنجليزي من الصفر — لمنهج تانية بكالوريا</title>
+<meta name="description" content="موقع مجاني لتعلم الإنجليزية من الصفر بالعربي، مع منهج تانية بكالوريا كامل ومصحح كتابة يشرح سبب كل خطأ.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0f14'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%2334d399' font-family='serif'%3EAa%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0b0f14; --panel:#121821; --panel2:#0f151d; --line:#1f2a37;
+  --txt:#e6edf3; --dim:#9aa8b6; --accent:#34d399; --accent2:#60a5fa;
+  --warn:#fbbf24; --bad:#f87171; --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--txt);
+  font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:17px; line-height:1.85;
+  -webkit-text-size-adjust:100%;
+}
+a{color:var(--accent2); text-decoration:none}
+h1,h2,h3,h4{line-height:1.45; margin:0 0 .5rem}
+h1{font-size:1.5rem}
+h2{font-size:1.25rem}
+h3{font-size:1.08rem}
+p{margin:0 0 .8rem}
+.en{direction:ltr; text-align:left; font-family:"Segoe UI",Roboto,Arial,sans-serif; unicode-bidi:isolate}
+.muted{color:var(--dim)}
+.small{font-size:.9rem}
+
+/* top bar */
+.top{
+  position:sticky; top:0; z-index:20; background:rgba(11,15,20,.92);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+}
+.top{display:flex; align-items:center; gap:.6rem; padding:.55rem .8rem; flex-wrap:wrap}
+.brand{display:flex; align-items:center; gap:.5rem; color:var(--txt); font-weight:700}
+.logo{
+  display:grid; place-items:center; width:34px; height:34px; border-radius:10px;
+  background:linear-gradient(145deg,#14342a,#0f1c2b); border:1px solid #23503f;
+  color:var(--accent); font-family:Georgia,serif; font-size:1rem; direction:ltr;
+}
+.brand-t{font-size:1rem}
+.nav{display:flex; gap:.35rem; overflow-x:auto; width:100%; padding-bottom:.15rem; scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{
+  white-space:nowrap; padding:.3rem .7rem; border-radius:999px; border:1px solid var(--line);
+  color:var(--dim); font-size:.9rem;
+}
+.nav a.on{color:#08130e; background:var(--accent); border-color:var(--accent); font-weight:700}
+
+.wrap{max-width:760px; margin:0 auto; padding:1rem .85rem 3rem}
+
+/* cards */
+.card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:.9rem 1rem; margin:0 0 .8rem}
+.card.flat{background:var(--panel2)}
+.grid{display:grid; gap:.7rem}
+@media(min-width:620px){ .grid.two{grid-template-columns:1fr 1fr} }
+
+.hero{padding:1.2rem 1rem; border-radius:18px; background:radial-gradient(120% 120% at 100% 0%,#12241f 0%,#101722 45%,#0d1219 100%); border:1px solid var(--line); margin-bottom:1rem}
+.hero h1{font-size:1.55rem; margin-bottom:.4rem}
+.hero p{color:var(--dim); margin-bottom:.6rem}
+.big-cta{display:grid; gap:.6rem; margin-top:.8rem}
+@media(min-width:560px){ .big-cta{grid-template-columns:1fr 1fr} }
+.cta{
+  display:block; padding:.85rem .9rem; border-radius:14px; border:1px solid #22402f;
+  background:linear-gradient(160deg,#11241d,#101821); color:var(--txt);
+}
+.cta b{display:block; font-size:1.05rem; margin-bottom:.15rem}
+.cta span{color:var(--dim); font-size:.9rem}
+.cta.alt{border-color:#1f3350; background:linear-gradient(160deg,#101b2b,#101821)}
+
+.chips{display:flex; gap:.4rem; flex-wrap:wrap; margin:.4rem 0 .8rem}
+.chip{font-size:.8rem; padding:.15rem .55rem; border-radius:999px; border:1px solid var(--line); color:var(--dim)}
+.chip.ok{color:var(--accent); border-color:#23503f; background:#0e1c17}
+.chip.hot{color:var(--warn); border-color:#4a3a12; background:#1a1508}
+
+.btn{
+  display:inline-flex; align-items:center; gap:.4rem; justify-content:center;
+  padding:.55rem .9rem; border-radius:12px; border:1px solid var(--line);
+  background:var(--panel2); color:var(--txt); font:inherit; font-size:.95rem; cursor:pointer;
+}
+.btn.primary{background:var(--accent); color:#08130e; border-color:var(--accent); font-weight:700}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.55; cursor:default}
+.btn-row{display:flex; gap:.5rem; flex-wrap:wrap; margin:.6rem 0}
+
+/* lesson list */
+.list{display:grid; gap:.55rem}
+.row{
+  display:flex; gap:.6rem; align-items:center; padding:.65rem .8rem; border:1px solid var(--line);
+  border-radius:12px; background:var(--panel2); color:var(--txt);
+}
+.row .n{
+  flex:0 0 auto; min-width:2.4rem; height:2.4rem; border-radius:10px; display:grid; place-items:center;
+  background:#0d1a24; border:1px solid #1c3247; color:var(--accent2); font-size:.85rem; font-weight:700; direction:ltr;
+}
+.row .t{flex:1 1 auto; min-width:0}
+.row .t b{display:block; font-size:.98rem; font-weight:700}
+.row .t small{color:var(--dim); display:block; font-size:.83rem}
+.row.done .n{background:#0f2a20; border-color:#23503f; color:var(--accent)}
+
+/* vocab */
+table{width:100%; border-collapse:collapse; margin:.4rem 0 .8rem; font-size:.93rem}
+th,td{padding:.45rem .5rem; border-bottom:1px solid var(--line); text-align:right; vertical-align:top}
+th{color:var(--dim); font-weight:600; font-size:.85rem}
+td.w{direction:ltr; text-align:left; font-family:"Segoe UI",Arial,sans-serif; color:#cfe6ff; white-space:nowrap}
+.speak{
+  border:1px solid #1c3247; background:#0d1a24; color:var(--accent2); border-radius:8px;
+  padding:0 .35rem; font-size:.8rem; cursor:pointer; margin-inline-start:.3rem; line-height:1.6;
+}
+.ex{background:#0e1620; border:1px solid var(--line); border-right:3px solid var(--accent2); border-radius:10px; padding:.55rem .7rem; margin:.45rem 0}
+.ex .ar{color:var(--dim); font-size:.9rem; margin-top:.15rem}
+
+/* quiz */
+.q{border:1px solid var(--line); border-radius:12px; padding:.75rem .85rem; margin:.7rem 0; background:var(--panel2)}
+.q .qt{font-weight:700; margin-bottom:.45rem}
+.q .qen{direction:ltr; text-align:left; font-family:"Segoe UI",Arial,sans-serif; color:#cfe6ff; margin:.15rem 0 .4rem}
+.opt{
+  display:block; width:100%; text-align:right; padding:.5rem .65rem; margin:.35rem 0; border-radius:10px;
+  border:1px solid var(--line); background:#0c1219; color:var(--txt); font:inherit; font-size:.95rem; cursor:pointer;
+}
+.opt.en{text-align:left; direction:ltr; font-family:"Segoe UI",Arial,sans-serif}
+.opt:hover{border-color:#2b4a63}
+.opt.right{border-color:#2b6b4f; background:#0f241b}
+.opt.wrong{border-color:#6b2b2b; background:#23100f}
+.opt[disabled]{cursor:default; opacity:1}
+.why{font-size:.9rem; color:#c9d6e2; background:#0a1118; border:1px dashed #24313f; border-radius:10px; padding:.45rem .6rem; margin:.35rem 0}
+.why b{color:var(--accent)}
+.why.bad b{color:var(--bad)}
+.score{font-weight:700; color:var(--accent)}
+
+/* writing */
+textarea{
+  width:100%; min-height:170px; padding:.7rem .8rem; border-radius:12px; border:1px solid var(--line);
+  background:#0a1118; color:var(--txt); font:inherit; font-size:1rem; resize:vertical; direction:ltr; text-align:left;
+}
+.hint{font-size:.85rem; color:var(--dim)}
+.issue{border:1px solid #4a2b2b; background:#1a1010; border-radius:10px; padding:.55rem .7rem; margin:.5rem 0}
+.issue .io{display:flex; gap:.4rem; flex-wrap:wrap; align-items:center; font-size:.92rem}
+.issue .io .x{color:var(--bad); text-decoration:line-through; direction:ltr; font-family:"Segoe UI",Arial,sans-serif}
+.issue .io .v{color:var(--accent); direction:ltr; font-family:"Segoe UI",Arial,sans-serif}
+.issue .iw{color:#e8dcc6; font-size:.92rem; margin-top:.3rem}
+.fixbox{border:1px solid #23503f; background:#0d1d16; border-radius:12px; padding:.7rem .8rem; margin:.6rem 0}
+.fixbox .en{font-size:1rem; line-height:1.9; color:#d7f5e6}
+.badge{font-size:.78rem; padding:.1rem .5rem; border-radius:999px; border:1px solid var(--line); color:var(--dim)}
+.badge.ai{color:var(--accent2); border-color:#1f3350; background:#0e1826}
+.badge.rules{color:var(--warn); border-color:#4a3a12; background:#1a1508}
+
+.progressbar{height:8px; border-radius:999px; background:#0c131a; border:1px solid var(--line); overflow:hidden}
+.progressbar > i{display:block; height:100%; background:linear-gradient(90deg,#34d399,#60a5fa)}
+
+.foot{border-top:1px solid var(--line); padding:1rem .9rem 2rem; color:var(--dim); font-size:.86rem; max-width:760px; margin:0 auto}
+.foot p{margin:.25rem 0}
+.sec-title{display:flex; align-items:baseline; gap:.5rem; margin:1.1rem 0 .5rem}
+.sec-title h2{margin:0}
+.sec-title .muted{font-size:.85rem}
+details{border:1px solid var(--line); border-radius:12px; padding:.5rem .7rem; margin:.5rem 0; background:var(--panel2)}
+summary{cursor:pointer; font-weight:700}
+.kv{display:flex; gap:.5rem; font-size:.9rem; color:var(--dim); flex-wrap:wrap}
+.kv b{color:var(--txt)}
+ul{padding-inline-start:1.1rem; margin:.3rem 0 .7rem}
+li{margin:.2rem 0}
+.warnbox{border:1px solid #4a3a12; background:#171307; border-radius:12px; padding:.55rem .7rem; color:#f0dfae; font-size:.92rem}
+.okbox{border:1px solid #23503f; background:#0d1d16; border-radius:12px; padding:.55rem .7rem; color:#c8f0da; font-size:.92rem}
+
+/* sheet + toast */
+.sheet{position:fixed; inset:0; background:rgba(4,8,12,.62); z-index:60; display:flex; align-items:flex-end; justify-content:center}
+.sheet[hidden]{display:none}
+.sheet-in{background:var(--panel); border:1px solid var(--line); border-radius:18px 18px 0 0; width:100%; max-width:560px; padding:1rem 1rem 1.4rem; position:relative}
+.sheet .x{position:absolute; inset-inline-start:.6rem; top:.5rem; background:transparent; border:0; color:var(--dim); font-size:1.1rem; cursor:pointer}
+.sw{font-size:1.6rem; font-weight:700; color:#cfe6ff; margin-bottom:.2rem; display:flex; align-items:center; gap:.5rem}
+.sar{font-size:1.05rem; color:var(--txt); margin-bottom:.3rem}
+#toast{position:fixed; bottom:1rem; inset-inline:0; margin:auto; width:max-content; max-width:90%; background:#0f2a20; border:1px solid #23503f; color:#c8f0da; padding:.45rem .9rem; border-radius:999px; font-size:.9rem; opacity:0; transform:translateY(8px); transition:.2s; pointer-events:none; z-index:80}
+#toast.show{opacity:1; transform:none}
+.w{cursor:pointer; border-bottom:1px dotted rgba(96,165,250,.45)}
+.w:hover{color:#8ec5ff}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/">
+    <span class="logo">Aa</span>
+    <span class="brand-t">إنجليزي من الصفر</span>
+  </a>
+  <nav class="nav" id="nav">
+    <a href="#/" data-r="home">الرئيسية</a>
+    <a href="#/zero" data-r="zero">من الصفر</a>
+    <a href="#/cur" data-r="cur">المنهج</a>
+    <a href="#/sentences" data-r="sent">مسار الجملة</a>
+    <a href="#/write" data-r="write">صحّح كتابتك</a>
+    <a href="#/me" data-r="me">تقدمي</a>
+  </nav>
+</header>
+
+<main id="app" class="wrap"></main>
+
+<footer class="foot">
+  <p>الموقع مجاني بالكامل، بدون تسجيل ولا حساب. تقدمك محفوظ في متصفحك وحده.</p>
+  <p>لا يخرج من جهازك شيء إلا النص الذي تكتبه في صفحة التصحيح، ويُرسل إلى خدمة التصحيح بالذكاء الاصطناعي ويرجع منه التصحيح فقط.</p>
+  <p class="muted">الوحدات والمفردات والقواعد متطابقة مع خريطة كتاب اللغة الإنجليزية (Language 1) للصف الثاني الثانوي — تانية بكالوريا ٢٠٢٦/٢٠٢٧: ١٠ وحدات، ٢٠ قسمًا، ٥ مراجعات. ترتيب الوحدات والمفردات مبني على شرح المنهج المنشور على elbakalorya.com.</p>
+</footer>
+
+<script>
+const CUR = [{"n": 1, "title": "Living Well in a Complex World", "concept": "Well-being", "sections": "A. Social Reflection · B. Shared Responsibility", "lessons": [{"code": "1.1", "title": "Social Media and Self-Image", "section": "A — Social Reflection", "pages": "15 – 20", "focus": "لغة الإعلام والتحيّز"}, {"code": "1.2", "title": "Exploring Modern Lifestyles", "section": "A — Social Reflection", "pages": "21 – 27", "focus": "نص القراءة + المفردات + القواعد"}, {"code": "1.3", "title": "Whose Responsibility Is It?", "section": "B — Shared Responsibility", "pages": "28 – 32", "focus": "نص القراءة + المفردات + الكتابة"}, {"code": "1.4", "title": "Understanding Mental Health", "section": "B — Shared Responsibility", "pages": "33 – 35", "focus": "استماع + قواعد الشرط"}, {"code": "1.5", "title": "Assessment (Summative)", "section": "—", "pages": "36 – 38", "focus": "مهمة الكتابة + التقييم الذاتي"}], "vocab": [{"w": "well-being", "ar": "الصحة والعافية — حالة أن تكون مرتاحًا وصحيحًا وسعيدًا", "en": "a state of being comfortable, healthy, and happy"}, {"w": "sedentary", "ar": "خامل — قليل الحركة البدنية", "en": "involving little physical movement"}, {"w": "mindfulness", "ar": "اليقظة الذهنية — الانتباه المتعمَّد للحظة الحاضرة", "en": "paying careful attention to the present moment"}, {"w": "nutritionist", "ar": "أخصائي تغذية", "en": "a health expert who gives advice on what to eat to stay healthy"}, {"w": "underestimated", "ar": "مُستهان به — غير مُقدَّر حق قدره", "en": "not valued enough"}, {"w": "measurable", "ar": "قابل للقياس — يمكن تتبّعه أو عدّه", "en": "noticeable or able to be tracked, counted, or seen"}, {"w": "processed food", "ar": "طعام مُصنَّع", "en": "food changed from its natural state, often by adding sugar, salt or chemicals"}, {"w": "agency", "ar": "القدرة على الاختيار والتصرّف باستقلال", "en": "the power to make choices and take independent action"}, {"w": "self-efficacy", "ar": "الكفاءة الذاتية — إيمان الشخص بقدرته على النجاح", "en": "the belief in one’s own capacity to succeed"}, {"w": "structural barriers", "ar": "حواجز بنيوية — عوائق في البيئة تحدّ من الاختيار", "en": "obstacles in the environment that limit genuine choice"}, {"w": "locus of control", "ar": "مركز التحكّم — اعتقاد الشخص عمّن يتحكّم في حياته", "en": "a person’s belief about whether they control their own life"}, {"w": "resilience", "ar": "المرونة النفسية — القدرة على التعافي والتكيّف", "en": "the ability to recover and adapt in the face of difficulty"}, {"w": "nudge", "ar": "الوَكْزة — دفعة لطيفة نحو سلوك معيّن بلا إجبار", "en": "a gentle push towards a certain behavior without force"}, {"w": "disempowering", "ar": "مُضعِف — يُشعر الشخص بأنه أقل قدرة أو تحكّمًا", "en": "making someone feel less capable or in control"}, {"w": "highlight-reel effect", "ar": "أثر «أفضل اللقطات» — نشر أجمل اللحظات فقط فتتكوّن صورة زائفة عن الواقع", "en": "the tendency to post only the best moments online, creating a false image of reality"}, {"w": "social comparison", "ar": "المقارنة الاجتماعية — تقييم نفسك بمقارنتها بغيرك", "en": "evaluating yourself by comparing yourself to others"}, {"w": "evaluative adjective", "ar": "صفة تقييمية — تعبّر عن حكم أو رأي", "en": "an adjective that expresses a judgment or opinion (e.g. amazing, toxic, unrealistic)"}]}, {"n": 2, "title": "Leisure Time", "concept": "Experiences", "sections": "A. Leisure in a Digital World · B. Lifelong Activity", "lessons": [{"code": "2.1", "title": "Screen Time and Young People", "section": "A — Leisure in a Digital World", "pages": "42 – 47", "focus": ""}, {"code": "2.2", "title": "Creative Arts as Leisure Activities", "section": "A — Leisure in a Digital World", "pages": "48 – 52", "focus": ""}, {"code": "2.3", "title": "Sport and Physical Activity as Leisure", "section": "B — Lifelong Activity", "pages": "53 – 57", "focus": ""}, {"code": "2.4", "title": "Not Exactly a Relaxing Day", "section": "B — Lifelong Activity", "pages": "58 – 63", "focus": ""}, {"code": "2.5", "title": "Assessment (Summative)", "section": "—", "pages": "64 – 65", "focus": ""}], "vocab": [{"w": "replicate", "ar": "يُكرّر / ينسخ تمامًا", "en": "to copy something exactly or produce something similar"}, {"w": "interfere", "ar": "يتدخّل فيعطّل", "en": "to affect a situation in a negative way or stop something working properly"}, {"w": "fulfilling", "ar": "مُشبِع — يمنحك رضًا واكتمالًا", "en": "making you feel happy, satisfied, and complete"}, {"w": "mindful", "ar": "واعٍ ومنتبه للحظة الحاضرة", "en": "paying conscious attention to the present moment"}, {"w": "boundaries", "ar": "حدود — قواعد تُبيّن المقبول", "en": "limits or rules that show what is acceptable or allowed"}, {"w": "withdraw", "ar": "ينسحب / يسحب", "en": "to take or move out or back, or to remove"}, {"w": "addictive", "ar": "مُسبِّب للإدمان", "en": "causing a very strong need or desire to keep doing or using something"}, {"w": "anxiety", "ar": "قلق", "en": "an uncomfortable feeling of nervousness or worry about something that is happening"}, {"w": "engagement", "ar": "الانخراط — أن تكون منشغلًا ومهتمًّا بنشاط", "en": "the act of being involved or interested in an activity"}, {"w": "cognitive", "ar": "معرفي — متعلّق بالتفكير والفهم والتعلّم", "en": "relating to mental processes such as thinking, understanding, and learning"}, {"w": "flexibility", "ar": "مرونة — القدرة على التكيّف مع المواقف الجديدة", "en": "the ability to change or adapt easily to new situations"}, {"w": "authentic", "ar": "أصيل وحقيقي، غير مُقلَّد", "en": "real and genuine, not false or copied"}, {"w": "arena", "ar": "ساحة — مكان أو موقف يحدث فيه نشاط معيّن", "en": "a place or situation where a particular activity happens"}, {"w": "rehearsal", "ar": "بروفة — تدريب قبل العرض الحقيقي", "en": "a practice session for a performance before the real event"}, {"w": "insisted", "ar": "أصرّ — طالب بحزم وتكرار", "en": "demanded firmly and repeatedly that someone do something"}, {"w": "wore on", "ar": "مضى ببطء (عن الوقت)", "en": "passed gradually (used of time)"}, {"w": "struggled to keep up", "ar": "كافح ليواكب السرعة", "en": "had difficulty moving at the same speed as someone else"}, {"w": "shimmered", "ar": "تلألأ بضوء ناعم متحرّك", "en": "to shine with a soft, slightly moving light"}, {"w": "pedal stroke", "ar": "دفعة واحدة على البدّال", "en": "a single push of the pedal when cycling"}, {"w": "sense of achievement", "ar": "إحساس بالإنجاز", "en": "a strong, proud feeling gained from completing something difficult"}]}, {"n": 3, "title": "Echoes of the Past", "concept": "Identity", "sections": "A. Historical Landscape · B. Documenting History", "lessons": [{"code": "3.1", "title": "Sites of Memory", "section": "A — Historical Landscape", "pages": "77 – 81", "focus": ""}, {"code": "3.2", "title": "The Museum as a Storyteller", "section": "A — Historical Landscape", "pages": "82 – 88", "focus": ""}, {"code": "3.3", "title": "The Viral Past", "section": "B — Documenting History", "pages": "89 – 93", "focus": ""}, {"code": "3.4", "title": "Social Media and Historical Events", "section": "B — Documenting History", "pages": "94 – 98", "focus": ""}, {"code": "3.5", "title": "Assessment (Summative)", "section": "—", "pages": "99 – 101", "focus": ""}], "vocab": [{"w": "massive", "ar": "ضخم للغاية", "en": "extremely large in size"}, {"w": "accumulated", "ar": "متراكم عبر الزمن", "en": "built up or collected over time"}, {"w": "representative", "ar": "ممثِّل — من ينوب عن غيره", "en": "a person who speaks for others"}, {"w": "inscribed", "ar": "منقوش / محفور", "en": "written or carved into a surface"}, {"w": "encoded", "ar": "مُشفَّر — مُحوَّل إلى رموز تحمل معنى", "en": "converted into signs or symbols to carry meaning"}, {"w": "devotion", "ar": "تفانٍ / إخلاص عميق", "en": "strong love and care for someone or something"}, {"w": "ram-headed sphinx", "ar": "أبو الهول برأس كبش", "en": "an ancient Egyptian statue with a lion’s body and a ram’s head"}, {"w": "artifact", "ar": "قطعة أثرية", "en": "an object made or used by humans in the past, especially one of historical interest"}, {"w": "curators", "ar": "أمناء المتحف — من يختارون وينظّمون المعروضات", "en": "people who look after and organize the contents of a museum"}, {"w": "dynasties", "ar": "أُسَر حاكمة", "en": "a series of rulers from the same family who rule a country over a long period"}, {"w": "conservation", "ar": "الحفظ والصون", "en": "the process of protecting and preserving natural or cultural things from damage"}, {"w": "accessible", "ar": "مُتاح وسهل الوصول للجميع", "en": "easy for people of all backgrounds and abilities to reach, use, or understand"}, {"w": "chronological", "ar": "مرتّب زمنيًّا", "en": "arranged in the order in which events happened over time"}, {"w": "multilingual", "ar": "متعدّد اللغات", "en": "able to speak, use, or write in more than two languages"}, {"w": "media literacy", "ar": "الوعي الإعلامي — القدرة على قراءة المحتوى ونقده", "en": "the ability to critically read and evaluate media content"}, {"w": "significant", "ar": "مهمّ أو ملحوظ", "en": "important or noticeable"}, {"w": "claims", "ar": "ادّعاءات", "en": "statements that something is true"}, {"w": "priorities", "ar": "أولويات", "en": "things that are considered more important than others"}, {"w": "consistently", "ar": "باستمرار وبنفس النمط", "en": "always happens or behaves in the same way over time"}, {"w": "verify", "ar": "يتحقّق من الصحة", "en": "to check or prove that something is true, correct, or accurate"}, {"w": "excavation", "ar": "تنقيب أثري", "en": "the activity of digging to discover old objects or buildings"}, {"w": "remarkable", "ar": "لافت للنظر بشكل إيجابي", "en": "very unusual or surprising in a positive way"}, {"w": "submerged", "ar": "غارق تحت الماء", "en": "covered or hidden under water"}, {"w": "documentation", "ar": "التوثيق", "en": "the process of recording and keeping information, evidence, or details about something"}, {"w": "fragile", "ar": "هشّ وسهل التلف", "en": "easily damaged or broken"}, {"w": "accuracy", "ar": "الدقة", "en": "the state of being correct and free from mistakes"}, {"w": "Citizen journalism", "ar": "صحافة المواطن", "en": "news reporting carried out by members of the public, not trained journalists"}, {"w": "Real-time documentation", "ar": "التوثيق اللحظي", "en": "recording and sharing events as they happen, without delay"}, {"w": "Hashtag", "ar": "وسم", "en": "a word or phrase preceded by # used on social media to tag content by topic"}, {"w": "Digital archive", "ar": "أرشيف رقمي", "en": "a collection of historical materials stored and accessible online"}, {"w": "Selective framing", "ar": "التأطير الانتقائي", "en": "choosing which details to include or exclude to shape the audience’s understanding"}]}, {"n": 4, "title": "The Power of Choice", "concept": "Consumption and Choice", "sections": "A. Food Awareness · B. Online Consumption", "lessons": [{"code": "4.1", "title": "Food Waste", "section": "A — Food Awareness", "pages": "105 – 110", "focus": ""}, {"code": "4.2", "title": "Beyond the Brand", "section": "A — Food Awareness", "pages": "111 – 116", "focus": ""}, {"code": "4.3", "title": "Digital Consumption", "section": "B — Online Consumption", "pages": "117 – 122", "focus": ""}, {"code": "4.4", "title": "Black Friday and Sales Culture", "section": "B — Online Consumption", "pages": "123 – 129", "focus": ""}, {"code": "4.5", "title": "Assessment (Summative)", "section": "—", "pages": "130 – 131", "focus": ""}], "vocab": [{"w": "storage", "ar": "التخزين", "en": "keeping things in a safe place until you need them"}, {"w": "confusion", "ar": "ارتباك / عدم وضوح", "en": "the state of being unable to understand something clearly"}, {"w": "generosity", "ar": "الكرم", "en": "being kind and willing to give a lot to others"}, {"w": "recommendations", "ar": "توصيات", "en": "an idea or suggestion for what someone should do"}, {"w": "reduce", "ar": "يقلّل", "en": "to make something smaller or less"}, {"w": "leftover", "ar": "بقايا الطعام", "en": "food remains that haven’t been eaten after a meal"}, {"w": "significantly", "ar": "بشكل ملحوظ", "en": "in an important or noticeable way"}, {"w": "preference", "ar": "تفضيل", "en": "liking one thing more than another"}, {"w": "belonging", "ar": "الانتماء", "en": "the feeling of being part of a group"}, {"w": "logo", "ar": "شعار", "en": "a picture or symbol used to represent a company"}, {"w": "brand", "ar": "علامة تجارية", "en": "a well-known name associated with a company’s products or services"}, {"w": "loyalty", "ar": "الولاء", "en": "always choosing the same brand and not wanting to change"}, {"w": "resist", "ar": "يقاوم", "en": "to stop yourself from doing something"}, {"w": "purchase", "ar": "يشتري / عملية شراء", "en": "to buy something"}, {"w": "fall for", "ar": "ينخدع بـ", "en": "to be tricked into believing something"}, {"w": "loss aversion", "ar": "النفور من الخسارة", "en": "avoiding loss more than gaining"}, {"w": "urgency", "ar": "الاستعجال", "en": "a feeling that something must be done quickly"}, {"w": "countdown", "ar": "عدّاد تنازلي", "en": "a timer showing how much time is left"}, {"w": "trick", "ar": "خدعة", "en": "something done to deceive people"}]}, {"n": 5, "title": "The Greenhouse Effect", "concept": "Sharing the Planet", "sections": "A. Climate Change · B. Egypt’s Green Change Makers", "lessons": [{"code": "5.1", "title": "The Climate Crisis", "section": "A — Climate Change", "pages": "143 – 149", "focus": ""}, {"code": "5.2", "title": "Renewable Energy", "section": "A — Climate Change", "pages": "150 – 156", "focus": ""}, {"code": "5.3", "title": "Greening Projects in Egypt", "section": "B — Egypt’s Green Change Makers", "pages": "157 – 161", "focus": ""}, {"code": "5.4", "title": "Individual and Collective Actions", "section": "B — Egypt’s Green Change Makers", "pages": "162 – 166", "focus": ""}, {"code": "5.5", "title": "Assessment (Summative)", "section": "—", "pages": "167 – 169", "focus": ""}], "vocab": [{"w": "alarming rate", "ar": "معدّل مقلق", "en": "a speed or level that causes worry because it is increasing quickly"}, {"w": "hurricanes", "ar": "أعاصير", "en": "very strong storms with powerful winds"}, {"w": "intensity", "ar": "شدّة", "en": "the strength or degree of something"}, {"w": "biodiversity", "ar": "التنوّع البيولوجي", "en": "the variety of plant and animal life"}, {"w": "acidification", "ar": "التحمّض", "en": "the process of becoming more acidic"}, {"w": "bleaching", "ar": "الابيضاض", "en": "the process of losing color"}, {"w": "fertile", "ar": "خصب", "en": "able to produce many plants or crops"}, {"w": "consensus", "ar": "إجماع", "en": "general agreement among a group of people"}, {"w": "fraction", "ar": "جزء ضئيل", "en": "a small part or amount of something"}, {"w": "awareness", "ar": "الوعي", "en": "the state of knowing about and understanding a particular issue"}, {"w": "sustainability", "ar": "الاستدامة", "en": "the ability to meet present needs without harming future generations"}, {"w": "initiative", "ar": "مبادرة", "en": "a plan or program introduced to achieve a specific goal"}, {"w": "recycling", "ar": "إعادة التدوير", "en": "the process of converting waste materials into new, reusable products"}, {"w": "emissions", "ar": "انبعاثات", "en": "gases released into the atmosphere, especially those causing pollution"}, {"w": "efficiency", "ar": "الكفاءة", "en": "the ability to perform a task with minimum waste of time and resources"}]}, {"n": 6, "title": "The Space We Share", "concept": "A World for All", "sections": "A. Global Responsibility · B. Speaking Up for Others", "lessons": [{"code": "6.1", "title": "A World We Borrow", "section": "A — Global Responsibility", "pages": "9 – 16", "focus": ""}, {"code": "6.2", "title": "When Needs Compete", "section": "A — Global Responsibility", "pages": "17 – 20", "focus": ""}, {"code": "6.3", "title": "Voices for the Voiceless", "section": "B — Speaking Up for Others", "pages": "21 – 25", "focus": ""}, {"code": "6.4", "title": "Global Citizens, Local Actions", "section": "B — Speaking Up for Others", "pages": "26 – 30", "focus": ""}, {"code": "6.5", "title": "Assessment (Summative)", "section": "—", "pages": "31 – 32", "focus": ""}], "vocab": [{"w": "staggering", "ar": "مذهل في حجمه", "en": "extremely impressive or surprising in scale"}, {"w": "stopover", "ar": "محطة استراحة في رحلة طويلة", "en": "a short rest or stop during a long journey"}, {"w": "tighten", "ar": "يضيق (خصوصًا لقلّة المال)", "en": "become more limited, especially because less money is available"}, {"w": "enforcement", "ar": "إنفاذ القانون", "en": "making sure people follow rules or laws"}, {"w": "curlew", "ar": "الكروان — طائر كبير بمنقار طويل منحنٍ", "en": "a large bird with a long, curved beak"}, {"w": "drained", "ar": "مُجفَّف — أُزيل منه الماء", "en": "having had the water removed from it"}, {"w": "conservationists", "ar": "دعاة حفظ الطبيعة", "en": "people who work to protect nature and wildlife"}, {"w": "prolonged", "ar": "مُطوَّل / ممتدّ", "en": "continuing for a long time; extended"}, {"w": "trampled", "ar": "داس عليه فأتلفه", "en": "stepped heavily on something or someone causing damage or injury"}, {"w": "poaching", "ar": "الصيد الجائر غير القانوني", "en": "illegal hunting or capturing of wild animals"}, {"w": "corridor", "ar": "ممرّ — شريط أرض يصل بين موائل", "en": "a route or strip of land that allows animals to move safely between habitats"}, {"w": "uninvited", "ar": "غير مدعوّ", "en": "arriving without being asked or wanted"}, {"w": "legitimate", "ar": "مشروع — يسمح به القانون", "en": "allowed by law"}, {"w": "vegetation", "ar": "الغطاء النباتي", "en": "plants growing in a particular area"}, {"w": "tangled", "ar": "متشابك ومتعقّد", "en": "caught or twisted together in a confused mess"}, {"w": "discarded", "ar": "مُلقًى — لم يعد مرغوبًا فيه", "en": "thrown away because no longer wanted"}, {"w": "campaign", "ar": "حملة منظّمة لهدف اجتماعي أو سياسي", "en": "an organized series of actions with a specific social or political goal"}, {"w": "lobby", "ar": "يمارس ضغطًا لإقناع الحكومة", "en": "to try to persuade a government or official to support a particular cause"}, {"w": "livelihood", "ar": "مصدر الرزق", "en": "a person’s main way of earning money or supporting themselves"}, {"w": "compromise", "ar": "تسوية — كل طرف يتنازل عن جزء", "en": "an agreement reached when each side gives up part of what they wanted"}, {"w": "outlasts", "ar": "يدوم أطول من غيره", "en": "continues to exist for longer than something else"}, {"w": "abstract", "ar": "مجرّد — فكرة لا شيء ملموس", "en": "existing as an idea rather than a physical, concrete thing"}, {"w": "engagement", "ar": "المشاركة الفعّالة", "en": "active involvement or participation in something"}, {"w": "measurable", "ar": "قابل للقياس بمعيار واضح", "en": "able to be judged or evaluated using a clear, specific standard"}, {"w": "paralysis", "ar": "شلل — عجز عن التصرّف من الإرهاق أو الخوف", "en": "a state of being unable to act or move, often from fear or feeling overwhelmed"}, {"w": "single-handedly", "ar": "بمفرده تمامًا", "en": "without any help from anyone else; entirely alone"}, {"w": "indefinitely", "ar": "إلى أجل غير مسمّى", "en": "without any fixed end point in time"}, {"w": "Biodiversity", "ar": "التنوّع البيولوجي", "en": "the variety of plant and animal life within a particular ecosystem"}, {"w": "Coastal erosion", "ar": "تآكل السواحل", "en": "the gradual wearing away of land along a coastline by wind and water"}, {"w": "Conservation", "ar": "الحفاظ على البيئة", "en": "protection and careful management of the natural environment"}, {"w": "Ecosystem", "ar": "نظام بيئي", "en": "a community of living things interacting with their environment"}, {"w": "Stewardship", "ar": "الوصاية المسؤولة", "en": "the responsible management and care of something entrusted to you"}, {"w": "Citizen science", "ar": "علم المواطن", "en": "ordinary people collecting scientific data as volunteers, often for local projects"}]}, {"n": 7, "title": "Discovering Your Passion", "concept": "Passion & Purpose", "sections": "A. Where Passion Begins · B. What Passion Leaves Behind", "lessons": [{"code": "7.1", "title": "From Hobby to Opportunity", "section": "A — Where Passion Begins", "pages": "43 – 48", "focus": ""}, {"code": "7.2", "title": "Building a Community Around Your Passion", "section": "A — Where Passion Begins", "pages": "49 – 52", "focus": ""}, {"code": "7.3", "title": "Leaving Your Mark", "section": "B — What Passion Leaves Behind", "pages": "53 – 58", "focus": ""}, {"code": "7.4", "title": "Time Well-Spent: Balancing Passion", "section": "B — What Passion Leaves Behind", "pages": "59 – 63", "focus": ""}, {"code": "7.5", "title": "Assessment (Summative)", "section": "—", "pages": "64 – 65", "focus": ""}], "vocab": [{"w": "nozzle", "ar": "فوهة — طرف ضيّق يخرج منه السائل", "en": "a narrow part of a pipe or container through which liquid comes out"}, {"w": "batches", "ar": "دفعات — مجموعات تُحضَّر في وقت واحد", "en": "groups of things made or prepared at the same time"}, {"w": "wonky", "ar": "مائل / غير منتظم الشكل", "en": "not perfectly shaped or steady; slightly crooked"}, {"w": "accumulation", "ar": "تراكم تدريجي عبر الوقت", "en": "a gradual gathering or buildup of something over time"}, {"w": "resemble", "ar": "يشبه", "en": "to look or be similar to someone or something"}, {"w": "place an order", "ar": "يطلب منتجًا أو خدمة", "en": "to ask for a product or service to be provided"}, {"w": "drain the joy", "ar": "يستنزف المتعة تدريجيًّا", "en": "to gradually remove the happiness or enjoyment from something"}, {"w": "derailleur", "ar": "المُغيِّر — آلية تنقل جنزير الدراجة بين التروس", "en": "a mechanism on a bicycle that moves the chain between gears"}, {"w": "sustains", "ar": "يُبقي الشيء مستمرًّا لفترة طويلة", "en": "keeps something going or enables it to continue over a long period"}, {"w": "unwritten", "ar": "غير مكتوب — قاعدة يفهمها الجميع بلا نصّ", "en": "a rule or expectation that everyone understands, even though it has never been formally written down"}, {"w": "generosity", "ar": "الكرم — بذل الوقت والمساعدة بسخاء", "en": "the quality of being kind and willing to give time, help, or resources freely"}, {"w": "logbook", "ar": "سجلّ لتتبّع الأحداث والأنشطة", "en": "a record book used to track events, activities, or exchanges over time"}, {"w": "disrepair", "ar": "حالة سيّئة بسبب الإهمال", "en": "very damaged or in poor condition because of a lack of care"}, {"w": "obsessed", "ar": "مهووس — يفكّر في شيء حتى يصعب التفكير في غيره", "en": "thinking about something so much that it is difficult to think about anything else"}, {"w": "blunt", "ar": "صريح ومباشر، أحيانًا بلا لباقة", "en": "direct and honest, sometimes without much politeness"}, {"w": "genuinely", "ar": "بصدق وبلا تصنّع", "en": "truly or sincerely, without pretending"}, {"w": "the ratio shifted", "ar": "تغيّرت النسبة بين كمّيتين", "en": "the proportion between two amounts changed"}, {"w": "showing up", "ar": "الحضور والمواظبة", "en": "arriving or appearing at a place"}, {"w": "get passed on", "ar": "يُنقل لشخص آخر بلا تغيير أو تلف", "en": "be transferred to another person without being changed or damaged"}, {"w": "in a real sense", "ar": "بمعنى حقيقي", "en": "in a true or meaningful way"}, {"w": "awkward", "ar": "محرج أو غير مريح", "en": "uncomfortable, difficult or embarrassing"}, {"w": "self-criticism", "ar": "نقد الذات القاسي", "en": "harsh or critical judgment of one’s own actions or abilities"}, {"w": "amateur", "ar": "هاوٍ — يمارس النشاط للمتعة لا كمهنة", "en": "someone who does an activity for enjoyment rather than as a profession"}, {"w": "non-negotiable", "ar": "غير قابل للتفاوض أو التنازل", "en": "not able to be changed, argued against, or given up"}, {"w": "fiercely", "ar": "بشدّة وعزم كبير", "en": "with great intensity, determination, or strength of feeling"}, {"w": "myth", "ar": "خرافة شائعة — فكرة منتشرة لكنها غير صحيحة", "en": "a widely believed idea that is not actually true"}, {"w": "consistency", "ar": "الاستمرارية — الانتظام والاعتمادية", "en": "doing something regularly and reliably over time"}, {"w": "deliberate practice", "ar": "الممارسة المتعمّدة", "en": "focused, intentional effort aimed at improving a specific skill"}, {"w": "burnout", "ar": "الاحتراق النفسي", "en": "a state of physical or mental exhaustion caused by prolonged stress or overwork"}, {"w": "work-life balance", "ar": "التوازن بين العمل والحياة", "en": "a healthy division of time and energy between responsibilities and personal life"}, {"w": "intensity", "ar": "الكثافة — طاقة كبيرة في وقت قصير", "en": "the amount of energy or effort put into an activity over a short period"}, {"w": "sustainable habit", "ar": "عادة مستدامة", "en": "a routine that can realistically continue over a long period without causing harm"}]}, {"n": 8, "title": "Pathways to Progress", "concept": "Identity Across Time", "sections": "A. Bridging Skills and Future Careers · B. Building Future Professionals", "lessons": [{"code": "8.1", "title": "Vocational Education in Egypt", "section": "A — Bridging Skills and Future Careers", "pages": "69 – 72", "focus": ""}, {"code": "8.2", "title": "International Vocational Voices Online", "section": "A — Bridging Skills and Future Careers", "pages": "73 – 80", "focus": ""}, {"code": "8.3", "title": "The Egyptian-Japanese Schools (EJS)", "section": "B — Building Future Professionals", "pages": "81 – 85", "focus": ""}, {"code": "8.4", "title": "The Skills Employers Really Want", "section": "B — Building Future Professionals", "pages": "86 – 90", "focus": ""}, {"code": "8.5", "title": "Assessment (Summative)", "section": "—", "pages": "91 – 92", "focus": ""}], "vocab": [{"w": "vocational education", "ar": "التعليم الفني — تدريب على وظائف ومهن بعينها", "en": "training in specific jobs and careers"}, {"w": "practical skills", "ar": "مهارات عملية تُستعمل مباشرةً في مهامّ حقيقية", "en": "abilities used directly in real tasks"}, {"w": "hands-on experience", "ar": "خبرة عملية — التعلّم بالممارسة مش بالنظري بس", "en": "learning by doing, not just theory"}, {"w": "equip", "ar": "يزوّد شخصًا بالأدوات أو المهارات أو المعرفة اللي محتاجها", "en": "to provide someone with the tools, skills, or knowledge they need"}, {"w": "workforce", "ar": "القوة العاملة — كل المتاحين للعمل", "en": "all the people available for work"}, {"w": "economic development", "ar": "التنمية الاقتصادية — نمو اقتصاد البلد وتحسّنه", "en": "growth and improvement of a country’s economy"}, {"w": "agricultural vocational school", "ar": "مدرسة زراعية فنية", "en": "training in farming, crop production, and livestock care"}, {"w": "culinary arts", "ar": "فنون الطهي", "en": "professional cooking and food preparation"}, {"w": "cybersecurity", "ar": "الأمن السيبراني", "en": "protecting digital systems and networks"}, {"w": "hospitality management", "ar": "إدارة الضيافة", "en": "managing services for guests in hotels and tourism"}, {"w": "marine engineering", "ar": "الهندسة البحرية", "en": "study of ships and maritime systems"}, {"w": "partnership", "ar": "شراكة — علاقة بين طرفين أو أكثر للوصول لهدف", "en": "a relationship in which two or more people work together to achieve a goal"}, {"w": "collaborate", "ar": "يتعاون — يشتغلوا مع بعض للوصول لهدف", "en": "work together to achieve a goal"}, {"w": "appreciation", "ar": "تقدير وامتنان", "en": "gratitude or thanks"}, {"w": "relatively", "ar": "نسبيًّا — لدرجة معيّنة مش تمامًا", "en": "to a certain degree; not completely"}, {"w": "discipline", "ar": "انضباط — القدرة على ضبط السلوك والعمل بمسؤولية", "en": "the ability to control one’s behavior and work responsibly"}, {"w": "employability", "ar": "قابلية التوظّف — المهارات اللازمة للحصول على وظيفة والاحتفاظ بيها", "en": "the skills needed to gain and keep a job"}, {"w": "adaptable", "ar": "قادر على التأقلم مع المواقف الجديدة", "en": "to be able to adjust to new situations"}, {"w": "academic qualifications", "ar": "مؤهلات أكاديمية — شهادات ودرجات علمية", "en": "certificates or degrees gained by completing courses or passing examinations"}, {"w": "transition from school to work", "ar": "الانتقال من التعليم إلى سوق العمل", "en": "moving from education to employment"}]}, {"n": 9, "title": "Circles of Belonging", "concept": "Belonging & Well-being", "sections": "A. A Sense of Belonging · B. Inclusion and Community Action", "lessons": [{"code": "9.1", "title": "Finding My Place", "section": "A — A Sense of Belonging", "pages": "104 – 108", "focus": ""}, {"code": "9.2", "title": "Relationships That Help Us Grow", "section": "A — A Sense of Belonging", "pages": "109 – 113", "focus": ""}, {"code": "9.3", "title": "No One Left Behind", "section": "B — Inclusion and Community Action", "pages": "114 – 118", "focus": ""}, {"code": "9.4", "title": "Community That Cares", "section": "B — Inclusion and Community Action", "pages": "119 – 123", "focus": ""}, {"code": "9.5", "title": "Assessment (Summative)", "section": "—", "pages": "124 – 125", "focus": ""}], "vocab": [{"w": "belonging", "ar": "الانتماء — الإحساس بالقبول والتقدير كجزء من مجموعة", "en": "the feeling of being accepted and valued as part of a group"}, {"w": "unseen", "ar": "غير ملحوظ — ما حدّش لاحظه أو اعترف بوجوده", "en": "not noticed or acknowledged by others"}, {"w": "withdraw", "ar": "ينسحب — يبطّل مشاركة أو يتراجع عن موقف", "en": "to stop taking part or pull back from a situation"}, {"w": "cracked open", "ar": "فتح ثغرة — خلّى حاجة ممكنة الحدوث", "en": "to make something possible to happen"}, {"w": "afterthought", "ar": "فكرة لاحقة — حاجة تفكر فيها وتضيفها بعدين", "en": "something you think about and add later"}, {"w": "luxury", "ar": "رفاهية — غالية أو مميّزة لكن مش ضرورية", "en": "something expensive or special that is not necessary, but that makes life more enjoyable"}, {"w": "assignment", "ar": "تكليف دراسي", "en": "work that a teacher asks students to do"}, {"w": "mentor", "ar": "موجّه — شخص خبير بيرشد ويدعم أقلّ خبرة منه", "en": "an experienced person who guides and supports someone less experienced"}, {"w": "peer", "ar": "قرين — في نفس السنّ أو نفس المكانة", "en": "a person of the same age or social status as another"}, {"w": "transformative", "ar": "محدِث تغييرًا كبيرًا إيجابيًّا", "en": "causing a major, positive change in someone or something"}, {"w": "resilient", "ar": "مرن — بيقدر يتعافى بسرعة من الصعاب", "en": "able to recover quickly from difficulties"}, {"w": "consistency", "ar": "ثبات — التصرّف بنفس الطريقة الموثوقة عبر الوقت", "en": "the quality of behaving in the same reliable way over time"}, {"w": "encouragement", "ar": "تشجيع — دعم أو ثقة بتُمنَح لشخص عشان ينجح", "en": "support or confidence given to someone to help them succeed"}, {"w": "convenience", "ar": "يُسر وسهولة بلا مجهود كبير", "en": "suitability or ease, without much effort involved"}, {"w": "exclusion", "ar": "الإقصاء — أن تُترَك خارج المجموعة", "en": "the state of being left out or not included"}, {"w": "invisible", "ar": "غير مرئي — ما حدّش شايفه أو معترف بيه حتى وهو موجود", "en": "not seen or acknowledged by others, even when physically present"}, {"w": "overlook", "ar": "يغفل عن — ما يلاحظش أو ما ياخدش باله من حد", "en": "to fail to notice or consider something or someone"}, {"w": "courage", "ar": "شجاعة — القدرة على عمل شيء صعب أو مخيف", "en": "the ability to do something that feels difficult or frightening"}, {"w": "initiative", "ar": "مبادرة — خطة أو إجراء جديد لحلّ مشكلة", "en": "a new plan or action intended to solve a problem"}, {"w": "structured", "ar": "منظّم بعناية بنظام أو خطة واضحة", "en": "organized carefully with a clear system or plan"}, {"w": "low-pressure", "ar": "بلا ضغط — ما بيسبّبش توتّرًا أو إحساسًا بالإجبار", "en": "not causing stress, worry, or a feeling of being forced"}, {"w": "civic engagement", "ar": "المشاركة المدنية", "en": "actions individuals take to participate in and improve their community"}, {"w": "grassroots initiative", "ar": "مبادرة شعبية من القاعدة", "en": "a movement or effort organized by ordinary people, not official institutions"}, {"w": "mutual aid", "ar": "العون المتبادل", "en": "a system where community members support each other directly, without a middleman"}, {"w": "mobilize", "ar": "يحشد — ينظّم الناس بسرعة لعمل مشترك", "en": "to organize people quickly to take action for a shared purpose"}, {"w": "dramatically", "ar": "بشكل كبير وملحوظ", "en": "in a way that involves a big, noticeable change"}, {"w": "urgent", "ar": "عاجل — محتاج انتباهًا أو إجراءً فوريًّا", "en": "needing immediate attention or action"}, {"w": "respond", "ar": "يستجيب — يتفاعل مع موقف، غالبًا بمساعدة أو إجراء", "en": "to react or reply to a situation, often with help or action"}, {"w": "connected", "ar": "مترابط — عنده روابط وعلاقات اجتماعية قوية", "en": "having strong social links and relationships with others"}, {"w": "correct (verb)", "ar": "يصحّح — يصلّح خطأ أو يخلّي حاجة دقيقة تاني", "en": "to fix a mistake or make something accurate again"}]}, {"n": 10, "title": "Behind the Buy", "concept": "Invisible Consumption", "sections": "A. What We Don’t See · B. The Price We Don’t Count", "lessons": [{"code": "10.1", "title": "Hidden Cost of a Click", "section": "A — What We Don’t See", "pages": "129 – 135", "focus": ""}, {"code": "10.2", "title": "Chasing Validation", "section": "A — What We Don’t See", "pages": "136 – 139", "focus": ""}, {"code": "10.3", "title": "True Price of Fast Fashion", "section": "B — The Price We Don’t Count", "pages": "140 – 145", "focus": ""}, {"code": "10.4", "title": "Rethinking What We Buy: A Community Response", "section": "B — The Price We Don’t Count", "pages": "146 – 151", "focus": ""}, {"code": "10.5", "title": "Assessment (Summative)", "section": "—", "pages": "152 – 153", "focus": ""}], "vocab": [{"w": "convenience", "ar": "اليُسر — سهولة وسرعة الاستعمال بلا مجهود", "en": "the quality of being easy, quick, or effortless to use"}, {"w": "fulfillment center", "ar": "مركز تجهيز الطلبات — مخزن ضخم بتتجهّز فيه الطلبات للتوصيل", "en": "a large warehouse where online orders are prepared for delivery"}, {"w": "emissions", "ar": "انبعاثات — غازات أو مواد تخرج للهواء، وغالبًا مرتبطة بالتلوّث", "en": "the release of gases or substances into the air, often linked to pollution"}, {"w": "landfill", "ar": "مقلب نفايات — موقع بتُدفن فيه المخلّفات", "en": "a site where waste is buried or dumped"}, {"w": "inherently", "ar": "بطبيعته — كخاصية أساسية فيه", "en": "by its very nature; as a basic or essential characteristic"}, {"w": "consolidated", "ar": "مُجمَّع — متضامّ في وحدة واحدة أكفأ", "en": "combined or brought together into a single, more efficient unit"}, {"w": "informed", "ar": "مُطَّلِع — عنده معرفة كافية ودقيقة ليتّخذ قرارًا سليمًا", "en": "having enough accurate knowledge to make a sensible decision"}, {"w": "validation-driven buying", "ar": "الشراء المدفوع بطلب الاستحسان", "en": "spending shaped less by usefulness than by the anticipated reaction of people watching online"}, {"w": "anticipated", "ar": "متوقَّع قبل ما يحصل", "en": "expected before it happens"}, {"w": "dopamine", "ar": "الدوبامين — مادة في المخ مرتبطة بالمتعة والمكافأة", "en": "a chemical in the brain linked to pleasure and reward"}, {"w": "anxiety", "ar": "قلق — إحساس بالتوتّر وعدم الارتياح", "en": "a feeling of worry, nervousness, or unease"}, {"w": "disguised", "ar": "متنكّر — مخفي أو مصنوع ليبدو حاجة تانية", "en": "hidden or made to look like something else"}, {"w": "implicit", "ar": "ضمني — مفهوم بلا تصريح مباشر", "en": "suggested or understood without being directly stated"}, {"w": "persuasive", "ar": "مُقنِع — قادر على إقناع حدّ يصدّق أو يعمل حاجة", "en": "able to convince someone to believe or do something"}, {"w": "greenwashing", "ar": "التمويه الأخضر — إظهار منتج أو شركة كأنّها صديقة للبيئة أكتر من الحقيقة", "en": "the practice of making a product or company appear more environmentally friendly than it really is"}, {"w": "sustainable", "ar": "مستدام — يقدر يستمر بلا ضرر دائم للبيئة", "en": "able to continue over time without causing lasting damage to the environment"}, {"w": "textile", "ar": "نسيج — نوع من القماش المنسوج", "en": "a type of cloth or woven fabric"}, {"w": "incinerated", "ar": "مُحرَق عمدًا للتخلّص من المخلّفات", "en": "burned deliberately, often as a way of destroying waste"}, {"w": "secondhand", "ar": "مستعمَل — ملك حدّ قبل كده", "en": "previously owned or used by someone else"}, {"w": "disposable", "ar": "يُرمى بعد الاستعمال", "en": "designed to be thrown away after use"}, {"w": "compressed", "ar": "مضغوط — مقلَّص في كمّية أو وقت أو مساحة أقل", "en": "reduced or squeezed into a smaller amount, time, or space"}, {"w": "circular economy", "ar": "الاقتصاد الدائري", "en": "an economic system aimed at reusing and repairing products rather than discarding them"}, {"w": "repair café", "ar": "مقهى الإصلاح", "en": "a community event where volunteers help people fix broken belongings for free"}, {"w": "mindful consumption", "ar": "الاستهلاك الواعي", "en": "making purchasing decisions based on awareness of their wider impact"}, {"w": "minimalism", "ar": "التقشّف الاختياري", "en": "a lifestyle focused on owning fewer, more intentionally chosen possessions"}, {"w": "swap event", "ar": "فعالية تبادل", "en": "a gathering where people exchange belongings instead of buying new ones"}, {"w": "tons", "ar": "أطنان — وحدات وزن كبيرة لقياس كمّيات ضخمة", "en": "large units of weight used to measure bulk amounts of material"}, {"w": "informal", "ar": "غير رسمي — مش جزء من نظام منظّم رسميًّا", "en": "not part of an official or formally organized system"}, {"w": "catch", "ar": "مطبّ خفي — عيب مستخبّي في حاجة شكلها إيجابي", "en": "a hidden disadvantage or problem in something that seems positive"}, {"w": "industrial", "ar": "صناعي — متعلّق بالإنتاج المصنعي الضخم", "en": "relating to large-scale factory production"}, {"w": "suspicious", "ar": "مرتاب — شاكّ ومتوقّع إنّ فيه حاجة غلط", "en": "feeling doubtful or distrustful, expecting something to be wrong"}, {"w": "estimate", "ar": "يقدّر — يحكم على قيمة أو عدد أو كمّية تقريبًا", "en": "to judge the approximate value, number, or amount of something"}]}];
+;
+/* ==== dict.js ==== */
+/* قاموس مصغّر للكلمات الشائعة اللي مش في مفردات المنهج.
+   التنسيق: "الكلمة":"المعنى بالعربي" */
+const DICT_EXTRA = {
+"the":"أداة تعريف: الـ","a":"أداة تنكير: واحد/ـة","an":"أداة تنكير قبل صوت متحرك","and":"و","or":"أو","but":"لكن","so":"فـ / عشان كده","because":"لأن","if":"لو","when":"لما","while":"بينما","before":"قبل","after":"بعد","until":"لحد ما","although":"رغم إن","though":"رغم إن","despite":"رغم","however":"لكن / مع ذلك","therefore":"لذلك","also":"كمان","too":"كمان / برضه","very":"جدًا","really":"فعلًا / حقًا","quite":"إلى حد ما","rather":"إلى حد كبير","almost":"تقريبًا","already":"بالفعل","still":"لسه","yet":"لسه (في النفي والسؤال)","just":"بالظبط / حالًا","only":"بس / فقط","even":"حتى","ever":"في أي وقت","never":"أبدًا","always":"دايمًا","often":"كتير","sometimes":"أحيانًا","usually":"عادةً","rarely":"نادرًا","again":"تاني","soon":"قريبًا","now":"دلوقتي","then":"بعدين","today":"النهاردة","tomorrow":"بكرة","yesterday":"امبارح","here":"هنا","there":"هناك","where":"فين","when?":"إمتى","why":"ليه","how":"إزاي","what":"إيه","who":"مين","which":"أنهي","whose":"بتاع مين","this":"ده / دي","that":"ده / اللي","these":"دول","those":"دولاك","some":"بعض","any":"أي","no":"لأ / مفيش","not":"مش","all":"كل","both":"الاتنين","each":"كل واحد","every":"كل","few":"قليل","little":"قليل / صغير","many":"كتير (معدود)","much":"كتير (غير معدود)","more":"أكتر","most":"أغلب","less":"أقل","least":"أقل","enough":"كافي","another":"تاني","other":"تاني / آخر","same":"نفس","different":"مختلف","such":"زي / كده","own":"بتاعه / خاص","about":"عن / حوالي","above":"فوق","across":"عبر","against":"ضد","among":"بين","around":"حوالين","at":"في (نقطة)","below":"تحت","beside":"جنب","between":"بين","by":"بواسطة / جنب","during":"خلال","for":"لـ / لمدة","from":"من","in":"في","into":"لجوه","of":"بتاع","off":"مقفول / بعيد","on":"على","out":"بره","over":"فوق / أكتر من","through":"من خلال","to":"لـ","under":"تحت","up":"فوق","with":"مع","without":"من غير",
+"be":"يكون","am":"أكون","is":"يكون (مفرد)","are":"يكونوا","was":"كان","were":"كانوا","been":"كان (تصريف ثالث)","being":"كائن / كونه","have":"يملك / عنده","has":"عنده (he/she)","had":"كان عنده","do":"يعمل","does":"يعمل (he/she)","did":"عمل","done":"تم","doing":"بيعمل","go":"يروح","goes":"يروح (he/she)","went":"راح","gone":"رايح","come":"يجي","came":"جه","get":"يحصل على","got":"حصل على","make":"يعمل / يصنع","made":"عمل","take":"ياخد","took":"خد","taken":"مأخوذ","give":"يدي","gave":"إدا","given":"معطى","see":"يشوف","saw":"شاف","seen":"متشاف","look":"يبص","watch":"يشاهد","hear":"يسمع","heard":"سمع","listen":"يسمع","say":"يقول","said":"قال","tell":"يحكي","told":"حكى","speak":"يتكلم","spoke":"اتكلم","talk":"يتكلم","ask":"يسأل","answer":"يجاوب","know":"يعرف","knew":"عرف","known":"معروف","think":"يفكر / يظن","thought":"فكر / فكرة","understand":"يفهم","learn":"يتعلم","teach":"يدرّس","study":"يدرس","read":"يقرا","write":"يكتب","wrote":"كتب","written":"مكتوب","find":"يلاقي","found":"لقى","lose":"يخسر","lost":"خسر","win":"يكسب","won":"كسب","buy":"يشتري","bought":"اشترى","sell":"يبيع","sold":"باع","pay":"يدفع","paid":"دفع","spend":"يصرف / يقضي","spent":"صرف","need":"محتاج","want":"عايز","like":"يحب","love":"يحب جدًا","prefer":"يفضّل","enjoy":"يستمتع","hate":"يكره","hope":"يأمل","wish":"يتمنى","try":"يحاول","start":"يبدأ","begin":"يبدأ","began":"بدأ","finish":"يخلص","stop":"يبطّل / يقف","keep":"يفضل / يحتفظ","help":"يساعد","use":"يستخدم","work":"يشتغل / عمل","live":"يعيش","stay":"يفضل","leave":"يسيب","left":"ساب","arrive":"يوصل","return":"يرجع","open":"يفتح","close":"يقفل","call":"يتصل / ينادي","send":"يبعت","sent":"بعت","bring":"يجيب","brought":"جاب","put":"يحط","hold":"يمسك","carry":"يشيل","build":"يبني","built":"بنى","break":"يكسر","broke":"كسر","change":"يغيّر","grow":"ينمو","grew":"نما","increase":"يزيد","reduce":"يقلل","improve":"يحسّن","develop":"يطوّر","create":"يبتكر","produce":"ينتج","consume":"يستهلك","provide":"يوفّر","include":"يشمل","depend":"يعتمد","happen":"يحصل","happened":"حصل","become":"يبقى","became":"بقى","seem":"يبدو","feel":"يحس","felt":"حس","believe":"يؤمن / يعتقد","agree":"يوافق","decide":"يقرر","explain":"يشرح","describe":"يوصف","discuss":"يناقش","suggest":"يشير / يقترح","argue":"يجادل","support":"يدعم","protect":"يحمي","prevent":"يمنع","allow":"يسمح","avoid":"يتجنب","require":"يتطلب","offer":"يعرض","share":"يشارك","join":"ينضم","choose":"يختار","chose":"اختار","compare":"يقارن","measure":"يقيس","check":"يتأكد","test":"يختبر","solve":"يحل","deal":"يتعامل","face":"يواجه","follow":"يتبع","lead":"يقود","led":"قاد","manage":"يدير","organise":"ينظّم","organize":"ينظّم","plan":"يخطط","prepare":"يحضّر","practise":"يتمرن","practice":"تدريب / يتمرن","repeat":"يكرر","remember":"يفتكر","forget":"ينسى","forgot":"نسي","notice":"يلاحظ","realise":"يدرك","realize":"يدرك","mean":"يعني","meant":"يعني (ماضي)","matter":"يهم / مسألة","affect":"يؤثر في","cause":"يسبب","result":"ينتج عنه / نتيجة","lead to":"يؤدي إلى","turn":"يتحول / يلف","move":"يتحرك","play":"يلعب","run":"يجري","walk":"يمشي","sit":"يقعد","stand":"يقف","sleep":"ينام","eat":"ياكل","ate":"اكل","drink":"يشرب","cook":"يطبخ","clean":"ينضف","wear":"يلبس","wore":"لبس","wash":"يغسل","drive":"يسوق","drove":"ساق","fly":"يطير","swim":"يعوم","travel":"يسافر","visit":"يزور","meet":"يقابل","met":"قابل","wait":"يستنى","follow up":"يتابع",
+"man":"راجل","woman":"ست","boy":"ولد","girl":"بنت","child":"طفل","children":"أطفال","people":"ناس","person":"شخص","friend":"صاحب","family":"عيلة","mother":"أم","father":"أب","brother":"أخ","sister":"أخت","son":"ابن","daughter":"بنت (ابنة)","teacher":"مدرّس","student":"طالب","school":"مدرسة","class":"فصل / حصة","lesson":"درس","book":"كتاب","word":"كلمة","sentence":"جملة","question":"سؤال","answer?":"إجابة","home":"بيت","house":"بيت","room":"أوضة","street":"شارع","city":"مدينة","country":"بلد","world":"عالم","life":"حياة","time":"وقت","day":"يوم","week":"أسبوع","month":"شهر","year":"سنة","hour":"ساعة","minute":"دقيقة","morning":"صباح","evening":"مسا","night":"ليل","food":"أكل","water":"ميه","money":"فلوس","work?":"شغل","job":"وظيفة","health":"صحة","body":"جسم","mind":"عقل","idea":"فكرة","problem":"مشكلة","reason":"سبب","example":"مثال","evidence":"دليل","fact":"حقيقة","opinion":"رأي","information":"معلومات","news":"أخبار","story":"حكاية","history":"تاريخ","future":"مستقبل","past":"ماضي","present":"حاضر","change?":"تغيير","effect":"أثر","impact":"أثر","result?":"نتيجة","solution":"حل","action":"فعل / إجراء","behaviour":"سلوك","habit":"عادة","choice":"اختيار","decision":"قرار","skill":"مهارة","experience":"خبرة","knowledge":"معرفة","education":"تعليم","research":"بحث","study?":"دراسة","data":"بيانات","number":"رقم","part":"جزء","group":"مجموعة","community":"مجتمع","society":"مجتمع","government":"حكومة","company":"شركة","market":"سوق","product":"منتج","price":"سعر","cost":"تكلفة","value":"قيمة","quality":"جودة","energy":"طاقة","environment":"بيئة","climate":"مناخ","waste":"هدر / نفايات","health?":"عافية","stress":"ضغط نفسي","media":"إعلام","social media":"سوشيال ميديا","online":"أونلاين","digital":"رقمي","technology":"تكنولوجيا","screen":"شاشة","phone":"تليفون","computer":"كمبيوتر","internet":"إنترنت","website":"موقع","app":"تطبيق","account":"حساب","post":"منشور","image":"صورة","video":"فيديو","message":"رسالة","email":"إيميل","text":"نص",
+"good":"كويس","bad":"وحش","big":"كبير","small":"صغير","long":"طويل","short":"قصير","new":"جديد","old":"قديم / عجوز","young":"صغير السن","high":"عالي","low":"منخفض","easy":"سهل","difficult":"صعب","hard":"صعب / جامد","important":"مهم","possible":"ممكن","impossible":"مستحيل","necessary":"ضروري","useful":"مفيد","common":"شائع","popular":"مشهور","famous":"مشهور","real":"حقيقي","true":"صح","false":"غلط","right":"صح / يمين","wrong":"غلط","free":"مجاني / حر","full":"مليان","empty":"فاضي","strong":"قوي","weak":"ضعيف","fast":"سريع","slow":"بطيء","happy":"سعيد","sad":"زعلان","tired":"تعبان","healthy":"صحي","ill":"عيان","safe":"آمن","dangerous":"خطير","clean?":"نضيف","dirty":"وسخ","expensive":"غالي","cheap":"رخيص","beautiful":"جميل","interesting":"ممتع","boring":"ممل","clear":"واضح","simple":"بسيط","complex":"معقّد","main":"أساسي","local":"محلي","global":"عالمي","public":"عام","private":"خاص","social":"اجتماعي","personal":"شخصي","natural":"طبيعي","modern":"حديث","traditional":"تقليدي","recent":"حديث","current":"حالي","available":"متاح","able":"قادر","sure":"متأكد","ready":"جاهز","busy":"مشغول","afraid":"خايف","angry":"غضبان","proud":"فخور","lucky":"محظوظ","serious":"جاد","honest":"صادق","kind":"طيب / نوع","smart":"ذكي","creative":"مبدع","physical":"بدني","mental":"ذهني","financial":"مالي","economic":"اقتصادي","environmental":"بيئي","renewable":"متجدد","sustainable":"مستدام","significant":"مهم / كبير","various":"متنوع","similar":"مشابه","equal":"متساوي","fair":"عادل","unfair":"غير عادل","enough?":"كافي","several":"عدة","whole":"كامل","single":"واحد / أعزب","major":"رئيسي","minor":"ثانوي","average":"متوسط","extreme":"متطرف","serious?":"خطير"
+};
+
+;
+/* ==== zero.js ==== */
+/* منهج "من الصفر" — خمسة مستويات، ١٨ درسًا.
+   كل درس: شرح بالعربي + أمثلة مسموعة + مفردات + أسئلة بتشرح سبب الخطأ. */
+
+const ZERO = [
+{
+  id:'l0', n:'المستوى ١', title:'الحروف والأصوات',
+  sub:'نبدأ من الحرف نفسه: شكله، صوته، والكلمات اللي فيها حروف ما بتتنطقش.',
+  lessons:[
+    {
+      id:'l0-1', title:'الأبجدية: اسم الحرف وصوته',
+      goal:'تفرّق بين اسم الحرف وصوته، وتقرأ أول ٢٦ كلمة.',
+      blocks:[
+        {t:'p', x:'أهم فكرة في الدرس ده: الحرف له اسم، وله صوت. حرف B اسمه «بي» لكن صوته «بـ». لما تقرا كلمة، انت بتقرا الأصوات مش الأسماء. عشان كده كلمة cat بتتنطق «كات» مش «سي إيه تي».'},
+        {t:'alpha'}
+      ],
+      ex:[
+        {en:'cat', ar:'قطة — الكلمة بتتقري بصوت كل حرف: كـ + أ + ت'},
+        {en:'pen', ar:'قلم — بـ+إ+ن'}
+      ],
+      vocab:[
+        {w:'cat', ar:'قطة'},{w:'dog', ar:'كلب'},{w:'pen', ar:'قلم'},{w:'book', ar:'كتاب'},
+        {w:'house', ar:'بيت'},{w:'water', ar:'ماء'},{w:'school', ar:'مدرسة'},{w:'friend', ar:'صديق'},
+        {w:'hand', ar:'يد'},{w:'food', ar:'أكل'}
+      ],
+      quiz:[
+        {q:'إيه الفرق بين اسم الحرف وصوته؟', opts:[
+          'الاسم هو اللي بنقوله في الأبجدية، والصوت هو اللي بندخله في الكلمة',
+          'مافيش فرق، الاتنين حاجة واحدة',
+          'الصوت هو اللي بنقوله في الأبجدية والاسم في الكلمة'],
+         a:0, why:[
+          'صح. حرف B اسمه «بي» لكن صوته «بـ»، وعشان كده بنقرا cat «كات».',
+          'غلط: الفرق هو أساس القراءة. لو خلطت بينهم هتقرا الكلمات حروفًا حروفًا بأسمائها.',
+          'غلط: ده عكس الترتيب الصحيح.']},
+        {q:'كلمة «school» فيها حرف مش بيتنطق. أنهي حرف؟', opts:['حرف s','حرف c (التانية)','حرف h'], a:2, why:[
+          'غلط: الـ s بتتنطق «سكـ».',
+          'غلط: الـ c التانية جزء من صوت «كـ».',
+          'صح: school بتتنطق «سكوول» والـ h ساكتة.']}
+      ]
+    },
+    {
+      id:'l0-2', title:'أصوات مش موجودة في العربي',
+      goal:'تنطق p / v / th / ch / ng من غير ما تستبدلها بصوت عربي.',
+      blocks:[
+        {t:'p', x:'المصري بيدوّر أقرب صوت عربي، فبيطلع الكلمة غلط. الحل مش حفظ، الحل إنك تعرف الفرق وتحسّه في بقك.'},
+        {t:'table', head:['الصوت','إزاي تعمله','أمثلة','الخطأ الشائع'], rows:[
+          ['p','اقفل شفتيك واطلق هوا من غير صوت من الحلق','pen, happy, stop','بتنطقها b فتبقى ben'],
+          ['v','حط سنانك العلوية على شفتك السفلية وطلّع صوت','very, love, seven','بتنطقها f فتبقى fery'],
+          ['th','طرف لسانك بين سنانك','think, this, mother','بتنطقها t أو s'],
+          ['ch','زي «تش» في الشاي','chair, teacher, watch','بتنطقها ش'],
+          ['ng','صوت من الأنف في آخر الكلمة','sing, going, long','بتنطقها نج']]},
+        {t:'ul', items:['تمرين سريع: قول pen / Ben ورا بعض. لو حسّيت اهتزاز في الحلق مع Ben، فانت نطقتها صح.','نفس الحكاية: fan / van.']}
+      ],
+      ex:[
+        {en:'I think this is very cheap.', ar:'أنا أظن إن ده رخيص جدًا — فيها th وv وch في جملة واحدة'},
+        {en:'She is playing ping-pong.', ar:'هي بتلعب بينج بونج — p متكرر'}
+      ],
+      vocab:[
+        {w:'think', ar:'يفكر / يظن'},{w:'very', ar:'جدًا'},{w:'people', ar:'ناس'},{w:'play', ar:'يلعب'},
+        {w:'cheap', ar:'رخيص'},{w:'visit', ar:'يزور'},{w:'three', ar:'ثلاثة'},{w:'watch', ar:'يشاهد'}
+      ],
+      quiz:[
+        {q:'إزاي تنطق كلمة «very»؟', opts:['fery — بالفاء','very — الفاء مع صوت من الحلق','wery — بالواو'], a:1, why:[
+          'غلط: الفاء بتطلع هوا بس من غير صوت، والـ v فيها صوت.',
+          'صح: v صوت شفتي فيه اهتزاز. جرب تحط سنانك على شفتك وتحس بالاهتزاز.',
+          'غلط: الواو صوت تاني خالص.']},
+        {q:'كلمة فيها صوت /p/ مش /b/:', opts:['book','happy','bag'], a:1, why:[
+          'غلط: book بتبدأ بـ b.',
+          'صح: happy فيها p في النص.',
+          'غلط: bag بـ b.']}
+      ]
+    },
+    {
+      id:'l0-3', title:'الحروف الساكتة والمقاطع',
+      goal:'تقرا الكلمات الطويلة بتقسيمها مقاطع، وتعرف الحروف اللي بتتكتب وما بتتنطقش.',
+      blocks:[
+        {t:'p', x:'في الإنجليزي حروف مكتوبة وساكتة. مش لازم تحفظها كلها مرة واحدة، بس اعرف أشهرها عشان ما تتفاجئش.'},
+        {t:'table', head:['الكلمة','النطق','الحرف الساكت'], rows:[
+          ['knife','نايف','k'],['write','رايت','w'],['hour','آور','h'],['listen','ليسن','t'],
+          ['island','آيلاند','s'],['comb','كووم','b'],['Wednesday','ونزدي','d'],['half','هاف','l']]},
+        {t:'p', x:'المقاطع: كل كلمة طويلة بتتقسّم لمقاطع، وفي كل مقطع صوت متحرك واحد. com-pu-ter، beau-ti-ful، Eng-lish.'}
+      ],
+      ex:[
+        {en:'I write with a knife, not a pen.', ar:'أنا بكتب بسكينة مش بقلم — فيها write و knife، وw وk ساكتين'},
+        {en:'We listen to English every Wednesday.', ar:'إحنا بنسمع إنجليزي كل أربع — فيها listen و Wednesday'}
+      ],
+      vocab:[
+        {w:'write', ar:'يكتب'},{w:'listen', ar:'يسمع'},{w:'knife', ar:'سكينة'},{w:'hour', ar:'ساعة'},{w:'English', ar:'إنجليزي'},{w:'beautiful', ar:'جميل'}
+      ],
+      quiz:[
+        {q:'كلمة «listen» بتتنطق إزاي؟', opts:['ليستن — بالتاء','ليسن — من غير تاء','ليستون'], a:1, why:[
+          'غلط: التاء مكتوبة لكن ساكتة.',
+          'صح: «ليسن»، والـ t ساكتة.',
+          'غلط: الـ o في النهاية مش بتتنطق أوو.']},
+        {q:'أنهي كلمة فيها حرف ساكت في أولها؟', opts:['hour','hand','home'], a:0, why:[
+          'صح: hour بتتنطق «آور» والـ h ساكتة.',
+          'غلط: hand الـ h بتتنطق.',
+          'غلط: home الـ h بتتنطق.']}
+      ]
+    }
+  ]
+},
+{
+  id:'l1', n:'المستوى ٢', title:'أول ٢٠٠ كلمة',
+  sub:'الكلمات اللي بتتكرر في كل جملة إنجليزية، وأول جملة كاملة تكتبها.',
+  lessons:[
+    {
+      id:'l1-1', title:'الضمائر وفعل be',
+      goal:'تقول مين انت، وتوصف حاجة بجملة كاملة.',
+      blocks:[
+        {t:'p', x:'في العربي بنقول «أنا طالب» من غير فعل. في الإنجليزي لازم فعل be: I am a student. لو شلت am الجملة تبقى ناقصة.'},
+        {t:'table', head:['الضمير','be','مثال','معناها'], rows:[
+          ['I','am','I am a student.','أنا طالب'],
+          ['he / she / it','is','She is a teacher.','هي مدرّسة'],
+          ['you / we / they','are','They are friends.','هما أصحاب']]},
+        {t:'ul', items:['النفي: add not بعد be — I am not tired.','السؤال: قدّم be — Are you ready?','الاختصار: I\u2019m / he\u2019s / they\u2019re.']}
+      ],
+      ex:[
+        {en:'I am a student and this is my school.', ar:'أنا طالب وده مدرستي'},
+        {en:'Are you ready? Yes, I am.', ar:'انت جاهز؟ أيوه أنا جاهز'}
+      ],
+      vocab:[
+        {w:'I', ar:'أنا'},{w:'you', ar:'انت / أنتم'},{w:'he', ar:'هو'},{w:'she', ar:'هي'},
+        {w:'we', ar:'إحنا'},{w:'they', ar:'هما'},{w:'student', ar:'طالب'},{w:'teacher', ar:'مدرّس'},
+        {w:'tired', ar:'متعب'},{w:'ready', ar:'جاهز'}
+      ],
+      quiz:[
+        {q:'اختار الصح: «___ a student.»', opts:['I am','I','I is'], a:0, why:[
+          'صح: لازم فعل be مع الضمير I، والصح am.',
+          'غلط: ناقص فعل be. العربي بيسمح «أنا طالب» من غير فعل، الإنجليزي لأ.',
+          'غلط: I بياخد am مش is.']},
+        {q:'إزاي تنفي الجملة «She is happy»؟', opts:['She not is happy.','She is not happy.','She don\u2019t happy.'], a:1, why:[
+          'غلط: not بتيجي بعد be مش قبله.',
+          'صح: النفي مع be بيبقى be + not.',
+          'غلط: don\u2019t بتيجي مع الأفعال العادية، والجملة هنا فيها is.']}
+      ]
+    },
+    {
+      id:'l1-2', title:'الأرقام والوقت والأيام',
+      goal:'تقول رقمك وسنّك واليوم والساعة.',
+      blocks:[
+        {t:'p', x:'الأرقام من ١ لـ ٢٠ لازم يبقوا على طرف لسانك، وبعدها العشرات بتتبني بسهولة: twenty-one, twenty-two…'},
+        {t:'table', head:['الرقم','بالإنجليزي','ملاحظة'], rows:[
+          ['١٢','twelve','شاذة، احفظها'],['١٣','thirteen','لاحظ thirteen مش threeteen'],
+          ['٢٠','twenty',''],['٣٠','thirty',''],['٤٠','forty','من غير u'],
+          ['٥٠','fifty',''],['١٠٠','a hundred','']]},
+        {t:'p', x:'السن: مش «I have 18 years» زي العربي. الصح I am 18 years old. والعمر فعل be مش have.'}
+      ],
+      ex:[
+        {en:'I am seventeen years old.', ar:'عندي ١٧ سنة'},
+        {en:'The class starts at eight o\u2019clock on Sunday.', ar:'الحصة بتبدأ الساعة ٨ يوم الحد'}
+      ],
+      vocab:[
+        {w:'one', ar:'واحد'},{w:'two', ar:'اتنين'},{w:'ten', ar:'عشرة'},{w:'twenty', ar:'عشرين'},
+        {w:'hundred', ar:'مية'},{w:'year', ar:'سنة'},{w:'today', ar:'النهاردة'},{w:'tomorrow', ar:'بكرة'},
+        {w:'Sunday', ar:'الحد'},{w:'Thursday', ar:'الخميس'}
+      ],
+      quiz:[
+        {q:'إزاي تقول «عندي ١٦ سنة»؟', opts:['I have 16 years.','I am 16 years old.','I am have 16 years.'], a:1, why:[
+          'غلط: have هنا ترجمة حرفية من العربي. الإنجليزي بيستعمل be مع العمر.',
+          'صح: I am 16 years old.',
+          'غلط: جمعت بين am وhave في نفس المكان.']},
+        {q:'كلمة «forty» فيها:', opts:['u بعد الـ o','مفيش u','حرف a'], a:1, why:[
+          'غلط: four فيها u، لكن forty لأ.',
+          'صح: forty من غير u.',
+          'غلط: مفيش a في الكلمة.']}
+      ]
+    },
+    {
+      id:'l1-3', title:'كلمات البيت والمدرسة والأكل',
+      goal:'تتكلم عن يومك بأسماء تعرفها.',
+      blocks:[
+        {t:'p', x:'الاسم في الإنجليزي بيتغيّر مع الجمع: كتاب واحد book، كتب books. لكن في أسماء ما بتتجمعش بـ s خالص، وهنشوفها بعدين.'},
+        {t:'table', head:['المفرد','الجمع','القاعدة'], rows:[
+          ['book','books','+s'],['box','boxes','+es بعد x, s, ch, sh'],
+          ['city','cities','y بتتحول ies'],['man','men','شاذة'],['child','children','شاذة']]}
+      ],
+      ex:[
+        {en:'There are three books on my desk.', ar:'فيه تلات كتب على مكتبي'},
+        {en:'My mother cooks breakfast every morning.', ar:'أمي بتطبخ فطار كل صباح'}
+      ],
+      vocab:[
+        {w:'book', ar:'كتاب'},{w:'desk', ar:'مكتب'},{w:'mother', ar:'أم'},{w:'father', ar:'أب'},
+        {w:'breakfast', ar:'فطار'},{w:'morning', ar:'صباح'},{w:'bread', ar:'عيش'},{w:'water', ar:'ميه'},
+        {w:'street', ar:'شارع'},{w:'city', ar:'مدينة'}
+      ],
+      quiz:[
+        {q:'جمع «city» إيه؟', opts:['citys','cities','cityes'], a:1, why:[
+          'غلط: الـ y بعد حرف ساكن بتتحول ies.',
+          'صح: cities.',
+          'غلط: مش بنضيف es على y هنا.']},
+        {q:'أنهي جملة صح؟', opts:['There is three books.','There are three books.','There have three books.'], a:1, why:[
+          'غلط: three جمع، فبنستخدم are.',
+          'صح: are مع الجمع.',
+          'غلط: have مش بتُستعمل كده في التعبير عن الوجود.']}
+      ]
+    },
+    {
+      id:'l1-4', title:'أفعال تحتاجها كل يوم',
+      goal:'تكوّن أول ١٠ جمل عن نفسك بأفعال حقيقية.',
+      blocks:[
+        {t:'p', x:'أفعال زي go, eat, want, like, need, work, study هي العمود الفقري. أول جملة كاملة: فاعل + فعل + باقي الجملة.'},
+        {t:'table', head:['الفعل','المعنى','مثال'], rows:[
+          ['go','يروح','I go to school.'],['eat','ياكل','We eat lunch at 2.'],['want','عايز','I want water.'],
+          ['like','يحب','She likes tea.'],['need','محتاج','They need help.'],['study','يدرس','I study English.']]}
+      ],
+      ex:[
+        {en:'I go to school by bus and I study English every day.', ar:'أنا بروح المدرسة بالأتوبيس وبدرس إنجليزي كل يوم'},
+        {en:'She likes tea but she wants coffee now.', ar:'هي بتحب الشاي بس عايزة قهوة دلوقتي'}
+      ],
+      vocab:[
+        {w:'go', ar:'يروح'},{w:'eat', ar:'ياكل'},{w:'want', ar:'عايز'},{w:'like', ar:'يحب'},
+        {w:'need', ar:'محتاج'},{w:'study', ar:'يدرس'},{w:'work', ar:'يشتغل'},{w:'help', ar:'يساعد'},
+        {w:'tea', ar:'شاي'},{w:'bus', ar:'أتوبيس'}
+      ],
+      quiz:[
+        {q:'«هي بتحب الشاي» بالإنجليزي:', opts:['She like tea.','She likes tea.','She is like tea.'], a:1, why:[
+          'غلط: مع he/she/it بنضيف s للفعل.',
+          'صح: she + likes.',
+          'غلط: is like معناها «زي/شبه»، مش «بتحب».']},
+        {q:'ترتيب الجملة الإنجليزية الأساسي:', opts:['فعل + فاعل + مفعول','فاعل + فعل + باقي الجملة','مفعول + فاعل + فعل'], a:1, why:[
+          'غلط: ده ترتيب مش موجود في الإنجليزي العادي.',
+          'صح: Subject + Verb + Object.',
+          'غلط: ده ترتيب العربية أحيانًا، مش الإنجليزي.']}
+      ]
+    }
+  ]
+},
+{
+  id:'l2', n:'المستوى ٣', title:'الجملة والأزمنة',
+  sub:'من جملة واحدة لثلاث أزمنة تكتب بيها أي حكاية.',
+  lessons:[
+    {
+      id:'l2-1', title:'a / an / the والقاعدة اللي بتنسى',
+      goal:'تحط الأداة الصح قبل الاسم أو تسيبها من غيرها.',
+      blocks:[
+        {t:'p', x:'a قبل اسم مفرد بيبدأ بصوت ساكن، an قبل صوت متحرك (a book, an apple). the لما الحاجة معروفة أو مذكورة قبل كده.'},
+        {t:'p', x:'وأهم حاجة: الجمع العام من غير the. «الناس» اللي في العربي بتبقى people مش the people. ونفس الكلام في life و society.'},
+        {t:'ul', items:['مش بنحط a/an قبل الجمع أو الأسماء اللي ما بتتعدش: information, water, money.','an hour صح لأن الـ h ساكتة فالصوت متحرك.']}
+      ],
+      ex:[
+        {en:'I saw a film. The film was about an engineer.', ar:'شفت فيلم. الفيلم كان عن مهندس'},
+        {en:'People need water, not money, to survive.', ar:'الناس محتاجة ميه مش فلوس عشان تعيش'}
+      ],
+      vocab:[
+        {w:'a film', ar:'فيلم (مرة واحدة)'},{w:'an engineer', ar:'مهندس'},{w:'the film', ar:'الفيلم (المعروف)'},{w:'an hour', ar:'ساعة'},{w:'information', ar:'معلومات'}
+      ],
+      quiz:[
+        {q:'اختار: «She is ___ engineer.»', opts:['a','an','the'], a:1, why:[
+          'غلط: engineer بيبدأ بصوت متحرك (إ)، فمحتاج an.',
+          'صح: an engineer.',
+          'غلط: the بتيجي لما تكون بتتكلم عن مهندس معيّن معروف للسامع.']},
+        {q:'أنهي جملة صح عن «الناس» بشكل عام؟', opts:['The people need education.','People need education.','A people need education.'], a:1, why:[
+          'غلط: the people معناها مجموعة معيّنة معروفة.',
+          'صح: الجمع العام من غير the.',
+          'غلط: people جمع، ومش بتاخد a.']}
+      ]
+    },
+    {
+      id:'l2-2', title:'المضارع البسيط و s اللي بتنسى',
+      goal:'تحكي عن الروتين وتضيف s مع he/she/it.',
+      blocks:[
+        {t:'p', x:'المضارع البسيط للحاجات المتكررة والحقائق. مع he/she/it الفعل بياخد s: he plays, she studies, it works.'},
+        {t:'table', head:['الفاعل','الفعل','ملاحظة'], rows:[
+          ['I / you / we / they','play','من غير s'],['he / she / it','plays','+s'],
+          ['he / she / it','studies','y → ies'],['he / she / it','watches','+es بعد ch, sh, s, x'],
+          ['he / she / it','goes','go → goes'],['he / she / it','has','have → has']]}
+      ],
+      ex:[
+        {en:'He studies every evening and she watches films on Friday.', ar:'هو بيدرس كل مسا وهي بتشاهد أفلام يوم الجمعة'},
+        {en:'My father works in a hospital.', ar:'أبويا بيشتغل في مستشفى'}
+      ],
+      vocab:[
+        {w:'every day', ar:'كل يوم'},{w:'usually', ar:'عادةً'},{w:'always', ar:'دايمًا'},{w:'never', ar:'أبدًا'},
+        {w:'works', ar:'يشتغل (مع he/she)'},{w:'studies', ar:'يدرس (مع he/she)'},{w:'watches', ar:'يشاهد (مع he/she)'}
+      ],
+      quiz:[
+        {q:'«هو بيدرس كل يوم»:', opts:['He study every day.','He studies every day.','He is study every day.'], a:1, why:[
+          'غلط: ناقصة s بتاعة he.',
+          'صح: he studies.',
+          'غلط: is + فعل مجرد غلط؛ إما is + ing أو الفعل لوحده.']},
+        {q:'فعل «go» مع «she»:', opts:['gos','goes','goies'], a:1, why:[
+          'غلط: الأفعال اللي بتخلص بـ o بتاخد es.',
+          'صح: goes.',
+          'غلط: مفيش صيغة goies.']}
+      ]
+    },
+    {
+      id:'l2-3', title:'النفي والسؤال بـ do',
+      goal:'تنفي وتسأل من غير ما تخلط بين الزمن.',
+      blocks:[
+        {t:'p', x:'في المضارع: don\u2019t مع I/you/we/they، و doesn\u2019t مع he/she/it، وبعدها الفعل بيرجع للمجرد من غير s.'},
+        {t:'p', x:'في الماضي: didn\u2019t مع كل الضمائر، والفعل بيرجع للمجرد كمان. «I didn\u2019t went» غلط لأن didn\u2019t شايلة الماضي خلاص.'},
+        {t:'ul', items:['Do you like tea? — Yes, I do.','Does she work here? — No, she doesn\u2019t.','Did they arrive? — Yes, they did.']}
+      ],
+      ex:[
+        {en:'He doesn\u2019t work on Friday.', ar:'هو ما بيشتغلش يوم الجمعة'},
+        {en:'I didn\u2019t go to the party yesterday.', ar:'أنا ماروحتش الحفلة امبارح'}
+      ],
+      vocab:[
+        {w:'don\u2019t', ar:'ما (مع I/we/they)'},{w:'doesn\u2019t', ar:'ما (مع he/she/it)'},{w:'didn\u2019t', ar:'ما (في الماضي)'},{w:'arrive', ar:'يوصل'}
+      ],
+      quiz:[
+        {q:'أنهي جملة صح؟', opts:['She doesn\u2019t likes coffee.','She doesn\u2019t like coffee.','She not likes coffee.'], a:1, why:[
+          'غلط: بعد doesn\u2019t الفعل بيرجع مجرد من غير s.',
+          'صح: doesn\u2019t + like.',
+          'غلط: ناقصة الفعل المساعد do/does.']},
+        {q:'«أنا ماروحتش» بالإنجليزي:', opts:['I didn\u2019t went.','I didn\u2019t go.','I not went.'], a:1, why:[
+          'غلط: didn\u2019t شايلة الماضي، فالفعل يبقى go.',
+          'صح: I didn\u2019t go.',
+          'غلط: النفي في الماضي بيحتاج didn\u2019t.']}
+      ]
+    },
+    {
+      id:'l2-4', title:'المضارع المستمر',
+      goal:'تحكي عن حاجة بتحصل دلوقتي.',
+      blocks:[
+        {t:'p', x:'am/is/are + فعل + ing. بتستعملها للحاجة اللي بتحصل في اللحظة أو في الفترة الحالية.'},
+        {t:'ul', items:['I am studying now. / She is working this week.','النفي: I am not studying.','السؤال: Are you studying?','أفعال زي like, want, know, need ما بتاخدش ing عادةً.']}
+      ],
+      ex:[
+        {en:'I am writing a paragraph about my school.', ar:'أنا بكتب فقرة عن مدرستي'},
+        {en:'They are not playing now; they are studying.', ar:'هما مش بيلعبوا دلوقتي، هما بيدرسوا'}
+      ],
+      vocab:[
+        {w:'now', ar:'دلوقتي'},{w:'writing', ar:'بيكتب'},{w:'playing', ar:'بيلعب'},{w:'studying', ar:'بيدرس'},{w:'this week', ar:'الأسبوع ده'}
+      ],
+      quiz:[
+        {q:'«هي بتشتغل دلوقتي»:', opts:['She works now.','She is working now.','She working now.'], a:1, why:[
+          'غلط: works للمضارع البسيط (روتين)، مش للحظة الحالية.',
+          'صح: is + working.',
+          'غلط: ناقصة is.']},
+        {q:'أنهي فعل ما بياخدش ing عادةً؟', opts:['play','know','study'], a:1, why:[
+          'غلط: play بتاخد ing عادي.',
+          'صح: know فعل حالة (stative)، وبيبقى I know مش I am knowing.',
+          'غلط: study بتاخد ing.']}
+      ]
+    },
+    {
+      id:'l2-5', title:'الماضي البسيط',
+      goal:'تحكي حاجة حصلت وخلصت.',
+      blocks:[
+        {t:'table', head:['النوع','القاعدة','مثال'], rows:[
+          ['منتظم','+ed','work → worked'],['ينتهي بـ e','+d','like → liked'],
+          ['ساكن + y','y → ied','study → studied'],['شاذ','صيغة تانية','go → went, see → saw, eat → ate']]},
+        {t:'p', x:'مع الماضي بنستخدم كلمات بتحدده: yesterday, last week, in 2020, two days ago.'},
+        {t:'p', x:'فعل be في الماضي: was مع I/he/she/it، و were مع you/we/they.'}
+      ],
+      ex:[
+        {en:'I went to the library yesterday and studied for three hours.', ar:'روحت المكتبة امبارح ودرست تلات ساعات'},
+        {en:'They were tired after the match.', ar:'هما كانوا تعبانين بعد الماتش'}
+      ],
+      vocab:[
+        {w:'yesterday', ar:'امبارح'},{w:'last week', ar:'الأسبوع اللي فات'},{w:'ago', ar:'قبل (مدة)'},{w:'went', ar:'راح (ماضي)'},
+        {w:'saw', ar:'شاف (ماضي)'},{w:'was', ar:'كان (مفرد)'},{w:'were', ar:'كانوا'}
+      ],
+      quiz:[
+        {q:'ماضي «study»:', opts:['studyed','studied','studed'], a:1, why:[
+          'غلط: y بعد ساكن بتتحول i قبل ed.',
+          'صح: studied.',
+          'غلط: ضاعت الـ y من غير تعويض.']},
+        {q:'«كانوا في البيت امبارح»:', opts:['They was at home yesterday.','They were at home yesterday.','They are at home yesterday.'], a:1, why:[
+          'غلط: was للمفرد، والجمع بياخد were.',
+          'صح: were مع they.',
+          'غلط: are مضارع، والجملة عن امبارح.']}
+      ]
+    }
+  ]
+},
+{
+  id:'l3', n:'المستوى ٤', title:'من الجملة للفقرة',
+  sub:'تتعلم تربط جمل وتكتب فقرة ٦٠–٨٠ كلمة بتفهمها.',
+  lessons:[
+    {
+      id:'l3-1', title:'أدوات الربط الأساسية',
+      goal:'تستخدم and / but / because / so / also صح.',
+      blocks:[
+        {t:'table', head:['الأداة','وظيفتها','مثال'], rows:[
+          ['and','إضافة','I like tea and coffee.'],['but','تناقض','I like tea but I don\u2019t like coffee.'],
+          ['because','سبب','I stayed home because I was ill.'],['so','نتيجة','I was ill, so I stayed home.'],
+          ['also','إضافة في جملة تانية','She also studies French.'],['however','لكن (بداية جملة رسمية)','However, the cost is high.']]},
+        {t:'p', x:'الخطأ الأشهر: because مع so في نفس الجملة. اختار واحد بس.'}
+      ],
+      ex:[
+        {en:'I was tired, so I went to bed early because I had school.', ar:'كنت تعبان فنمت بدري عشان عندي مدرسة'},
+        {en:'The film was long but interesting.', ar:'الفيلم كان طويل بس ممتع'}
+      ],
+      vocab:[
+        {w:'because', ar:'لأن'},{w:'so', ar:'فـ / عشان كده'},{w:'however', ar:'لكن'},{w:'also', ar:'كمان'},{w:'although', ar:'رغم إن'}
+      ],
+      quiz:[
+        {q:'أنهي جملة صح؟', opts:['Because I was ill, so I stayed home.','I was ill, so I stayed home.','I was ill, because so I stayed home.'], a:1, why:[
+          'غلط: because و so ما بيجتمعوش في جملة واحدة.',
+          'صح: so لوحدها بتعمل النتيجة.',
+          'غلط: because so مع بعض مالهمش معنى.']},
+        {q:'«رغم إن الفيلم طويل، هو ممتع»:', opts:['Although the film was long, it was interesting.','Although the film was long, but it was interesting.','Despite the film was long, it was interesting.'], a:0, why:[
+          'صح: although + جملة كاملة، ومن غير but.',
+          'غلط: although و but مع بعض ممنوعين.',
+          'غلط: despite بتاخد اسم أو ing مش جملة كاملة.']}
+      ]
+    },
+    {
+      id:'l3-2', title:'شكل الفقرة: جملة رئيسية + دعم + خاتمة',
+      goal:'تكتب فقرة منظمة في ٥ جمل.',
+      blocks:[
+        {t:'ul', items:[
+          'الجملة الأولى (topic sentence): تقول فكرتك بوضوح.',
+          'الجمل اللي بعدها: تفاصيل أو أمثلة تدعم الفكرة.',
+          'الجملة الأخيرة: تقفل الفكرة أو تعطي رأي مبني على اللي كتبته.']},
+        {t:'p', x:'مثال على الهيكل: «Sport is important for students. First, it keeps the body healthy. Second, it teaches teamwork. Also, it reduces stress before exams. For these reasons, every school should give students time to play.»'}
+      ],
+      ex:[
+        {en:'Sport is important for students. First, it keeps the body healthy. For these reasons, schools should protect time for it.', ar:'نموذج فقرة كاملة بجملة رئيسية ودعم وخاتمة'}
+      ],
+      vocab:[
+        {w:'first', ar:'أولًا'},{w:'second', ar:'ثانيًا'},{w:'for example', ar:'مثلًا'},{w:'in conclusion', ar:'في الختام'},{w:'for these reasons', ar:'لهذه الأسباب'}
+      ],
+      quiz:[
+        {q:'الجملة الرئيسية في الفقرة وظيفتها:', opts:['تدّي مثال صغير','تقول فكرة الفقرة بوضوح','تختم الموضوع'], a:1, why:[
+          'غلط: الأمثلة بتيجي بعد الجملة الرئيسية.',
+          'صح: topic sentence بتقول الفكرة اللي الفقرة كلها بتخدمها.',
+          'غلط: الخاتمة وظيفة الجملة الأخيرة.']},
+        {q:'أدوات الربط اللي تناسب الترتيب:', opts:['First, Second, Finally','However, Although, Despite','Because, So, Also'], a:0, why:[
+          'صح: دي أدوات ترتيب.',
+          'غلط: دي أدوات تناقض وتنازل.',
+          'غلط: دي أدوات سبب ونتيجة.']}
+      ]
+    },
+    {
+      id:'l3-3', title:'أول فقرة تكتبها (٦٠–٨٠ كلمة)',
+      goal:'تكتب فقرة كاملة وتصححها بنفسك.',
+      blocks:[
+        {t:'p', x:'اكتب عن موضوع تعرفه: مدرستك، يومك، صاحبك. الفكرة اللي ما تعرفهاش ما تكتبهاش. الجملة القصيرة الواضحة أحسن من جملة طويلة غلط.'},
+        {t:'p', x:'بعد ما تكتب، راجع أربع حاجات: (١) كل جملة فيها فعل، (٢) أول الجملة بحرف كبير، (٣) آخر الجملة نقطة، (٤) مفيش تكرار لكلمة في كل جملة.'},
+        {t:'ul', items:['مثال افتتاحية: My school is small but busy.','مثال دعم: It has twenty classrooms and a big library.','مثال خاتمة: I like it because I learn something new every day.']}
+      ],
+      ex:[
+        {en:'My school is small but busy. It has twenty classrooms and a big library. Every morning we study English for one hour. My favourite lesson is English because I like writing. I also play football with my friends after school. For these reasons, I feel happy at school.', ar:'نموذج ٥٥ كلمة — لاحظ الجملة الرئيسية والأمثلة والخاتمة'}
+      ],
+      vocab:[
+        {w:'favourite', ar:'المفضل'},{w:'classroom', ar:'فصل'},{w:'library', ar:'مكتبة'},{w:'every day', ar:'كل يوم'}
+      ],
+      quiz:[
+        {q:'أحسن جملة تبدأ بيها فقرة عن مدرستك:', opts:['My school is small but busy.','I will talk about many things about my school and other things too.','School.'],
+         a:0, why:['صح: جملة واضحة بتقول الفكرة في ٦ كلمات.','غلط: طويلة وغامضة، والقارئ ما عرفش الفكرة.','غلط: كلمة واحدة مش جملة.']},
+        {q:'الجملة الطويلة جدًا (٤٠ كلمة) مشكلتها:', opts:['بتخلي القارئ يضيع ويحتمل فيها أخطاء أكتر','بتدي انطباع إنك بتعرف كتير','مفيش مشكلة خالص'], a:0, why:[
+          'صح: الجملة الطويلة بتحتاج روابط صحية، ولو مفيش بتبقى غامضة.',
+          'غلط: الطول مش دليل على المستوى.',
+          'غلط: في مشكلة واضحة في الوضوح.']}
+      ]
+    }
+  ]
+},
+{
+  id:'l4', n:'المستوى ٥', title:'الجسر للمنهج',
+  sub:'المفردات الأكاديمية وأنواع الأسئلة وطريقة الكتابة اللي المنهج بيطلبها.',
+  lessons:[
+    {
+      id:'l4-1', title:'مفردات أكاديمية تظهر في كل وحدة',
+      goal:'تفهم كلمات زي evidence و suggest و impact في نصوص المنهج.',
+      blocks:[
+        {t:'table', head:['الكلمة','المعنى','الاستخدام في الامتحان'], rows:[
+          ['evidence','دليل','The text gives evidence that…'],
+          ['suggest','يشير / يقترح','The study suggests that…'],
+          ['impact','أثر','the impact of social media on…'],
+          ['factor','عامل','one factor is…'],
+          ['approach','أسلوب / نهج','a new approach to…'],
+          ['significant','كبير / مهم','a significant change']]},
+        {t:'p', x:'لاحظ إن suggest في النصوص الأكاديمية معناها «يشير إلى»، مش «يقترح» بس.'}
+      ],
+      ex:[
+        {en:'The study suggests that screen time has a significant impact on sleep.', ar:'الدراسة بتشير إلى أن وقت الشاشة له أثر كبير على النوم'}
+      ],
+      vocab:[
+        {w:'evidence', ar:'دليل'},{w:'suggest', ar:'يشير إلى'},{w:'impact', ar:'أثر'},{w:'factor', ar:'عامل'},{w:'approach', ar:'نهج'},{w:'significant', ar:'مهم / كبير'}
+      ],
+      quiz:[
+        {q:'في نص أكاديمي «the data suggests» معناها:', opts:['البيانات بتقترح رأي','البيانات بتشير إلى نتيجة','البيانات غلط'], a:1, why:[
+          'غلط: suggest هنا مش بمعنى اقتراح شخصي.',
+          'صح: «تشير إلى»، ودي الصيغة المتحفظة في الأبحاث.',
+          'غلط: مفيش أي دلالة على الخطأ.']},
+        {q:'«impact» في جملة «the impact of advertising on children»:', opts:['التأثير','السعر','الحجم'], a:0, why:['صح: impact = تأثير.','غلط: السعر price.','غلط: الحجم size.']}
+      ]
+    },
+    {
+      id:'l4-2', title:'أنواع أسئلة الامتحان وإزاي تجاوبها',
+      goal:'تعرف شكل السؤال قبل ما تحل.',
+      blocks:[
+        {t:'table', head:['نوع السؤال','المطلوب','نصيحة'], rows:[
+          ['اختيار من متعدد','إجابة واحدة','استبعد الاختيارين الغلط الواضحين الأول'],
+          ['True / False / Not Given','حكم + تبرير','Not Given يعني النص ما قالش لا صح ولا غلط'],
+          ['in your own words','إعادة صياغة','مش تنقل الجملة زي ما هي'],
+          ['Evaluate','رأي + دليل','استخدم JRE: رأي، سبب، دليل']]}
+      ],
+      ex:[
+        {en:'According to the text, what are TWO benefits of exercise?', ar:'سؤال «اذكر اتنين» — لازم اتنين بالنص، وواحد ما يكفيش'},
+        {en:'The writer says social media destroys confidence. (T/F/NG)', ar:'لو النص قال «may affect some teenagers» فالإجابة False لأن destroys أقوى من النص'}
+      ],
+      vocab:[
+        {w:'according to', ar:'وفقًا لـ'},{w:'in your own words', ar:'بأسلوبك'},{w:'justify', ar:'برّر'},{w:'evaluate', ar:'قيّم'}
+      ],
+      quiz:[
+        {q:'سؤال Not Given معناه:', opts:['النص قال إن الجملة غلط','النص ما ذكرش المعلومة لا صح ولا غلط','السؤال ناقص'], a:1, why:[
+          'غلط: ده False.',
+          'صح: Not Given = معلومة غير موجودة في النص أصلًا.',
+          'غلط: السؤال كامل، النص هو الناقص.']},
+        {q:'في سؤال «in your own words»:', opts:['انقل الجملة حرفيًا','تعيد الصياغة بنفس المعنى','تكتب رأيك'], a:1, why:[
+          'غلط: النقل الحرفي بيخسر الدرجة.',
+          'صح: نفس المعنى بكلماتك.',
+          'غلط: الرأي مطلوب في أسئلة Evaluate مش هنا.']}
+      ]
+    },
+    {
+      id:'l4-3', title:'JRE والتحوّط: كتابة المنهج',
+      goal:'تكتب فقرة تحليلية ١٥٠–١٨٠ كلمة بالطريقة اللي الكتاب بيطلبها.',
+      blocks:[
+        {t:'p', x:'المنهج بيطلب منك رأي مدعوم، وبطريقة اسمها JRE: Justify (قول رأيك) — Reason (اشرح السبب) — Evidence (ادعم بدليل من النص).'},
+        {t:'table', head:['الخطوة','بدايات جمل جاهزة'], rows:[
+          ['الرأي','I believe that… / In my opinion,…'],
+          ['السبب','This is because…'],
+          ['الدليل','The text shows that… / The study suggests that…'],
+          ['التنازل','However, … / Admittedly, …'],
+          ['الخاتمة','Therefore, … / For these reasons, …']]},
+        {t:'p', x:'التحوّط (hedging): بدل «Social media destroys confidence» اكتب «Heavy social media use may affect some teenagers’ confidence». الجملة المتحفظة أدق، والامتحان بيكافئها.'}
+      ],
+      ex:[
+        {en:'I believe that personal responsibility matters. This is because habits are built daily. The text shows that self-efficacy predicts healthy behaviour. However, structural barriers limit real choice. Therefore, responsibility is shared.', ar:'نموذج JRE مختصر: رأي، سبب، دليل، تنازل، خاتمة'}
+      ],
+      vocab:[
+        {w:'I believe that', ar:'أنا أرى أن'},{w:'This is because', ar:'السبب في ده أن'},{w:'The text shows that', ar:'النص بيوضح أن'},{w:'However', ar:'لكن'},{w:'Therefore', ar:'لذلك'},{w:'may affect', ar:'قد يؤثر (تحوّط)'}
+      ],
+      quiz:[
+        {q:'ترتيب JRE الصح:', opts:['دليل ← رأي ← سبب','رأي ← سبب ← دليل','سبب ← دليل ← رأي'], a:1, why:[
+          'غلط: الدليل بييجي بعد ما تقول رأيك وسببه.',
+          'صح: Justify ثم Reason ثم Evidence.',
+          'غلط: الرأي هو البداية.']},
+        {q:'أنهي جملة فيها تحوّط مناسب؟', opts:['Social media destroys teenagers.','Social media may affect some teenagers.','Social media is always bad.'], a:1, why:[
+          'غلط: حكم مطلق من غير دليل.',
+          'صح: may + some = تحوّط دقيق.',
+          'غلط: always كلمة مطلقة.']}
+      ]
+    }
+  ]
+}
+];
+
+;
+/* ==== cur-extra-1.js ==== */
+/* محتوى الوحدات ١–٥: شرح، قواعد، كتابة، وأسئلة بتفسير. مبني على خريطة كتاب الوزارة. */
+const EXTRA_A = {
+1:{
+  intro:'الوحدة الأولى بتفتح المنهج بمفهوم «العافية» (Well-being). بتتعلم تقرا نص إعلامي وتعرف التحيّز فيه، وتكتب فقرة تحليلية محايدة. القواعد: عبارات المشاركة، جمل الوصل، والشرط.',
+  lessons:{
+    '1.1':{note:'الدرس ده عن لغة الإعلام. الجملة المتحيّزة بتستخدم ألفاظًا مطلقة زي always و every و destroys، والجملة المحايدة بتستبدلها بألفاظ متحفظة زي some و may و certain. مهارتك هنا إنك تكتشف الألفاظ دي وتغيّرها.',
+      key:[{en:'bias',ar:'تحيّز'},{en:'neutral language',ar:'لغة محايدة'},{en:'absolute words',ar:'ألفاظ مطلقة'},{en:'rhetorical question',ar:'سؤال بلاغي'},{en:'self-image',ar:'الصورة الذاتية'}]},
+    '1.2':{note:'درس القراءة الرئيسي: نص عن أنماط الحياة الحديثة، وفيه مفردات الوحدة الأولى وقواعدها. ركّز على معنى الكلمة داخل الجملة مش ترجمتها لوحدها.',
+      key:[{en:'lifestyle',ar:'نمط حياة'},{en:'sedentary',ar:'قليل الحركة'},{en:'mindfulness',ar:'اليقظة الذهنية'},{en:'well-being',ar:'الصحة والعافية'},{en:'nutrition',ar:'تغذية'}]},
+    '1.3':{note:'نص عن المسؤولية: هل الصحة مسؤولية الفرد أم المجتمع؟ بيديك مصطلح «الحواجز البنيوية» structural barriers، وده اللي بيستخدم في أسئلة Evaluate.',
+      key:[{en:'responsibility',ar:'مسؤولية'},{en:'locus of control',ar:'موضع التحكم'},{en:'self-efficacy',ar:'الكفاءة الذاتية'},{en:'structural barriers',ar:'حواجز بنيوية'},{en:'nudge',ar:'تنبيه لطيف يغيّر السلوك'}]},
+    '1.4':{note:'درس الاستماع وقواعد الشرط. الشرط التلات أنواع بيتحدد من زمن فعل الشرط: مضارع = الأول، ماضٍ = التاني، ماضٍ تام = التالت.',
+      key:[{en:'anxiety',ar:'قلق'},{en:'stress',ar:'ضغط نفسي'},{en:'cope with',ar:'يتعامل مع'},{en:'support',ar:'دعم'}]},
+    '1.5':{note:'مهمة التقييم النهائية: فقرة تحليلية ١٥٠–١٨٠ كلمة بإطار JRE. اكتبها في صفحة «صحّح كتابتك» وهتاخد تصحيحًا يشرح كل خطأ.',
+      key:[{en:'I believe that',ar:'أرى أن'},{en:'This is because',ar:'السبب في ده أن'},{en:'The text shows that',ar:'النص بيوضح أن'},{en:'Therefore',ar:'لذلك'}]}
+  },
+  grammar:[
+    {t:'عبارات المشاركة Participial phrases',
+     ar:'عبارة تبدأ بفعل + ing (معناها مبني للمعلوم) أو التصريف الثالث (معناها مبني للمجهول)، وبتختصر جملة وصل كاملة. بتستخدمها تحط الدليل في العبارة والادعاء في الجملة الرئيسية.',
+     rows:[['People who eat healthy food stay fit.','People eating healthy food stay fit.'],
+           ['Research which was published in 2020 found…','Research published in 2020 found…']],
+     warn:'فاعل العبارة لازم يكون فاعل الجملة الرئيسية. «Walking to school, the rain started» غلط، لأن المطر مش بيمشي.'},
+    {t:'جمل الوصل Relative clauses',
+     ar:'who للأشخاص، which للأشياء، whose للملكية، where للمكان. لو الجملة معلومة أساسية مفيش فواصل، ولو معلومة إضافية بتتحط بين فاصلتين وما بنستخدمش that.',
+     rows:[['Students who exercise regularly report less stress.','معلومة أساسية — بدون فواصل'],
+           ['Mindfulness, which is easy to practise, reduces anxiety.','معلومة إضافية — بفاصلتين وممنوع that']],
+     warn:'في الجملة غير المحدِّدة (بين فاصلتين) ممنوع that. وفي الجملة المحدِّدة ممكن that بدل who/which.'},
+    {t:'الشرط Conditionals للتحوّط',
+     ar:'الشرط الصفري للحقيقة العامة، والأول لاحتمال حقيقي في المستقبل، والتاني لموقف افتراضي في الحاضر.',
+     rows:[['If + مضارع, مضارع','If you don’t sleep enough, you feel tired.'],
+           ['If + مضارع, will + مصدر','If you walk daily, you will feel better.'],
+           ['If + ماضٍ, would + مصدر','If schools had more playgrounds, students would move more.']],
+     warn:'النوع التاني بيستخدم were مع كل الضمائر في الشرط: If I were you…'}
+  ],
+  writing:{task:'فقرة تحليلية ١٥٠–١٨٠ كلمة: هل المسؤولية الشخصية كافية لصحة أفضل؟ (أو واحد من أسئلة بند ١.٥)', words:'١٥٠–١٨٠',
+    frame:['I believe that…','This is because…','The text shows that…','However,…','It’s argued that…','Therefore,…'],
+    tip:'كل جملة رأي لازم يتبعها سبب أو دليل. والتحوّط (may, some, suggests) بيزوّد درجتك مش بيقللها.'},
+  quiz:[
+    {q:'أنهي جملة فيها تحوّط (hedging) صح؟', opts:['Social media destroys teenagers’ confidence.','Heavy social media use may affect some teenagers’ confidence.','All teenagers are always affected by social media.'],
+     a:1, why:['غلط: destroys حكم مطلق من غير تحفظ.','صح: may + some = تحوّط دقيق، وده اللي الكتاب بيطلبه.','غلط: all و always ألفاظ مطلقة.'], skill:'writing'},
+    {q:'اختار عبارة المشاركة الصح: «___ in 2020, the guidelines recommend daily activity.»', opts:['Publishing','Published','Publish'],
+     a:1, why:['غلط: الإرشادات هي اللي اتنشرت، فالمعنى مجهول ويحتاج التصريف الثالث.','صح: Published = التي نُشرت.','غلط: الفعل المجرد مش بيفتح عبارة مشاركة.'], skill:'grammar'},
+    {q:'في جملة «Mindfulness, ___ is easy to practise, reduces anxiety» الأداة الصح:', opts:['that','which','who'],
+     a:1, why:['غلط: that ممنوع في الجملة غير المحدِّدة بين فاصلتين.','صح: which للأشياء في جملة إضافية.','غلط: who للأشخاص.'], skill:'grammar'},
+    {q:'«If schools had more playgrounds, students ___ more.»', opts:['will move','would move','moved'],
+     a:1, why:['غلط: will مع النوع الأول مش التاني.','صح: النوع التاني = would + مصدر.','غلط: moved مش بيكمّل الشرط التاني.'], skill:'grammar'}
+  ]
+},
+2:{
+  intro:'الوحدة التانية عن وقت الفراغ: الشاشات، الفنون، والرياضة. بتتعلم تحكي تجربة وتبدي رأي، وقواعدها الجيراند والإنفنتيف وأزمنة السرد.',
+  lessons:{
+    '2.1':{note:'نص عن وقت الشاشة عند الشباب. ركّز على الأرقام والنتائج، لأن أسئلة الامتحان بتسأل «According to the text».',
+      key:[{en:'screen time',ar:'وقت الشاشة'},{en:'leisure',ar:'وقت الفراغ'},{en:'scroll',ar:'يتصفح بسرعة'},{en:'attention',ar:'انتباه'}]},
+    '2.2':{note:'الفنون كوسيلة ترفيه: الكتاب بيقارن بين الاستهلاك (تتفرج) والإنتاج (تعمل حاجة). الفرق ده بيتسأل عليه كتير.',
+      key:[{en:'creative arts',ar:'الفنون الإبداعية'},{en:'consume',ar:'يستهلك'},{en:'produce',ar:'ينتج'},{en:'fulfilling',ar:'مُشبِع'}]},
+    '2.3':{note:'الرياضة والنشاط البدني كعادة حياة. هنا بتظهر أفعال المعنى المتغيّر زي stop / remember / try.',
+      key:[{en:'physical activity',ar:'نشاط بدني'},{en:'commitment',ar:'التزام'},{en:'routine',ar:'روتين'},{en:'endurance',ar:'تحمّل'}]},
+    '2.4':{note:'نص سردي عن يوم مش مريح. أزمنة السرد بتشتغل مع بعض: ماضي بسيط للأحداث، ماضي مستمر للخلفية، ماضي تام لما قبل الحدث.',
+      key:[{en:'narrative',ar:'سرد'},{en:'meanwhile',ar:'في نفس الوقت'},{en:'suddenly',ar:'فجأة'},{en:'realise',ar:'يدرك'}]},
+    '2.5':{note:'التقييم: فقرة رأي ١٥٠–١٨٠ كلمة، وفيها جيراند وإنفنتيف وفعل معنى متغيّر. اكتبها في صفحة التصحيح.',
+      key:[{en:'In my opinion',ar:'في رأيي'},{en:'For example',ar:'مثلًا'},{en:'In conclusion',ar:'في الختام'}]}
+  },
+  grammar:[
+    {t:'الجيراند والإنفنتيف Gerunds & Infinitives',
+     ar:'الجيراند (فعل + ing) بيعمل عمل الاسم، والإنفنتيف (to + فعل) بييجي بعد أفعال معينة. بعض الأفعال بتاخد الاتنين بمعنى مختلف.',
+     rows:[['enjoy / avoid / suggest / mind + ing','I enjoy reading.'],
+           ['want / decide / hope / need + to + فعل','I decided to join a club.'],
+           ['stop + ing = بطّل','He stopped smoking.'],
+           ['stop + to + فعل = وقف عشان يعمل حاجة','He stopped to smoke.']],
+     warn:'الفعل بعد حرف الجر بيبقى ing دايمًا: interested in learning، good at drawing.'},
+    {t:'أزمنة السرد Narrative tenses',
+     ar:'الماضي البسيط للأحداث الرئيسية بالترتيب، الماضي المستمر للخلفية اللي كانت شغالة، والماضي التام للحاجة اللي حصلت قبل الحدث الأساسي.',
+     rows:[['ماضي بسيط','I arrived at the station.'],
+           ['ماضي مستمر','The rain was falling and people were waiting.'],
+           ['ماضي تام','The train had already left.']],
+     warn:'مش كل جملة في الحكاية تبقى ماضي تام. الماضي التام للحاجة الأقدم بس.'}
+  ],
+  writing:{task:'فقرة رأي ١٥٠–١٨٠ كلمة عن وقت الشاشة، أو مدوّنة يومية عن يوم في حياتك', words:'١٥٠–١٨٠',
+    frame:['In my opinion,…','This is because…','For example,…','However,…','In conclusion,…'],
+    tip:'المدوّنة اليومية محتاجة: تاريخ، تجربة واضحة، شرح اللي حصل، وتعبير صريح عن شعورك.'},
+  quiz:[
+    {q:'«I enjoy ___ football with my friends.»', opts:['to play','playing','play'],
+     a:1, why:['غلط: enjoy بياخد ing مش to.','صح: enjoy + ing.','غلط: الفعل المجرد مش بيكمّل enjoy.'], skill:'grammar'},
+    {q:'«He stopped ___ because he was tired.» (بطّل الجري)', opts:['running','to run','run'],
+     a:0, why:['صح: stop + ing = بطّل الحاجة.','غلط: stop to run = وقف عشان يجري، وده معنى مختلف.','غلط: ناقص الشكل الصح.'], skill:'grammar'},
+    {q:'«When I arrived, the train ___ already ___.»', opts:['has / left','had / left','was / leaving'],
+     a:1, why:['غلط: has مضارع تام ومش مع ماضي.','صح: had left = حصلت قبل الوصول.','غلط: was leaving معناها كانت بتقوم بالسفر، مش خلصت.'], skill:'grammar'},
+    {q:'الفعل بعد حرف الجر (in / at / of) بيبقى:', opts:['to + فعل','فعل + ing','فعل مجرد'],
+     a:1, why:['غلط: to مش بعد حرف الجر.','صح: good at drawing, interested in learning.','غلط: الفعل المجرد مش بيمشي بعد حرف الجر.'], skill:'grammar'}
+  ]
+},
+3:{
+  intro:'الوحدة التالتة عن الذاكرة والهوية: المواقع الأثرية، المتاحف، وكيف بتوثّق السوشيال ميديا التاريخ. قواعدها حروف الجر وجمل التنازل.',
+  lessons:{
+    '3.1':{note:'المواقع الأثرية كأماكن ذاكرة. بتتعلم توصف مكان بدقة بحروف جر المكان، وتفرّق بين in / on / at.',
+      key:[{en:'heritage',ar:'تراث'},{en:'monument',ar:'نصب تذكاري'},{en:'site',ar:'موقع'},{en:'preserve',ar:'يحافظ على'}]},
+    '3.2':{note:'المتحف كراوي حكاية: مين بيُحكي عنه التاريخ؟ الدرس بيربط بين اختيار المعروضات والقيم.',
+      key:[{en:'exhibit',ar:'معروض'},{en:'curator',ar:'أمين متحف'},{en:'narrative',ar:'سرد'},{en:'audience',ar:'جمهور'}]},
+    '3.3':{note:'«الماضي الفيروسي»: منشورات عن التاريخ بتنتشر بسرعة. الدرس بيعلمك تشك في المصدر قبل ما تصدّق.',
+      key:[{en:'viral',ar:'منتشر بسرعة'},{en:'source',ar:'مصدر'},{en:'verify',ar:'يتحقق'},{en:'misleading',ar:'مضلّل'}]},
+    '3.4':{note:'السوشيال ميديا والأحداث التاريخية: نفس الحدث بيتحكي بطرق مختلفة. هنا بيظهر دور جمل التنازل (although / despite).',
+      key:[{en:'perspective',ar:'منظور'},{en:'bias',ar:'تحيّز'},{en:'commemorate',ar:'يحيي ذكرى'}]},
+    '3.5':{note:'التقييم: مقال جدلي ١٥٠–١٨٠ كلمة. اختار موقف واحد ودافع عنه، واستخدم جملة تنازل واحدة على الأقل.',
+      key:[{en:'argue',ar:'يجادل'},{en:'on the other hand',ar:'من ناحية تانية'},{en:'overall',ar:'بشكل عام'}]}
+  },
+  grammar:[
+    {t:'حروف الجر للمكان والزمان',
+     ar:'in للداخل وللمساحات الكبيرة والشهور والسنين، on للأسطح وللأيام والتواريخ، at لنقطة محددة وللأوقات.',
+     rows:[['in','in the museum, in 2020, in July'],['on','on the wall, on Monday, on 3 May'],['at','at the entrance, at 7 o’clock, at night']],
+     warn:'at night لكن in the morning / in the afternoon / in the evening. الشواذ دي بتتسأل.'},
+    {t:'جمل التنازل Concession clauses',
+     ar:'بتقول حاجة صحيحة مع إن في حاجة عكسها. although / though / even though + جملة كاملة، despite / in spite of + اسم أو ing.',
+     rows:[['Although the museum is small, it is powerful.','جملة كاملة بعد although'],
+           ['Despite its small size, the museum is powerful.','اسم بعد despite'],
+           ['Despite being small, the museum is powerful.','ing بعد despite']],
+     warn:'ممنوع although + but في نفس الجملة، وممنوع despite of.'}
+  ],
+  writing:{task:'مقال جدلي ١٥٠–١٨٠ كلمة: هل المواقع المادية أثمن من المنصّات الرقمية في حفظ التاريخ؟', words:'١٥٠–١٨٠',
+    frame:['The issue of…','Although…, it is also true that…','Despite…','In my view…','Overall,…'],
+    tip:'جملة تنازل واحدة على الأقل + موقف واحد واضح. الجدال مش سرد لكل الآراء.'},
+  quiz:[
+    {q:'اختار: «We met ___ Monday ___ 7 o’clock.»', opts:['in / at','on / at','at / on'],
+     a:1, why:['غلط: in مش مع الأيام.','صح: on للأيام و at للساعات.','غلط: الاتنين مقلوبين.'], skill:'grammar'},
+    {q:'أنهي جملة صح؟', opts:['Despite of the rain, we went.','Although it rained, we went.','Although it rained, but we went.'],
+     a:1, why:['غلط: despite من غير of.','صح: although + جملة كاملة.','غلط: although و but مع بعض ممنوعين.'], skill:'grammar'},
+    {q:'«___ its age, the site is well preserved.»', opts:['Although','Despite','However'],
+     a:1, why:['غلط: although محتاج جملة كاملة مش اسم.','صح: despite + اسم.','غلط: however ظرف لوحده.'], skill:'grammar'},
+    {q:'جملة التنازل وظيفتها في المقال الجدلي:', opts:['إنها تضعف حجتك','إنها تعترف بالرأي الآخر وترد عليه','إنها تكرر رأيك'],
+     a:1, why:['غلط: الاعتراف المدروس بيقوّي الحجة.','صح: ده اللي بيميّز المقال الجدلي عن الكلام المتحمس.','غلط: التكرار مش تنازل.'], skill:'writing'}
+  ]
+},
+4:{
+  intro:'الوحدة الرابعة عن الاختيار والاستهلاك: هدر الطعام، العلامات التجارية، الشراء الأونلاين، والخصومات. قواعدها المضارع التام وأدوات الربط والتقديم.',
+  lessons:{
+    '4.1':{note:'هدر الطعام: أرقام وأسباب وحلول. بتتعلم تفرّق بين السبب والنتيجة في النص.',
+      key:[{en:'food waste',ar:'هدر الطعام'},{en:'surplus',ar:'فائض'},{en:'consumption',ar:'استهلاك'},{en:'household',ar:'أسري / منزلي'}]},
+    '4.2':{note:'ما بعد العلامة التجارية: العلامة بتبيع هوية مش منتج. الدرس بيفكك فكرة «البراند» وبيقدم جمل التقديم.',
+      key:[{en:'brand',ar:'علامة تجارية'},{en:'identity',ar:'هوية'},{en:'premium',ar:'مرتفع السعر'},{en:'loyalty',ar:'ولاء'}]},
+    '4.3':{note:'الاستهلاك الرقمي: اشتراكات وتطبيقات ودفع بضغطة. ركّز على المضارع التام مع just / already / yet.',
+      key:[{en:'subscription',ar:'اشتراك'},{en:'digital',ar:'رقمي'},{en:'purchase',ar:'عملية شراء'},{en:'impulse',ar:'اندفاع'}]},
+    '4.4':{note:'الجمعة السوداء وسياسة الخصومات: لافتة «كان ٨٠٠» مش دليل إن السعر ٨٠٠. الدرس بيعلمك تشك في الرقم.',
+      key:[{en:'discount',ar:'خصم'},{en:'sales culture',ar:'ثقافة التخفيضات'},{en:'artificial',ar:'مصطنع'}]},
+    '4.5':{note:'التقييم: مقال رأي أو مراجعة (Review) من أربع فقرات: مقدمة وانطباع، إيجابيات، سلبيات بإنصاف، خلاصة وتوصية.',
+      key:[{en:'review',ar:'مراجعة'},{en:'recommend',ar:'يوصي'},{en:'worth',ar:'يستحق'}]}
+  },
+  grammar:[
+    {t:'المضارع التام Present Perfect',
+     ar:'have/has + التصريف الثالث. بيربط الماضي بالحاضر: حاجة حصلت ومازال أثرها، أو تجربة في حياتك من غير تحديد وقت.',
+     rows:[['I have just finished my homework.','حصل دلوقتي قريب'],
+           ['She has lived here for five years.','بدأت في الماضي ومستمرة'],
+           ['Have you ever tried sushi?','تجربة في الحياة']],
+     warn:'ممنوع مع وقت محدد في الماضي: «I have seen him yesterday» غلط، الصح I saw him yesterday.'},
+    {t:'أدوات الربط Linking words',
+     ar:'Firstly / Secondly للترتيب، In addition للإضافة، However / Nevertheless للتناقض، Therefore / As a result للنتيجة، In conclusion للختام.',
+     rows:[['Firstly,… Secondly,…','ترتيب الحجج'],['However,…','تناقض'],['Therefore,…','نتيجة']],
+     warn:'الأداة الواحدة ما تتكررش في نفس الفقرة. والتناقض بييجي في جملة مستقلة مش وسط الجملة.'},
+    {t:'التقديم Fronting للتأكيد',
+     ar:'تنقل كلمة أو عبارة لأول الجملة للتأكيد، وده بيقلب ترتيب الفعل المساعد. بيستخدم في الكتابة الرسمية.',
+     rows:[['Rarely do young people compare materials.','من Rarely young people compare'],
+           ['Never have I seen such waste.','من I have never seen']],
+     warn:'لما تبدأ بـ Rarely / Never / Seldom لازم تقلب: فعل مساعد + فاعل + فعل.'}
+  ],
+  writing:{task:'مقال رأي ١٥٠–١٨٠ كلمة عن ثقافة العلامات التجارية، أو مراجعة لمنتج/تجربة في أربع فقرات', words:'١٥٠–١٨٠',
+    frame:['Firstly,…','The text shows that…','Admittedly,…','However,…','In conclusion,…'],
+    tip:'في المراجعة لازم سلبيات بإنصاف، ولازم تقول لمن تنصح بالمنتج في الآخر.'},
+  quiz:[
+    {q:'أنهي جملة صح؟', opts:['I have seen him yesterday.','I saw him yesterday.','I have saw him yesterday.'],
+     a:1, why:['غلط: المضارع التام ممنوع مع وقت محدد في الماضي.','صح: ماضي بسيط + yesterday.','غلط: have + saw مش صيغة صحيحة.'], skill:'grammar'},
+    {q:'«She ___ here for five years.»', opts:['lives','has lived','is living'],
+     a:1, why:['غلط: lives مضارع بسيط ومش مع for + مدة.','صح: has lived للتجربة المستمرة.','غلط: is living للحظة الحالية.'], skill:'grammar'},
+    {q:'بعد «Rarely» في أول الجملة:', opts:['الترتيب العادي بيفضل زي ما هو','بنقلب الفعل المساعد والفاعل','بنحط but'],
+     a:1, why:['غلط: التقديم بيغيّر الترتيب.','صح: Rarely do young people compare…','غلط: but مالها علاقة.'], skill:'grammar'},
+    {q:'في المراجعة، الفقرة الأخيرة وظيفتها:', opts:['تزيد إيجابيات جديدة','خلاصة وتوصية ولمن تنصح','تعيد المقدمة حرفيًا'],
+     a:1, why:['غلط: الإيجابيات خلصت خلاص.','صح: الخلاصة + التوصية.','غلط: التكرار الحرفي مش خلاصة.'], skill:'writing'}
+  ]
+},
+5:{
+  intro:'الوحدة الخامسة عن المناخ: أزمة المناخ، الطاقة المتجددة، ومشروعات مصر الخضراء. قواعدها السبب والنتيجة والأفعال الناقصة والكلام المنقول.',
+  lessons:{
+    '5.1':{note:'أزمة المناخ: أسباب ونتائج وأرقام. بتتعلم تبني جملة سبب ونتيجة بأكتر من طريقة.',
+      key:[{en:'climate crisis',ar:'أزمة المناخ'},{en:'emissions',ar:'انبعاثات'},{en:'greenhouse effect',ar:'ظاهرة الصوبة'},{en:'extreme weather',ar:'طقس متطرف'}]},
+    '5.2':{note:'الطاقة المتجددة: مزايا وعيوب، ومصطلح intermittency (التقطّع) ومضاده continuity. أسئلة المفردات بتسأل عن المضاد.',
+      key:[{en:'renewable energy',ar:'طاقة متجددة'},{en:'solar panel',ar:'لوح شمسي'},{en:'intermittency',ar:'تقطّع'},{en:'sustainable',ar:'مستدام'}]},
+    '5.3':{note:'مشروعات مصر الخضراء: أمثلة محلية زي محطات الطاقة الشمسية ومشروعات النقل. الأمثلة المحلية بتقوّي مقالك.',
+      key:[{en:'greening projects',ar:'مشروعات خضراء'},{en:'initiative',ar:'مبادرة'},{en:'irrigation',ar:'ري'}]},
+    '5.4':{note:'الأفعال الفردية والجماعية: إيه اللي تقدر تعمله لوحدك وإيه اللي محتاج تعاون. هنا بتظهر الأفعال الناقصة للتقييم الحذر.',
+      key:[{en:'collective action',ar:'عمل جماعي'},{en:'individual',ar:'فردي'},{en:'policy',ar:'سياسة عامة'}]},
+    '5.5':{note:'التقييم: فقرة جدلية ١٥٠–١٨٠ كلمة عن المسؤولية تجاه البيئة، فيها جملة سبب ونتيجة ووسيلة تقييم حذرة.',
+      key:[{en:'take responsibility',ar:'يتحمل المسؤولية'},{en:'Clearly',ar:'بوضوح'},{en:'This is because',ar:'السبب في ده'}]}
+  },
+  grammar:[
+    {t:'تراكيب السبب والنتيجة',
+     ar:'because / since + جملة، because of / due to + اسم، so / therefore / as a result للنتيجة، lead to / result in + اسم.',
+     rows:[['Emissions rose because demand increased.','because + جملة'],
+           ['Emissions rose because of higher demand.','because of + اسم'],
+           ['Higher demand led to rising emissions.','lead to + اسم']],
+     warn:'because of + جملة كاملة غلط. و lead to + فعل مجرد غلط كمان.'},
+    {t:'الأفعال الناقصة للتقييم الحذر',
+     ar:'may / might للاحتمال، could للإمكان، must للاستنتاج القوي، should للنصيحة. في النصوص العلمية بتستخدم للتحفظ.',
+     rows:[['This may lead to flooding.','احتمال'],['It could reduce emissions.','إمكان'],['Governments must act now.','استنتاج قوي / ضرورة']],
+     warn:'بعد الفعل الناقص الفعل بيبقى مجرد من غير to ومن غير s: may lead مش may leads.'},
+    {t:'ظروف الدرجة والتكرار واليقين',
+     ar:'extremely / highly / significantly للدرجة، often / rarely للتكرار، probably / certainly لليقين. بتحطها قبل الفعل الرئيسي وبعد فعل be.',
+     rows:[['It is extremely hot.','بعد be'],['It significantly increased.','قبل الفعل الرئيسي']],
+     warn:'ممنوع extremely قبل الاسم: «extremely heat» غلط، الصح extreme heat.'},
+    {t:'الكلام المنقول Reported speech',
+     ar:'بنأخر الزمن خطوة: مضارع ← ماضي، ماضي ← ماضي تام، will ← would، can ← could. والضمائر بتتغير حسب المتكلم.',
+     rows:[['“The Earth is warming,” he said.','He said that the Earth was warming.'],
+           ['“We will act,” she said.','She said that they would act.']],
+     warn:'الحقائق العلمية الثابتة ممكن تفضل في المضارع: He said that the Earth goes round the sun.'}
+  ],
+  writing:{task:'فقرة جدلية ١٥٠–١٨٠ كلمة: ماذا تعني المسؤولية تجاه البيئة في عالم اليوم؟', words:'١٥٠–١٨٠',
+    frame:['Clearly,…','This is because…','For instance,…','Although…','Therefore,…'],
+    tip:'استخدم مثالًا محليًا واحدًا على الأقل، ووسيلة تقييم حذرة واحدة (may / could).'},
+  quiz:[
+    {q:'أنهي جملة صح؟', opts:['Emissions rose because of demand increased.','Emissions rose because demand increased.','Emissions rose because of demand increasing so.'],
+     a:1, why:['غلط: because of + اسم، مش جملة كاملة.','صح: because + جملة كاملة.','غلط: الجملة مكسورة.'], skill:'grammar'},
+    {q:'بعد «may» الفعل:', opts:['بياخد to','بيبقى مجرد','بياخد s'],
+     a:1, why:['غلط: to مش بعد may.','صح: may + فعل مجرد.','غلط: s ممنوعة بعد الأفعال الناقصة.'], skill:'grammar'},
+    {q:'«The Earth is warming,» he said. → بالكلام المنقول:', opts:['He said that the Earth is warming.','He said that the Earth was warming.','He said that the Earth warmed.'],
+     a:1, why:['غلط: القاعدة العامة بتأخر الزمن، والاستثناء للحقائق الثابتة اللي زي دوران الأرض.','صح: is → was في الكلام المنقول.','غلط: warmed بسيط ومش مطابق.'], skill:'grammar'},
+    {q:'مضاد «intermittency» في نص الطاقة:', opts:['irregularity','continuity','variability'],
+     a:1, why:['غلط: دي مرادفات مش مضاد.','صح: continuity = الاستمرار.','غلط: مرادف.'], skill:'vocab'}
+  ]
+}
+};
+
+;
+/* ==== cur-extra-2.js ==== */
+/* محتوى الوحدات ٦–١٠ */
+const EXTRA_B = {
+6:{
+  intro:'الوحدة السادسة عن العالم المشترك: الموارد، التنافس عليها، والدفاع عن اللي مالوش صوت. قواعدها الكلام المنقول، وكتابتها الإيميل الرسمي والإقناعي.',
+  lessons:{
+    '6.1':{note:'«عالم مستعار»: الموارد المشتركة بين الدول. الدرس بيربط بين الاعتماد المتبادل والمسؤولية الجماعية.',
+      key:[{en:'shared resources',ar:'موارد مشتركة'},{en:'interdependence',ar:'اعتماد متبادل'},{en:'carrying capacity',ar:'القدرة الاستيعابية'}]},
+    '6.2':{note:'لما الاحتياجات تتصادم: التوتّر بين احتياجات الدول والأفراد. هنا بيتسأل عن الأدلة حرفيًا من النص.',
+      key:[{en:'compete',ar:'يتنافس'},{en:'scarcity',ar:'نُدرة'},{en:'enforcement',ar:'إنفاذ'},{en:'allocation',ar:'توزيع'}]},
+    '6.3':{note:'أصوات لمن لا صوت له: دور المنظمات والأفراد في الدفاع عن الفئات المهمّشة.',
+      key:[{en:'advocate',ar:'يناصر'},{en:'voiceless',ar:'بلا صوت'},{en:'marginalised',ar:'مهمّش'}]},
+    '6.4':{note:'مواطنون عالميون وأفعال محلية: إزاي فعل صغير في مدرستك بيرتبط بمشكلة عالمية.',
+      key:[{en:'global citizen',ar:'مواطن عالمي'},{en:'local action',ar:'عمل محلي'},{en:'impact',ar:'أثر'}]},
+    '6.5':{note:'التقييم: إيميل رسمي ١٥٠–١٨٠ كلمة لمكتب محلي. لاحظ التحية والتوقيع: Dear Sir or Madam ← Yours faithfully، واسم الشخص ← Yours sincerely.',
+      key:[{en:'I am writing regarding…',ar:'أكتب بخصوص…'},{en:'I would be grateful if…',ar:'سأكون ممتنًا لو…'},{en:'I look forward to hearing from you.',ar:'في انتظار ردكم.'}]}
+  },
+  grammar:[
+    {t:'الكلام المنقول Reported speech (صندوق كامل)',
+     ar:'بتنقل كلام حد تاني. بتأخر الزمن خطوة، وبتغيّر الضمائر وظروف الزمان والمكان.',
+     rows:[['مضارع بسيط ← ماضي بسيط','“I work here.” → He said he worked there.'],
+           ['مضارع مستمر ← ماضي مستمر','“I am studying.” → She said she was studying.'],
+           ['ماضي بسيط ← ماضي تام','“I saw him.” → He said he had seen him.'],
+           ['will ← would / can ← could','“I will help.” → She said she would help.'],
+           ['now ← then / today ← that day / tomorrow ← the next day','ظروف الزمان بتتغير']],
+     warn:'الحقائق العلمية الثابتة ممكن تفضل مضارع: He said that the Earth goes round the sun. تغييرها لماضي تام بيغيّر المعنى.'},
+    {t:'الإيميل الرسمي Formal email',
+     ar:'تحية رسمية، سبب الكتابة، الطلب بتفصيل، جملة أدب، وتوقيع مطابق للتحية. ممنوع الاختصارات (I’m, don’t) وممنوع العامية.',
+     rows:[['Dear Sir or Madam,','لو مش عارف الاسم → Yours faithfully,'],['Dear Mr Hassan,','لو عارف الاسم → Yours sincerely,'],
+           ['I am writing regarding…','سبب الكتابة'],['I would be grateful if…','الطلب بأدب']],
+     warn:'التوقيع لازم يطابق التحية. الغلط هنا بيتحسب غلطة تنظيم مش غلطة لغة.'},
+    {t:'الإيميل الإقناعي Persuasive email',
+     ar:'بيطلب ويبني حجة: مشكلة، اقتراح، دليل، اعتراف باعتراض، رد على الاعتراض، طلب واضح.',
+     rows:[['I understand that…','اعتراف بالاعتراض'],['However, the evidence suggests…','الرد بالدليل'],
+           ['I would therefore urge you to…','الطلب الواضح']],
+     warn:'من غير اعتراف بالاعتراض الإيميل بيبقى طلب متحمس مش إقناع.'}
+  ],
+  writing:{task:'إيميل رسمي ١٥٠–١٨٠ كلمة لمكتب البيئة المحلي لدعم حماية مورد مشترك، وفيه جملة شرطية واحدة', words:'١٥٠–١٨٠',
+    frame:['Dear Sir or Madam,','I am writing regarding…','I would be grateful if…','This is important because…','If…, then…','I look forward to hearing from you.','Yours faithfully,'],
+    tip:'التحية والتوقيع لازم يتطابقوا، والجملة الشرطية واحدة على الأقل.'},
+  quiz:[
+    {q:'«I am studying,» she said. → بالكلام المنقول:', opts:['She said she is studying.','She said she was studying.','She said she studied.'],
+     a:1, why:['غلط: المضارع المستمر بيتحول ماضي مستمر.','صح: am studying → was studying.','غلط: الماضي البسيط مش مطابق للزمن الأصلي.'], skill:'grammar'},
+    {q:'إيميل بدأ بـ «Dear Sir or Madam,» لازم ينتهي بـ:', opts:['Yours sincerely,','Yours faithfully,','Best wishes,'],
+     a:1, why:['غلط: sincerely لما تكون عارف الاسم.','صح: faithfully مع التحية العامة.','غلط: مش توقيع رسمي.'], skill:'writing'},
+    {q:'«He said that the Earth ___ round the sun.»', opts:['went','goes','had gone'],
+     a:1, why:['غلط: تغيير الحقيقة العلمية لماضي بيغيّر المعنى.','صح: الحقيقة الثابتة تفضل مضارع.','غلط: الماضي التام مش مناسب لحقيقة ثابتة.'], skill:'grammar'},
+    {q:'الإيميل الإقناعي بيفرق عن الرسمي في إنه:', opts:['أقصر وبلا تحية','بيعترف باعتراض وبيرد عليه','بيستخدم عامية'],
+     a:1, why:['غلط: الطول مش الفرق.','صح: الاعتراف والرد هو الفرق الجوهري.','غلط: العامية ممنوعة في الاتنين.'], skill:'writing'}
+  ]
+},
+7:{
+  intro:'الوحدة السابعة عن الشغف: من هواية لفرصة، بناء مجتمع حول شغفك، والأثر اللي بتسيبه. قواعدها used to / would للعادات الماضية، وكتابتها المقترح والمقال الجدلي.',
+  lessons:{
+    '7.1':{note:'من هواية لفرصة: إزاي هواية بتتحول لمهارة أو مشروع. ركّز على أفعال التحول (turn into, develop, lead to).',
+      key:[{en:'hobby',ar:'هواية'},{en:'opportunity',ar:'فرصة'},{en:'turn into',ar:'يتحول إلى'},{en:'skill',ar:'مهارة'}]},
+    '7.2':{note:'بناء مجتمع حول شغفك: دور المشاركة والتنظيم. هنا بيظهر used to للمقارنة بين الماضي والحاضر.',
+      key:[{en:'community',ar:'مجتمع'},{en:'volunteer',ar:'متطوع'},{en:'organise',ar:'ينظّم'}]},
+    '7.3':{note:'تسييب أثر: الشغف اللي بيفضل بعد ما تمشي. الدرس بيربط بين الأثر والميراث الشخصي.',
+      key:[{en:'legacy',ar:'إرث'},{en:'mark',ar:'أثر'},{en:'mentor',ar:'مرشد'}]},
+    '7.4':{note:'موازنة الشغف والأولويات: الوقت المتوازن. المقال الجدلي هنا بيسأل هل الشغف وحده يكفي.',
+      key:[{en:'priorities',ar:'أولويات'},{en:'balance',ar:'توازن'},{en:'burnout',ar:'إجهاد'}]},
+    '7.5':{note:'التقييم: مُقترَح (Proposal) أو مقال جدلي. المقترح بيحدد مشكلة وحلول عملية وجدول زمني.',
+      key:[{en:'proposal',ar:'مقترح'},{en:'objective',ar:'هدف'},{en:'budget',ar:'ميزانية'}]}
+  },
+  grammar:[
+    {t:'used to / would للعادات الماضية',
+     ar:'used to + مصدر للعادة اللي بطلت أو الحالة القديمة. would + مصدر للعادة المتكررة بس (مش للحالات).',
+     rows:[['I used to play football every Friday.','عادة بطلت'],
+           ['I would play football every Friday.','عادة متكررة — نفس المعنى'],
+           ['I used to live in Mansoura.','حالة قديمة — ممنوع would']],
+     warn:'would مش بتصلح للحالات: «I would live in Mansoura» غلط. وكمان used to بتيجي في السؤال Did you use to…؟ من غير d.'}
+  ],
+  writing:{task:'مُقترَح (Proposal) عن نادي أو نشاط في مدرستك، أو مقال جدلي عن الشغف والأولويات', words:'١٥٠–١٨٠',
+    frame:['The aim of this proposal is…','At present,…','I propose that…','This would…','In conclusion,…'],
+    tip:'المقترح لازم يكون فيه هدف، وضع حالي، اقتراحات عملية، ونتيجة متوقعة.'},
+  quiz:[
+    {q:'«I ___ live in Mansoura when I was a child.»', opts:['would','used to','use to'],
+     a:1, why:['غلط: would للعادات المتكررة، مش للحالة المستمرة.','صح: used to + حالة قديمة.','غلط: ناقصة d في الإثبات.'], skill:'grammar'},
+    {q:'«Did you ___ play tennis?»', opts:['used to','use to','using to'],
+     a:1, why:['غلط: بعد did الفعل بيرجع مجرد.','صح: Did you use to…؟','غلط: صيغة غلط.'], skill:'grammar'},
+    {q:'المقترح (Proposal) بيفرق عن المقال في إنه:', opts:['بيقدم حلول عملية لجهة معيّنة','بيعبر عن مشاعر شخصية','بيسرد قصة'],
+     a:0, why:['صح: المقترح عملي وموجّه لجهة بتاخد قرار.','غلط: المشاعر للسرد الشخصي.','غلط: السرد نوع تاني.'], skill:'writing'},
+    {q:'أنهي جملة تستخدم used to صح؟', opts:['I used to have a bike.','I used to having a bike.','I am used to have a bike.'],
+     a:0, why:['صح: used to + مصدر.','غلط: بعد used to مصدر مش ing.','غلط: be used to + ing معناها «متعوّد على»، وده معنى مختلف.'], skill:'grammar'}
+  ]
+},
+8:{
+  intro:'الوحدة التامنة عن الطريق للمستقبل: التعليم الفني، المدارس المصرية اليابانية، والمهارات اللي أصحاب العمل عايزينها. قواعدها المضارع المستمر بكل استعمالاته.',
+  lessons:{
+    '8.1':{note:'التعليم الفني في مصر: نظرة على المسار اللي بيسلّح بمهارة عملية، وردّ على فكرة إنه أقل قيمة.',
+      key:[{en:'vocational education',ar:'تعليم فني'},{en:'practical skills',ar:'مهارات عملية'},{en:'hands-on',ar:'بالممارسة'}]},
+    '8.2':{note:'أصوات فنية عالمية أونلاين: قصص من بلاد تانية. الدرس بيربط بين السوق المحلي والعالمي.',
+      key:[{en:'apprenticeship',ar:'تدريب مهني'},{en:'certification',ar:'شهادة'},{en:'global market',ar:'سوق عالمي'}]},
+    '8.3':{note:'المدارس المصرية اليابانية: نموذج بيجمع الانضباط والتعلم النشط. هنا المضارع المستمر بيتسأل عن الترتيبات المستقبلية.',
+      key:[{en:'discipline',ar:'انضباط'},{en:'active learning',ar:'تعلم نشط'},{en:'tidy-up time',ar:'وقت الترتيب'}]},
+    '8.4':{note:'المهارات اللي أصحاب العمل عايزينها فعلًا: التواصل، العمل الجماعي، حل المشكلات. المقال الرأيي هنا بيسأل: الشهادة ولا المهارة؟',
+      key:[{en:'employability',ar:'قابلية التوظيف'},{en:'teamwork',ar:'عمل جماعي'},{en:'problem-solving',ar:'حل مشكلات'}]},
+    '8.5':{note:'التقييم: مدوّنة تأمّلية أو تقرير توصية أو خطة تطوير شخصي. الخطة محتاجة هدف ومدة وخطوات.',
+      key:[{en:'reflective blog',ar:'مدونة تأملية'},{en:'recommendation report',ar:'تقرير توصية'},{en:'development plan',ar:'خطة تطوير'}]}
+  },
+  grammar:[
+    {t:'المضارع المستمر Present Continuous',
+     ar:'am/is/are + ing. بيستخدم للحظة الحالية، للترتيبات المستقبلية المؤكدة، وللتغيّر التدريجي.',
+     rows:[['I am studying now.','لحظة الحالية'],
+           ['We are meeting the teacher tomorrow.','ترتيب مستقبلي مؤكد'],
+           ['Prices are rising.','تغيّر تدريجي']],
+     warn:'أفعال الحالة (know, want, need, believe, belong) ما بتاخدش ing في الاستعمال العادي.'}
+  ],
+  writing:{task:'خطة تطوير شخصي أو تقرير توصية أو مدوّنة تأمّلية (١٥٠–١٨٠ كلمة)', words:'١٥٠–١٨٠',
+    frame:['My goal is…','At the moment I…','Over the next three months I will…','The main challenge is…','By the end of this plan…'],
+    tip:'الخطة محتاجة خطوات قابلة للقياس: مدة، فعل واضح، ونتيجة.'},
+  quiz:[
+    {q:'«We ___ the teacher tomorrow.» (ترتيب مؤكد)', opts:['meet','are meeting','met'],
+     a:1, why:['غلط: المضارع البسيط مش بيرجّح الترتيب المؤكد.','صح: are meeting لترتيب مستقبلي.','غلط: ماضي.'], skill:'grammar'},
+    {q:'أنهي فعل ما بياخدش ing عادةً؟', opts:['run','believe','write'],
+     a:1, why:['غلط: run بتاخد ing.','صح: believe فعل حالة.','غلط: write بتاخد ing.'], skill:'grammar'},
+    {q:'في خطة التطوير الشخصي، أهم حاجة إن الخطوات تكون:', opts:['كبيرة وطموحة','قابلة للقياس بمدة ونتيجة','عامة'],
+     a:1, why:['غلط: الخطوات الكبيرة من غير تفصيل مش بتتنفذ.','صح: مدة + فعل + نتيجة.','غلط: العام مش خطة.'], skill:'writing'},
+    {q:'«She ___ for her exams these days.»', opts:['studies','is studying','study'],
+     a:1, why:['غلط: studies للروتين العام.','صح: is studying لفترة حالية محددة.','غلط: study مش مع she.'], skill:'grammar'}
+  ]
+},
+9:{
+  intro:'الوحدة التاسعة عن الانتماء: مكاني بين الناس، علاقات بتنمّينا، والشمول في المجتمع. قواعدها الصيغة السببية و so/such، وكتابتها السرد الشخصي والمقال الجدلي.',
+  lessons:{
+    '9.1':{note:'إيجاد مكاني: الانتماء كإحساس بالقبول. الدرس بيقدم مفردات نفسية واجتماعية.',
+      key:[{en:'belonging',ar:'انتماء'},{en:'inclusion',ar:'شمول'},{en:'identity',ar:'هوية'},{en:'unseen',ar:'غير ملحوظ'}]},
+    '9.2':{note:'علاقات بتنمّينا: الفرق بين العلاقة اللي بتدعم والعلاقة اللي بتستهلك.',
+      key:[{en:'supportive',ar:'داعم'},{en:'trust',ar:'ثقة'},{en:'withdraw',ar:'ينسحب'}]},
+    '9.3':{note:'محدش يتسيب: الشمول في المدرسة والمجتمع، وإزاي التصميم البسيط بيفرق.',
+      key:[{en:'accessibility',ar:'سهولة الوصول'},{en:'exclude',ar:'يستبعد'},{en:'barrier',ar:'حاجز'}]},
+    '9.4':{note:'مجتمع بيهتم: العمل المجتمعي ووسائل التواصل كأداة تنظيم. هنا بتظهر الصيغة السببية.',
+      key:[{en:'initiative',ar:'مبادرة'},{en:'volunteer',ar:'متطوع'},{en:'campaign',ar:'حملة'}]},
+    '9.5':{note:'التقييم: سرد شخصي أو مقال جدلي. السرد محتاج مشهد واضح وشعور صريح ودرس مستفاد.',
+      key:[{en:'personal narrative',ar:'سرد شخصي'},{en:'at first',ar:'في البداية'},{en:'in the end',ar:'في النهاية'}]}
+  },
+  grammar:[
+    {t:'الصيغة السببية have / get something done',
+     ar:'بتقول إن حد تاني عمل الحاجة لك: have/get + مفعول + التصريف الثالث.',
+     rows:[['I had my hair cut.','قصّيت شعري عند الحلاق'],
+           ['She got her laptop repaired.','صلّحت اللابتوب عند حد'],
+           ['We are having the classroom painted.','بنخلي حد يدهن الفصل']],
+     warn:'مش «I cut my hair» لو حد تاني عملها. والتصريف الثالث دايمًا مش الماضي البسيط.'},
+    {t:'so…that / such…that',
+     ar:'so + صفة/ظرف + that، و such + (a/an) + صفة + اسم + that. الاتنين بيعبروا عن درجة أدت لنتيجة.',
+     rows:[['He was so tired that he fell asleep.','so + صفة'],
+           ['It was such a long day that we went home early.','such + a + صفة + اسم'],
+           ['There were so many people that we left.','so many + جمع']],
+     warn:'ممنوع so + اسم: «so long day» غلط، الصح such a long day.'}
+  ],
+  writing:{task:'سرد شخصي عن موقف حسّيت فيه بالانتماء، أو مقال جدلي عن الشمول في المدرسة', words:'١٥٠–١٨٠',
+    frame:['At first,…','I remember…','What I felt was…','Looking back,…','In the end,…'],
+    tip:'السرد محتاج مشهد (مين/فين/إمتى) وشعور صريح ودرس. من غير المشهد بيبقى كلام عام.'},
+  quiz:[
+    {q:'«I ___ my hair ___ yesterday.» (عند الحلاق)', opts:['cut / —','had / cut','have / cutting'],
+     a:1, why:['غلط: ده معناه إنك قصيته بنفسك.','صح: had + مفعول + تصريف ثالث.','غلط: الصيغة غلط.'], skill:'grammar'},
+    {q:'«It was ___ a long day ___ we went home early.»', opts:['so / that','such / that','such / so'],
+     a:1, why:['غلط: so + صفة من غير اسم.','صح: such a long day that…','غلط: الترتيب غلط.'], skill:'grammar'},
+    {q:'«He was ___ tired that he fell asleep.»', opts:['such','so','so much'],
+     a:1, why:['غلط: such محتاج اسم.','صح: so + صفة + that.','غلط: so much + اسم غير معدود.'], skill:'grammar'},
+    {q:'في السرد الشخصي، المشهد لازم يكون فيه:', opts:['مين وفين وإمتى','إحصاءات','مصادر'],
+     a:0, why:['صح: المشهد هو اللي بيخلي السرد حقيقي.','غلط: الإحصاءات للمقال التحليلي.','غلط: المصادر للنص الأكاديمي.'], skill:'writing'}
+  ]
+},
+10:{
+  intro:'الوحدة العاشرة عن الاستهلاك الخفي: تكلفة الضغطة، الجري وراء الإعجاب، والسعر الحقيقي للموضة السريعة. قواعدها الأفعال الساكنة والحركية وأدوات الكمية.',
+  lessons:{
+    '10.1':{note:'التكلفة الخفية للضغطة: الشحن والتغليف والإرجاع. الدرس بيعلمك تقرا بين السطور في الأرقام.',
+      key:[{en:'hidden cost',ar:'تكلفة خفية'},{en:'fulfillment center',ar:'مركز تجهيز طلبات'},{en:'emissions',ar:'انبعاثات'},{en:'packaging',ar:'تغليف'}]},
+    '10.2':{note:'الجري وراء الإعجاب: علاقة المنشورات بالتحقق الاجتماعي. هنا بتظهر أفعال الحالة زي want / believe / prefer.',
+      key:[{en:'validation',ar:'تحقق / إعجاب'},{en:'self-worth',ar:'قيمة الذات'},{en:'compare',ar:'يقارن'}]},
+    '10.3':{note:'السعر الحقيقي للموضة السريعة: ملابس رخيصة وتكلفة بيئية وبشرية. أدوات الكمية هنا مهمة (many / much / a lot of).',
+      key:[{en:'fast fashion',ar:'موضة سريعة'},{en:'landfill',ar:'مقلب نفايات'},{en:'underpaid',ar:'أجر منخفض'}]},
+    '10.4':{note:'إعادة التفكير في اللي بنشتريه: استجابة مجتمعية، زي التبادل والإصلاح وإعادة الاستخدام.',
+      key:[{en:'reuse',ar:'إعادة استخدام'},{en:'repair',ar:'إصلاح'},{en:'swap',ar:'تبادل'}]},
+    '10.5':{note:'التقييم: فقرة مشكلة وحل، أو مذكرة يومية، أو مقال جدلي. فقرة المشكلة والحل محتاجة مشكلة محددة وحلين عمليين.',
+      key:[{en:'problem-solution',ar:'مشكلة وحل'},{en:'solution',ar:'حل'},{en:'measure',ar:'إجراء'}]}
+  },
+  grammar:[
+    {t:'الأفعال الساكنة والحركية Stative vs Action',
+     ar:'أفعال الحالة بتوصف شعور أو ملكية أو إدراك (know, want, need, believe, belong, prefer) وما بتاخدش ing عادةً. الأفعال الحركية بتاخد ing.',
+     rows:[['I know the answer.','حالة'],['I am thinking about it.','حركة — بمعنى أفكر'],['This bag belongs to me.','ملكية']],
+     warn:'بعض الأفعال بتتغير: have (ملكية) / having lunch (أكل). think (رأي) / thinking (تفكير).'},
+    {t:'أدوات الكمية Quantifiers',
+     ar:'many + جمع معدود، much + غير معدود، a lot of للاتنين، a few + معدود، a little + غير معدود، some في الإثبات و any في النفي والسؤال.',
+     rows:[['many clothes / much money','معدود / غير معدود'],
+           ['a few items / a little time','كمية صغيرة'],
+           ['some packaging / not any waste','إثبات / نفي']],
+     warn:'information و advice و money و clothing أسماء غير معدودة: many informations غلط.'}
+  ],
+  writing:{task:'فقرة مشكلة وحل ١٥٠–١٨٠ كلمة عن الاستهلاك، أو مذكرة يومية، أو مقال جدلي', words:'١٥٠–١٨٠',
+    frame:['One of the main problems is…','This happens because…','A practical solution would be…','In addition,…','If we…, we could…'],
+    tip:'الحل لازم يكون قابل للتنفيذ: مين يعمل إيه وإمتى. والحل العام («يجب أن نكون واعين») مش بياخد درجة.'},
+  quiz:[
+    {q:'أنهي جملة صح؟', opts:['I am knowing the answer.','I know the answer.','I am know the answer.'],
+     a:1, why:['غلط: know فعل حالة ما بياخدش ing.','صح: I know.','غلط: am + فعل مجرد غلط.'], skill:'grammar'},
+    {q:'«There isn’t ___ information about the cost.»', opts:['many','much','a few'],
+     a:1, why:['غلط: many للمعدود.','صح: much مع غير المعدود في النفي.','غلط: a few للمعدود.'], skill:'grammar'},
+    {q:'«Many ___ were thrown away.»', opts:['clothing','clothes','informations'],
+     a:1, why:['غلط: clothing غير معدود.','صح: clothes جمع معدود.','غلط: information غير معدود أصلًا.'], skill:'grammar'},
+    {q:'الحل في فقرة مشكلة وحل لازم يكون:', opts:['قابل للتنفيذ ومحدد','شعار عام','رأي شخصي بلا دليل'],
+     a:0, why:['صح: مين يعمل إيه وإمتى.','غلط: الشعار العام مش حل.','غلط: الرأي من غير دليل مش حل.'], skill:'writing'}
+  ]
+}
+};
+
+;
+/* ==== app-core.js ==== */
+/* الحالة والتخزين والقاموس والصوت والراوتر */
+const KEY='munjez_english_v1';
+const PROXY='https://munjez-ai-proxy.mohamedelbana100500.workers.dev';
+function defP(){return {xp:0,done:{},quiz:{},ans:[],words:[],writing:[],skills:{vocab:[0,0],grammar:[0,0],writing:[0,0],reading:[0,0]}}}
+let P=defP();
+try{const raw=localStorage.getItem(KEY); if(raw){const o=JSON.parse(raw); P=Object.assign(defP(),o);}}catch(e){}
+let saveT=null;
+function saveP(){ clearTimeout(saveT); saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}},250); }
+
+/* ---------- أدوات ---------- */
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function wrapEn(t){return esc(t).replace(/[A-Za-z][A-Za-z\u2019'\-]*/g,m=>'<span class="w" data-w="'+esc(m)+'">'+esc(m)+'</span>');}
+function enBox(t){return '<span class="en">'+wrapEn(t)+'</span>';}
+function speakBtn(t){return '<button class="speak" data-say="'+esc(t)+'" title="اسمع">🔊</button>';}
+function copyBtn(t){return '<button class="speak" data-copy="'+esc(t)+'" title="انسخ">⧉</button>';}
+function pct(a,b){return b?Math.round(a*100/b):0;}
+function num(n){return String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);}
+
+/* ---------- المسار والخطوة الجاية ---------- */
+const PATH=[];
+ZERO.forEach(lv=>lv.lessons.forEach(l=>PATH.push({key:'z:'+l.id,href:'#/zero/'+lv.id+'/'+l.id,title:l.title,sub:lv.title})));
+CUR.forEach(u=>u.lessons.forEach(l=>PATH.push({key:'c:'+u.n+':'+l.code,href:'#/cur/'+u.n+'/'+l.code,title:l.title,sub:'الوحدة '+u.n+' — '+u.title})));
+function isDone(k){return !!P.done[k];}
+function nextStep(){for(const p of PATH){if(!isDone(p.key))return p;}return null;}
+function doneCount(){return PATH.filter(p=>isDone(p.key)).length;}
+function level(){const a=P.ans.slice(-20); if(a.length<6)return 2; const acc=a.filter(x=>x.ok).length/a.length; return acc<0.5?1:acc<0.72?2:acc<0.88?3:4;}
+function lvlName(l){return ['مبتدئ','أساسي','متوسط','متقدم'][Math.max(1,l)-1];}
+
+/* ---------- القاموس ---------- */
+const DICT={};
+(function(){
+  CUR.forEach(u=>u.vocab.forEach(v=>{DICT[v.w.toLowerCase()]=v.ar;}));
+  ZERO.forEach(lv=>lv.lessons.forEach(l=>(l.vocab||[]).forEach(v=>{DICT[v.w.toLowerCase()]=v.ar;})));
+  Object.keys(DICT_EXTRA).forEach(k=>{const kk=k.toLowerCase(); if(!DICT[kk])DICT[kk]=DICT_EXTRA[k];});
+})();
+const IRR={went:'go',gone:'go',saw:'see',seen:'see',ate:'eat',eaten:'eat',took:'take',taken:'take',made:'make',had:'have',got:'get',gotten:'get',came:'come',said:'say',knew:'know',known:'know',thought:'think',gave:'give',given:'give',told:'tell',found:'find',bought:'buy',wrote:'write',written:'write',spoke:'speak',spoken:'speak',ran:'run',began:'begin',begun:'begin',felt:'feel',left:'leave',brought:'bring',built:'build',broke:'break',broken:'break',chose:'choose',chosen:'choose',drove:'drive',driven:'drive',fell:'fall',fallen:'fall',flew:'fly',flown:'fly',forgot:'forget',forgotten:'forget',grew:'grow',grown:'grow',heard:'hear',kept:'keep',led:'lead',lost:'lose',meant:'mean',met:'meet',paid:'pay',sold:'sell',sent:'send',spent:'spend',swam:'swim',threw:'throw',thrown:'throw',understood:'understand',wore:'wear',worn:'wear',won:'win',became:'become',held:'hold',stood:'stand',taught:'teach',lay:'lie',sat:'sit',slept:'sleep',felt2:'feel',was:'be',were:'be',is:'be',are:'be',am:'be',been:'be',has:'have',does:'do',did:'do',doing:'do',having:'have',being:'be',better:'good',best:'good',worse:'bad',worst:'bad'};
+function lookup(w){
+  let x=String(w||'').toLowerCase().replace(/[\u2019']/g,"'").replace(/^[^a-z]+|[^a-z]+$/g,'');
+  if(!x)return null;
+  const tries=[x];
+  if(IRR[x])tries.push(IRR[x]);
+  if(x.endsWith("'s"))tries.push(x.slice(0,-2));
+  if(/n't$/.test(x))tries.push(x.replace(/n't$/,''));
+  if(/'/.test(x))tries.push(x.split("'")[0]);
+  if(x.endsWith('ies'))tries.push(x.slice(0,-3)+'y');
+  if(x.endsWith('es'))tries.push(x.slice(0,-2));
+  if(x.endsWith('s'))tries.push(x.slice(0,-1));
+  if(x.endsWith('ing')){tries.push(x.slice(0,-3));tries.push(x.slice(0,-3)+'e');tries.push(x.slice(0,-4));}
+  if(x.endsWith('ed')){tries.push(x.slice(0,-2));tries.push(x.slice(0,-1));tries.push(x.slice(0,-3));}
+  if(x.endsWith('ly'))tries.push(x.slice(0,-2));
+  if(x.endsWith('er')){tries.push(x.slice(0,-2));tries.push(x.slice(0,-1));}
+  if(x.endsWith('est'))tries.push(x.slice(0,-3));
+  for(const t of tries){ if(t&&DICT[t])return {w:x,ar:DICT[t],hit:t}; }
+  return null;
+}
+
+/* ---------- الصوت ---------- */
+let VOICE=null;
+function pickVoice(){ try{const vs=window.speechSynthesis.getVoices()||[]; VOICE=vs.find(v=>/en-US|en_GB|en-GB/i.test(v.lang)&&/female|Samantha|Zira|Google US English/i.test(v.name))||vs.find(v=>/^en/i.test(v.lang))||null;}catch(e){} }
+if(window.speechSynthesis){pickVoice(); window.speechSynthesis.onvoiceschanged=pickVoice;}
+function speak(t){
+  if(!window.speechSynthesis){toast('المتصفح ده مابيدعمش النطق الصوتي. جرّب Chrome.');return;}
+  try{
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(String(t).replace(/<[^>]+>/g,''));
+    u.lang='en-US'; u.rate=0.92; if(VOICE)u.voice=VOICE;
+    window.speechSynthesis.speak(u);
+  }catch(e){toast('مش قادر أشغّل الصوت دلوقتي.');}
+}
+
+/* ---------- شيت الكلمة ---------- */
+function sheetHTML(){return '<div id="sheet" class="sheet" hidden><div class="sheet-in"><button class="x" id="sheetClose">✕</button><div id="sheetBody"></div></div></div>';}
+function openWord(w){
+  const d=lookup(w); const sheet=document.getElementById('sheet'); if(!sheet)return;
+  const body=document.getElementById('sheetBody');
+  let html='<div class="sw en">'+esc(w)+speakBtn(w)+'</div>';
+  if(d){ html+='<div class="sar">'+esc(d.ar)+'</div><div class="small muted">من قاموس المنهج والكلمات الشائعة</div>'; }
+  else{
+    html+='<div class="sar muted">الكلمة دي مش في القاموس المصغّر.</div>';
+    html+='<div class="btn-row"><button class="btn" id="aiWord">اشرحها بالذكاء الاصطناعي</button>';
+    html+='<button class="btn ghost" id="saveWord">احفظها في كلماتي</button></div>';
+    html+='<div id="aiWordOut" class="small"></div>';
+  }
+  html+='<div class="btn-row"><button class="btn ghost" id="saveWord2">أضف لكلماتي</button></div>';
+  body.innerHTML=html;
+  sheet.hidden=false;
+  const close=()=>{sheet.hidden=true;};
+  document.getElementById('sheetClose').onclick=close;
+  sheet.onclick=e=>{if(e.target===sheet)close();};
+  const sv=document.getElementById('saveWord2'); if(sv)sv.onclick=()=>{addWord(w,d?d.ar:'');close();};
+  const sv1=document.getElementById('saveWord'); if(sv1)sv1.onclick=()=>{addWord(w,'');close();};
+  const ai=document.getElementById('aiWord'); if(ai)ai.onclick=async()=>{
+    ai.disabled=true; document.getElementById('aiWordOut').textContent='بسأل…';
+    const r=await aiExplain(w);
+    document.getElementById('aiWordOut').innerHTML=r?('<div class="okbox">'+esc(r)+'</div>'):'<div class="warnbox">الخدمة مشغولة دلوقتي. جرّب بعد شوية، أو استخدم زر 🔊 للسماع.</div>';
+  };
+}
+function addWord(w,ar){
+  if(P.words.some(x=>x.w.toLowerCase()===w.toLowerCase())){toast('الكلمة محفوظة عندك بالفعل.');return;}
+  P.words.unshift({w:w,ar:ar,ts:Date.now()}); saveP(); toast('اتحفظت في كلماتي.');
+}
+function toast(msg){
+  let t=document.getElementById('toast');
+  if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t);}
+  t.textContent=msg; t.className='show';
+  clearTimeout(t._t); t._t=setTimeout(()=>{t.className='';},2200);
+}
+
+/* ---------- عناصر مشتركة ---------- */
+function navActive(r){document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===r));}
+function nextCard(){
+  const n=nextStep();
+  if(!n)return '<div class="card okbox">خلصت كل الدروس المتاحة. روح لصفحة «تقدمي» وابدأ تدريبًا ذكيًا، أو اكتب فقرة في صفحة التصحيح.</div>';
+  return '<a class="card cta" href="'+n.href+'"><b>الخطوة الجاية: '+esc(n.title)+'</b><span>'+esc(n.sub)+'</span></a>';
+}
+function crumb(items){return '<div class="kv small" style="margin-bottom:.6rem">'+items.map((it,i)=>it.href?('<a href="'+it.href+'">'+esc(it.t)+'</a>'):('<span>'+esc(it.t)+'</span>')).join(' <span>›</span> ')+'</div>';}
+function bar(a,b){return '<div class="progressbar"><i style="width:'+pct(a,b)+'%"></i></div>';}
+
+/* ---------- الراوتر ---------- */
+function go(){
+  const h=(location.hash||'#/').replace(/^#/,'').split('?')[0];
+  const p=h.split('/').filter(Boolean);
+  const app=document.getElementById('app');
+  window.scrollTo(0,0);
+  try{
+    if(p.length===0)viewHome(app);
+    else if(p[0]==='zero'&&p.length===1)viewZero(app);
+    else if(p[0]==='zero'&&p.length===2)viewLevel(app,p[1]);
+    else if(p[0]==='zero'&&p.length===3)viewZeroLesson(app,p[1],p[2]);
+    else if(p[0]==='cur'&&p.length===1)viewCur(app);
+    else if(p[0]==='cur'&&p.length===2)viewUnit(app,p[1]);
+    else if(p[0]==='cur'&&p.length===3)viewCurLesson(app,p[1],p[2]);
+    else if(p[0]==='sentences')viewSentences(app);
+    else if(p[0]==='sent'&&p.length===2)viewRung(app,p[1]);
+    else if(p[0]==='write')viewWrite(app);
+    else if(p[0]==='me')viewMe(app);
+    else if(p[0]==='practice')viewPractice(app);
+    else {app.innerHTML='<div class="card">الصفحة دي مش موجودة. <a href="#/">ارجع للرئيسية</a></div>';navActive('home');}
+  }catch(e){
+    app.innerHTML='<div class="card warnbox">حصل خطأ في عرض الصفحة. <a href="#/">ارجع للرئيسية</a></div>';
+    if(window.console)console.error(e);
+  }
+}
+
+/* ---------- الرئيسية ---------- */
+function viewHome(app){
+  navActive('home');
+  const n=nextStep(), dc=doneCount(), total=PATH.length, L=level();
+  let h='';
+  h+='<div class="hero"><h1>إنجليزي من الصفر — لحد منهج تانية بكالوريا</h1>';
+  h+='<p>لو مستواك ضعيف في الإنجليزي، ابدأ من أول حرف. ولو عندك أساس، روح على منهج تانية بكالوريا مباشرة. الاتنين في نفس الموقع، وكل درس فيه شرح وأسئلة بتفسّر سبب الخطأ.</p>';
+  h+='<div class="big-cta"><a class="cta" href="#/zero"><b>تعلم من الصفر</b><span>٥ مستويات · ١٨ درسًا · من الحروف للفقرة</span></a>';
+  h+='<a class="cta alt" href="#/cur"><b>منهج تانية بكالوريا</b><span>١٠ وحدات · ٥٠ درسًا · مفردات وقواعد وكتابة</span></a></div></div>';
+  h+='<div class="card"><div class="kv"><span>تقدمك: <b>'+num(dc)+'</b> من '+num(total)+' خطوة</span><span>مستواك الحالي: <b>'+lvlName(L)+'</b></span><span>نقطتك: <b>'+num(P.xp)+'</b></span></div>'+bar(dc,total)+'</div>';
+  if(n){h+='<div class="card flat"><div class="small muted">كمّل من هنا</div><a class="row" href="'+n.href+'"><span class="n">›</span><span class="t"><b>'+esc(n.title)+'</b><small>'+esc(n.sub)+'</small></span></a></div>';}
+  h+='<div class="sec-title"><h2>مسارك</h2><span class="muted">اضغط أي محطة</span></div><div class="chips">';
+  ZERO.forEach(lv=>{const d=lv.lessons.filter(l=>isDone('z:'+l.id)).length;h+='<a class="chip'+(d===lv.lessons.length?' ok':'')+'" href="#/zero/'+lv.id+'">'+esc(lv.n)+' · '+esc(lv.title)+' ('+num(d)+'/'+num(lv.lessons.length)+')</a>';});
+  h+='</div><div class="chips">';
+  CUR.forEach(u=>{const d=u.lessons.filter(l=>isDone('c:'+u.n+':'+l.code)).length;h+='<a class="chip'+(d===u.lessons.length?' ok':'')+'" href="#/cur/'+u.n+'">U'+num(u.n)+' ('+num(d)+'/'+num(u.lessons.length)+')</a>';});
+  h+='</div>';
+  h+='<div class="sec-title"><h2>إزاي الموقع بيشتغل</h2></div><div class="card"><ul>';
+  h+='<li>كل كلمة إنجليزية في الموقع قابلة للضغط: تفتح معناها بالعربي وتسمع نطقها.</li>';
+  h+='<li>كل درس فيه أسئلة، وكل إجابة غلط بيطلعلك تفسير سببها — مش مجرد «خطأ».</li>';
+  h+='<li>صفحة «صحّح كتابتك» بتصحح اللي بتكتبه وتشرح كل خطأ وتديك الجملة الصح.</li>';
+  h+='<li>المستوى بيتغير معاك: لما تجيب درجات أعلى الأسئلة تصعب، ولما تتعثر بترجع للأساس.</li></ul></div>';
+  h+='<div class="card flat small muted">مفيش تسجيل ومفيش حساب. تقدمك محفوظ في المتصفح ده وحده. النص اللي بتكتبه في صفحة التصحيح هو الحاجة الوحيدة اللي بتتبعت بره الجهاز، وبيرجع منه تصحيح.</div>';
+  h+='<div class="btn-row"><a class="btn primary" href="#/sentences">مسار الجملة (٦ درجات)</a><a class="btn" href="#/practice">تدريب ذكي (١٠ أسئلة)</a><a class="btn" href="#/write">صحّح كتابتك</a><a class="btn ghost" href="#/me">تقدمي</a></div>';
+  app.innerHTML=h;
+}
+
+/* ---------- من الصفر ---------- */
+function viewZero(app){
+  navActive('zero');
+  let h=crumb([{t:'الرئيسية',href:'#/'},{t:'من الصفر'}]);
+  h+='<h1>تعلم من الصفر</h1><p class="muted">خمسة مستويات بالترتيب. كل مستوى بيفترض إنك خلص اللي قبله.</p><div class="list">';
+  ZERO.forEach(lv=>{
+    const d=lv.lessons.filter(l=>isDone('z:'+l.id)).length;
+    h+='<a class="row'+(d===lv.lessons.length?' done':'')+'" href="#/zero/'+lv.id+'"><span class="n">'+esc(lv.n.replace('المستوى ',''))+'</span><span class="t"><b>'+esc(lv.title)+'</b><small>'+esc(lv.sub)+' · '+num(d)+'/'+num(lv.lessons.length)+'</small></span></a>';
+  });
+  h+='</div>'+nextCard();
+  app.innerHTML=h;
+}
+function viewLevel(app,id){
+  navActive('zero');
+  const lv=ZERO.find(x=>x.id===id); if(!lv){location.hash='#/zero';return;}
+  let h=crumb([{t:'الرئيسية',href:'#/'},{t:'من الصفر',href:'#/zero'},{t:lv.title}]);
+  h+='<h1>'+esc(lv.n)+': '+esc(lv.title)+'</h1><p class="muted">'+esc(lv.sub)+'</p><div class="list">';
+  lv.lessons.forEach((l,i)=>{
+    const k='z:'+l.id, d=P.done[k];
+    h+='<a class="row'+(d?' done':'')+'" href="#/zero/'+lv.id+'/'+l.id+'"><span class="n">'+(i+1)+'</span><span class="t"><b>'+esc(l.title)+'</b><small>'+esc(l.goal||'')+(d?' · تم ('+num(d.score)+'/'+num(d.total)+')':'')+'</small></span></a>';
+  });
+  h+='</div>'+nextCard();
+  app.innerHTML=h;
+}
+function vocabTable(list,limit){
+  let h='<table><tr><th>الكلمة</th><th>المعنى</th></tr>';
+  (limit?list.slice(0,limit):list).forEach(v=>{
+    h+='<tr><td class="w"><span class="w" data-w="'+esc(v.w)+'">'+esc(v.w)+'</span>'+speakBtn(v.w)+'</td><td>'+esc(v.ar)+'</td></tr>';
+  });
+  return h+'</table>';
+}
+function blockHTML(b){
+  if(b.t==='p')return '<p>'+esc(b.x)+'</p>';
+  if(b.t==='ul')return '<ul>'+b.items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>';
+  if(b.t==='table'){let h='<table><tr>'+b.head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr>';
+    b.rows.forEach(r=>{h+='<tr>'+r.map((c,ci)=>'<td'+(ci===0?' class="w"':'')+'>'+(ci===0?wrapEn(c):esc(c))+'</td>').join('')+'</tr>';});return h+'</table>';}
+  if(b.t==='alpha'){
+    const A='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+    const snd={A:'إيه/أ',B:'بـ',C:'كـ/سـ',D:'د',E:'إ/ي',F:'ف',G:'جـ',H:'هـ',I:'إي/آي',J:'ج',K:'كـ',L:'ل',M:'م',N:'ن',O:'أو',P:'بـ (مهموس)',Q:'كو',R:'ر',S:'س',T:'ت',U:'أ/يو',V:'ڤ',W:'و',X:'كس',Y:'ي',Z:'ز'};
+    const ex={A:'apple تفاحة',B:'book كتاب',C:'cat قطة',D:'dog كلب',E:'egg بيضة',F:'fish سمكة',G:'go يروح',H:'house بيت',I:'ink حبر',J:'jump ينط',K:'key مفتاح',L:'lion أسد',M:'man راجل',N:'nose مناخير',O:'orange برتقانة',P:'pen قلم',Q:'queen ملكة',R:'red أحمر',S:'sun شمس',T:'table ترابيزة',U:'up فوق',V:'van عربية',W:'water ميه',X:'box صندوق',Y:'yes أيوه',Z:'zoo حديقة حيوان'};
+    let h='<table><tr><th>الحرف</th><th>صوته</th><th>كلمة</th></tr>';
+    A.forEach(c=>{h+='<tr><td class="w">'+c+speakBtn(c.toLowerCase())+'</td><td>'+esc(snd[c])+'</td><td>'+wrapEn(ex[c].split(' ')[0])+' <span class="muted small">'+esc(ex[c].split(' ').slice(1).join(' '))+'</span></td></tr>';});
+    return h+'</table>';
+  }
+  return '';
+}
+function viewZeroLesson(app,lvId,lid){
+  navActive('zero');
+  const lv=ZERO.find(x=>x.id===lvId); const l=lv&&lv.lessons.find(x=>x.id===lid);
+  if(!l){location.hash='#/zero';return;}
+  const key='z:'+l.id; const i=lv.lessons.indexOf(l); const nx=lv.lessons[i+1];
+  let h=crumb([{t:'من الصفر',href:'#/zero'},{t:lv.title,href:'#/zero/'+lv.id},{t:l.title}]);
+  h+='<h1>'+esc(l.title)+'</h1><p class="muted">'+esc(l.goal||'')+'</p>';
+  h+='<div class="card">'+l.blocks.map(blockHTML).join('')+'</div>';
+  if(l.ex&&l.ex.length){h+='<div class="card"><h3>أمثلة مسموعة</h3>';l.ex.forEach(e=>{h+='<div class="ex">'+enBox(e.en)+speakBtn(e.en)+copyBtn(e.en)+'<div class="ar">'+esc(e.ar)+'</div></div>';});h+='</div>';}
+  if(l.vocab&&l.vocab.length){h+='<div class="card"><h3>مفردات الدرس</h3>'+vocabTable(l.vocab)+'</div>';}
+  const qs=(l.quiz||[]).concat(autoVocabQ(l.vocab||[],2,'vocab-'+l.id));
+  h+='<div class="card"><h3>أسئلة الدرس</h3><p class="small muted">كل إجابة بتطلعلك تفسيرها.</p><div id="quiz-'+key+'">'+quizHTML(qs,key)+'</div></div>';
+  h+='<div class="card flat"><h3>طبّق اللي اتعلمته</h3><p class="small">اكتب ٣ جمل بالإنجليزي بالكلمات الجديدة، والموقع يصححهم ويشرح كل خطأ.</p><a class="btn primary" href="#/write?t='+encodeURIComponent(l.title)+'">صحّح كتابتي</a></div>';
+  if(nx)h+='<a class="card cta" href="#/zero/'+lv.id+'/'+nx.id+'"><b>الدرس الجاي: '+esc(nx.title)+'</b><span>'+esc(nx.goal||'')+'</span></a>';
+  else h+=nextCard();
+  app.innerHTML=h; mountQuiz(key,qs);
+}
+
+/* ---------- المنهج ---------- */
+function unitOf(n){const b=CUR[Number(n)-1]; if(!b)return null; return {base:b,ex:(EXTRA_A[n]||EXTRA_B[n]||{})};}
+function viewCur(app){
+  navActive('cur');
+  let h=crumb([{t:'الرئيسية',href:'#/'},{t:'منهج تانية بكالوريا'}]);
+  h+='<h1>منهج تانية بكالوريا</h1><p class="muted">١٠ وحدات بمفهوم واحد لكل وحدة، ومفردات وقواعد وكتابة من كتاب الوزارة. كل وحدة وكل درس فيه صفحة مذاكرة وأسئلة.</p><div class="list">';
+  CUR.forEach(u=>{
+    const d=u.lessons.filter(l=>isDone('c:'+u.n+':'+l.code)).length;
+    h+='<a class="row'+(d===u.lessons.length?' done':'')+'" href="#/cur/'+u.n+'"><span class="n">U'+u.n+'</span><span class="t"><b class="en">'+esc(u.title)+'</b><small>'+esc(u.concept)+' · '+num(d)+'/'+num(u.lessons.length)+' دروس</small></span></a>';
+  });
+  h+='</div>'+nextCard();
+  app.innerHTML=h;
+}
+function viewUnit(app,n){
+  navActive('cur');
+  const U=unitOf(n); if(!U){location.hash='#/cur';return;}
+  const b=U.base, ex=U.ex;
+  let h=crumb([{t:'المنهج',href:'#/cur'},{t:'الوحدة '+b.n}]);
+  h+='<h1 class="en">Unit '+b.n+' — '+esc(b.title)+'</h1>';
+  h+='<div class="chips"><span class="chip">المفهوم: '+esc(b.concept)+'</span><span class="chip">'+esc(b.sections)+'</span></div>';
+  if(ex.intro)h+='<p>'+esc(ex.intro)+'</p>';
+  h+='<div class="list">';
+  b.lessons.forEach((l,i)=>{
+    const k='c:'+b.n+':'+l.code, d=P.done[k];
+    h+='<a class="row'+(d?' done':'')+'" href="#/cur/'+b.n+'/'+l.code+'"><span class="n">'+esc(l.code)+'</span><span class="t"><b class="en">'+esc(l.title)+'</b><small>'+esc(l.section)+' · ص '+esc(l.pages)+(d?' · تم ('+num(d.score)+'/'+num(d.total)+')':'')+'</small></span></a>';
+  });
+  h+='</div>';
+  if(ex.grammar&&ex.grammar.length){h+='<div class="sec-title"><h2>قواعد الوحدة</h2></div>';
+    ex.grammar.forEach(g=>{h+='<details><summary>'+esc(g.t)+'</summary><p>'+esc(g.ar)+'</p><table><tr><th>التركيب</th><th>مثال</th></tr>'+g.rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+enBox(r[1])+'</td></tr>').join('')+'</table>'+(g.warn?'<div class="warnbox">'+esc(g.warn)+'</div>':'')+'</details>';});}
+  if(b.vocab&&b.vocab.length){h+='<div class="card"><h3>مفردات الوحدة ('+num(b.vocab.length)+' كلمة)</h3><p class="small muted">اضغط أي كلمة تسمع نطقها وتشوف معناها.</p>'+vocabTable(b.vocab)+'</div>';}
+  if(ex.writing){const w=ex.writing;
+    h+='<div class="card"><h3>الكتابة: '+esc(w.task)+'</h3><p class="small muted">المطلوب: '+esc(w.words)+' كلمة.</p>';
+    h+='<div class="chips">'+w.frame.map(f=>'<span class="chip">'+esc(f)+'</span>').join('')+'</div>';
+    h+='<div class="okbox small">'+esc(w.tip)+'</div><div class="btn-row"><a class="btn primary" href="#/write?t='+encodeURIComponent('Unit '+b.n+': '+w.task)+'">اكتبها هنا وصححها</a></div></div>';}
+  const qs=(ex.quiz||[]).concat(autoVocabQ(b.vocab||[],4,'unit-'+b.n));
+  h+='<div class="card"><h3>أسئلة الوحدة</h3><div id="quiz-c:'+b.n+'">'+quizHTML(qs,'c:'+b.n)+'</div></div>';
+  h+=nextCard();
+  app.innerHTML=h; mountQuiz('c:'+b.n,qs);
+}
+function viewCurLesson(app,n,code){
+  navActive('cur');
+  const U=unitOf(n); if(!U){location.hash='#/cur';return;}
+  const b=U.base, ex=U.ex;
+  const l=b.lessons.find(x=>x.code===code); if(!l){location.hash='#/cur/'+n;return;}
+  const note=(ex.lessons||{})[code]||{};
+  const key='c:'+b.n+':'+l.code, i=b.lessons.indexOf(l), nx=b.lessons[i+1];
+  let h=crumb([{t:'المنهج',href:'#/cur'},{t:'Unit '+b.n,href:'#/cur/'+b.n},{t:l.code}]);
+  h+='<h1 class="en">'+esc(l.code)+' — '+esc(l.title)+'</h1>';
+  h+='<div class="kv small"><span>القسم: <b class="en">'+esc(l.section)+'</b></span><span>صفحات الكتاب: <b>'+esc(l.pages)+'</b></span><span>المفهوم: <b>'+esc(b.concept)+'</b></span></div>';
+  h+='<div class="card">';
+  if(note.note)h+='<p>'+esc(note.note)+'</p>';
+  else h+='<p>درس من الوحدة '+b.n+' تحت مفهوم '+esc(b.concept)+'. راجع مفردات الوحدة وقواعدها قبل الأسئلة.</p>';
+  if(note.key&&note.key.length){h+='<h3>عبارات ومصطلحات الدرس</h3><table><tr><th>المصطلح</th><th>المعنى</th></tr>'+note.key.map(k=>'<tr><td class="w">'+wrapEn(k.en)+speakBtn(k.en)+'</td><td>'+esc(k.ar)+'</td></tr>').join('')+'</table>';}
+  h+='</div>';
+  if(ex.grammar&&ex.grammar.length){h+='<div class="card"><h3>قواعد الوحدة</h3>'+ex.grammar.map(g=>'<details><summary>'+esc(g.t)+'</summary><p>'+esc(g.ar)+'</p><table><tr><th>التركيب</th><th>مثال</th></tr>'+g.rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+enBox(r[1])+'</td></tr>').join('')+'</table>'+(g.warn?'<div class="warnbox">'+esc(g.warn)+'</div>':'')+'</details>').join('')+'</div>';}
+  if(b.vocab&&b.vocab.length){h+='<div class="card"><h3>مفردات من الوحدة</h3>'+vocabTable(b.vocab,10)+'<a class="small" href="#/cur/'+b.n+'">كل مفردات الوحدة ←</a></div>';}
+  const qs=autoVocabQ(b.vocab||[],3,'les-'+b.n+'-'+code);
+  h+='<div class="card"><h3>أسئلة الدرس</h3><div id="quiz-'+key+'">'+quizHTML(qs,key)+'</div></div>';
+  h+='<div class="card flat"><h3>مهمة كتابة</h3><p class="small">اكتب ٣–٤ جمل عن '+esc(l.title)+' بالإنجليزي، وصححها هنا.</p><a class="btn primary" href="#/write?t='+encodeURIComponent(l.code+' '+l.title)+'">صحّح كتابتي</a></div>';
+  if(nx)h+='<a class="card cta" href="#/cur/'+b.n+'/'+nx.code+'"><b>الدرس الجاي: '+esc(nx.code)+' '+esc(nx.title)+'</b><span>'+esc(nx.section)+'</span></a>';
+  else h+='<a class="card cta" href="#/cur/'+b.n+'"><b>أسئلة الوحدة</b><span>راجع الوحدة كلها</span></a>';
+  app.innerHTML=h; mountQuiz(key,qs);
+}
+
+;
+/* ==== app-quiz.js ==== */
+/* محرك الأسئلة: تفسير لكل اختيار + تتبع + تدريب ذكي */
+function seeded(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return function(){h+=0x6D2B79F5;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296;};}
+function shuffle(arr,rnd){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function shortAr(s){return String(s||'').split('—')[0].split('/')[0].trim();}
+
+function autoVocabQ(list,n,salt){
+  if(!list||!list.length)return [];
+  const rnd=seeded(salt||'x');
+  const pool=shuffle(list.filter(v=>v&&v.w&&v.ar),rnd);
+  const out=[];
+  for(let i=0;i<n&&i<pool.length;i++){
+    const v=pool[i]; const type=i%3;
+    const others=shuffle(pool.filter(x=>x.w!==v.w),rnd).slice(0,2);
+    if(others.length<2)break;
+    if(type===0){
+      const opts=shuffle([v].concat(others),rnd);
+      out.push({q:'إيه معنى الكلمة دي؟', qen:v.w, opts:opts.map(o=>shortAr(o.ar)), a:opts.indexOf(v),
+        why:opts.map(o=>o===v?('صح: '+v.ar+(v.en?' — '+v.en:'')):('غلط: ده معنى «'+o.w+'»، مش «'+v.w+'».')),
+        skill:'vocab', d:1});
+    } else if(type===1){
+      const opts=shuffle([v].concat(others),rnd);
+      out.push({q:'أنهي كلمة معناها: '+shortAr(v.ar)+'؟', opts:opts.map(o=>o.w), a:opts.indexOf(v),
+        why:opts.map(o=>o===v?('صح: '+v.w+' = '+v.ar):('غلط: «'+o.w+'» معناها '+shortAr(o.ar)+'.')),
+        skill:'vocab', d:2});
+    } else {
+      if(!v.en)continue;
+      const opts=shuffle([v].concat(others),rnd);
+      out.push({q:'الكلمة اللي معناها: '+v.en, opts:opts.map(o=>o.w), a:opts.indexOf(v),
+        why:opts.map(o=>o===v?('صح: '+v.w+' — '+v.en):('غلط: «'+o.w+'» معناها '+shortAr(o.ar)+'.')),
+        skill:'vocab', d:3});
+    }
+  }
+  return out;
+}
+
+function quizHTML(qs,id){
+  let h='';
+  qs.forEach((q,i)=>{
+    const qen=q.qen?('<div class="qen">'+wrapEn(q.qen)+speakBtn(q.qen)+'</div>'):'';
+    h+='<div class="q" data-i="'+i+'"><div class="qt">'+num(i+1)+'. '+esc(q.q)+'</div>'+qen;
+    q.opts.forEach((o,j)=>{
+      const isEn=/^[\x00-\x7F\s'’\-.!?,;:]+$/.test(String(o))&&/[A-Za-z]/.test(String(o));
+      h+='<button class="opt'+(isEn?' en':'')+'" data-o="'+j+'">'+esc(o)+'</button>';
+    });
+    h+='<div class="whybox" hidden></div></div>';
+  });
+  h+='<div class="scoreline small muted" id="score-'+esc(id)+'"></div>';
+  return h;
+}
+
+const QSTATE={};
+function mountQuiz(id,qs){
+  QSTATE[id]={qs:qs,ans:{},done:false};
+  const root=document.getElementById('quiz-'+id);
+  if(!root)return;
+  root.addEventListener('click',e=>{
+    const btn=e.target.closest('.opt'); if(!btn)return;
+    const qEl=btn.closest('.q'); if(!qEl)return;
+    const i=Number(qEl.dataset.i), j=Number(btn.dataset.o);
+    const st=QSTATE[id]; if(!st||st.ans[i]!==undefined)return;
+    const q=st.qs[i];
+    st.ans[i]=j;
+    const ok=j===q.a;
+    qEl.querySelectorAll('.opt').forEach(b=>{
+      const k=Number(b.dataset.o); b.disabled=true;
+      if(k===q.a)b.classList.add('right');
+      if(k===j&&!ok)b.classList.add('wrong');
+    });
+    const why=qEl.querySelector('.whybox');
+    let txt='';
+    const clean=t=>String(t||'').replace(/^\s*(غلط|صح)\s*[:：]\s*/,'');
+    if(ok){ txt='<div class="why"><b>صح.</b> '+esc(clean((q.why&&q.why[j])||''))+'</div>'; }
+    else{
+      txt='<div class="why bad"><b>غلط.</b> '+esc(clean((q.why&&q.why[j])||'راجع القاعدة في الدرس.'))+'</div>';
+      txt+='<div class="why"><b>الصح:</b> '+esc(q.opts[q.a])+' — '+esc(clean((q.why&&q.why[q.a])||''))+'</div>';
+    }
+    why.hidden=false; why.innerHTML=txt;
+    record(q.skill||'grammar',q.d||2,ok);
+    const answered=Object.keys(st.ans).length;
+    const right=Object.keys(st.ans).filter(k=>st.ans[k]===st.qs[k].a).length;
+    const sl=document.getElementById('score-'+id);
+    if(sl)sl.innerHTML='جاوبت '+num(answered)+' من '+num(st.qs.length)+' · صح '+num(right);
+    if(answered===st.qs.length)finishQuiz(id,right,st.qs.length,root);
+  });
+}
+
+function finishQuiz(id,score,total,root){
+  const st=QSTATE[id]; if(!st||st.done)return; st.done=true;
+  const old=P.done[id];
+  if(!old||score>old.score)P.done[id]={score:score,total:total,ts:Date.now()};
+  P.xp+=score*5; saveP();
+  const p=pct(score,total);
+  let msg=p>=80?'مستواك بيتحسن. الأسئلة الجاية هتكون أصعب شوية.':(p>=50?'كويس، بس راجع الأخطاء اللي فوق قبل ما تكمل.':'محتاج ترجع للشرح فوق. اقرا القاعدة تاني وبعدين جرّب.');
+  const box=document.createElement('div');
+  box.className=p>=80?'card okbox':'card warnbox';
+  box.innerHTML='<b>نتيجتك: '+num(score)+' من '+num(total)+' ('+num(p)+'%)</b><div class="small" style="margin:.3rem 0">'+esc(msg)+'</div>';
+  const n=nextStep();
+  if(n)box.innerHTML+='<a class="btn primary" href="'+n.href+'">الخطوة الجاية: '+esc(n.title)+'</a>';
+  else box.innerHTML+='<a class="btn primary" href="#/practice">تدريب ذكي</a>';
+  root.parentNode.insertBefore(box,root.nextSibling);
+}
+
+function record(skill,d,ok){
+  P.ans.push({s:skill,d:d,ok:ok?1:0,t:Date.now()});
+  if(P.ans.length>200)P.ans=P.ans.slice(-200);
+  const sk=P.skills[skill]||(P.skills[skill]=[0,0]);
+  sk[1]++; if(ok){sk[0]++;P.xp+=10;}else{P.xp+=2;}
+  saveP();
+}
+function weakestSkill(){
+  const s=P.skills; let best='vocab',worst=2;
+  Object.keys(s).forEach(k=>{const t=s[k][1]; if(t>=3){const a=s[k][0]/t; if(a<worst){worst=a;best=k;}}});
+  return best;
+}
+function allQuestions(){
+  const out=[];
+  ZERO.forEach(lv=>lv.lessons.forEach(l=>{
+    (l.quiz||[]).forEach(q=>out.push(q));
+    autoVocabQ(l.vocab||[],2,'p-'+l.id).forEach(q=>out.push(q));
+  }));
+  CUR.forEach(u=>{
+    const ex=EXTRA_A[u.n]||EXTRA_B[u.n]||{};
+    (ex.quiz||[]).forEach(q=>out.push(q));
+    autoVocabQ(u.vocab||[],3,'p-u'+u.n).forEach(q=>out.push(q));
+  });
+  return out;
+}
+function viewPractice(app){
+  navActive('home');
+  const L=level(), weak=weakestSkill();
+  const pool=allQuestions();
+  const near=pool.filter(q=>Math.abs((q.d||2)-L)<=1);
+  const rnd=seeded('p'+Date.now());
+  const weakFirst=shuffle(near.filter(q=>(q.skill||'grammar')===weak),rnd);
+  const rest=shuffle(near.filter(q=>(q.skill||'grammar')!==weak),rnd);
+  const qs=weakFirst.concat(rest).slice(0,10);
+  let h=crumb([{t:'الرئيسية',href:'#/'},{t:'تدريب ذكي'}]);
+  h+='<h1>تدريب ذكي</h1><p class="muted">مستواك الحالي: <b>'+lvlName(L)+'</b> · بندرب أكتر على: <b>'+({vocab:'المفردات',grammar:'القواعد',writing:'الكتابة',reading:'القراءة'}[weak]||'المفردات')+'</b></p>';
+  if(!qs.length){h+='<div class="card warnbox">مفيش أسئلة كفاية لمستواك دلوقتي. ابدأ بدرس من المستوى الأول.</div>';app.innerHTML=h;return;}
+  h+='<div class="card"><div id="quiz-practice">'+quizHTML(qs,'practice')+'</div></div>'+nextCard();
+  app.innerHTML=h; mountQuiz('practice',qs);
+}
+
+;
+/* ==== app-sent.js ==== */
+/* مسار الجملة: من جملة بسيطة صح لجملة طويلة متدفقة لفقرة قصيرة.
+   التصحيح لحظي أثناء الكتابة: قواعد محلية + تفسير عربي + النسخة الأفضل. */
+
+const VERBS=['am','is','are','was','were','be','been','have','has','had','do','does','did','go','goes','went','make','makes','made','like','likes','want','wants','need','needs','study','studies','play','plays','learn','learns','live','lives','work','works','eat','eats','read','reads','write','writes','think','thinks','help','helps','use','uses','see','saw','get','gets','give','gives','take','takes','find','finds','keep','keeps','start','starts','stop','stops','try','tries','feel','feels','become','becomes','show','shows','lead','leads','allow','allows','cause','causes','improve','improves','reduce','reduces','protect','protects','change','changes','grow','grows','build','builds','create','creates','decide','decides','believe','believes','agree','agrees','explain','explains','mean','means','matter','matters','affect','affects','increase','increases','provide','provides','include','includes','depend','depends','happen','happens','seem','seems','cost','costs','help','helps','turn','turns','move','moves','carry','carries','hold','holds','share','shares','join','joins','choose','chooses','compare','compares','solve','solves','manage','manages','organise','organises','organize','organizes','plan','plans','prepare','prepares','practise','practises','repeat','repeats','remember','remembers','forget','forgets','notice','notices','realise','realises','realize','realizes','avoid','avoids','offer','offers','require','requires','prevent','prevents','support','supports','argue','argues','suggest','suggests','discuss','discusses','describe','describes','develop','develops','produce','produces','consume','consumes','spend','spends','save','saves','waste','wastes','last','lasts','fit','fits','matter','matters','seem','seems','sound','sounds','look','looks','watch','watches','listen','listens','speak','speaks','talk','talks','tell','tells','say','says','ask','asks','answer','answers','know','knows','understand','understands','learn','learns','teach','teaches','keep','keeps','begin','begins','finish','finishes','continue','continues','return','returns','arrive','arrives','leave','leaves','stay','stays','visit','visits','meet','meets','bring','brings','buy','buys','pay','pays','sell','sells','send','sends','put','puts','cut','cuts','let','lets','run','runs','walk','walks','drive','drives','travel','travels','swim','swims','sleep','sleeps','wake','wakes','cook','cooks','clean','cleans','wash','washes','wear','wears','open','opens','close','closes','call','calls','build','builds','break','breaks','fix','fixes','repair','repairs','reuse','reuses','recycle','recycles'];
+const SUBORD=['because','although','though','when','while','if','unless','since','after','before','that','which','who','whose','where','so that','even though','as soon as','whereas','despite','in order to'];
+const COORD=['and','but','or','so','yet','for','nor'];
+
+const RUNGS=[
+ {id:'s1',title:'الدرجة ١: جملة بسيطة صحيحة',sub:'فاعل + فعل + باقي الجملة، حرف كبير في الأول ونقطة في الآخر.',
+  lesson:'أي جملة إنجليزية محتاجة فعل. «My school big» غلط لأن مفيش فعل: إما My school is big أو My school has a big yard. وبعد كده: أول الجملة حرف كبير، وآخرها نقطة.',
+  drills:[
+   {id:'s1d1',task:'اكتب جملة عن مدرستك فيها فعل be.',hint:'My school is ...',min:4},
+   {id:'s1d2',task:'اكتب جملة عن شيء بتحبه.',hint:'I like ...',min:4},
+   {id:'s1d3',task:'اكتب جملة عن صاحبك (he) وفيها فعل مضارع.',hint:'My friend plays ...',min:5},
+   {id:'s1d4',task:'اكتب جملة عن يومك أمس (ماضي).',hint:'Yesterday I ...',min:5},
+   {id:'s1d5',task:'اكتب جملة فيها مكان وزمان.',hint:'I study English at home every evening.',min:6}
+  ]},
+ {id:'s2',title:'الدرجة ٢: جملة أطول بتفاصيل',sub:'تضيف صفة أو ظرف أو سبب صغير، والجملة تفضل بسيطة وواضحة.',
+  lesson:'الجملة تبقى أطول لما تضيف تفصيل: صفة قبل الاسم (a quiet library)، أو ظرف (quickly, every day, in the morning)، أو عبارة مكان (near my house). المهم إنك ما تكسرش الترتيب: الفاعل، الفعل، وبعدهم التفاصيل.',
+  drills:[
+   {id:'s2d1',task:'اكتب جملة فيها صفة وظرف معًا.',hint:'My sister reads interesting books quietly.',min:7},
+   {id:'s2d2',task:'اكتب جملة عن مكان بتذاكر فيه.',hint:'I study in a small room near the kitchen.',min:7},
+   {id:'s2d3',task:'اكتب جملة فيها رقم ووقت.',hint:'I have three English lessons every week.',min:7},
+   {id:'s2d4',task:'اكتب جملة تصف مشكلة عندك في الإنجليزي.',hint:'I find long sentences difficult because ...',min:8}
+  ]},
+ {id:'s3',title:'الدرجة ٣: الجملة المركبة',sub:'تجمع جملتين بأداة ربط: and, but, so, or.',
+  lesson:'الجملة المركبة = جملتين كاملتين + أداة ربط. and للإضافة، but للتناقض، so للنتيجة، or للاختيار. لازم كل جزء يبقى جملة كاملة لوحده: «I was tired, so I went to bed» — الجزء الأول جملة والجزء التاني جملة.',
+  drills:[
+   {id:'s3d1',task:'اجمع جملتين بـ and.',hint:'I like English, and I practise it every day.',min:9},
+   {id:'s3d2',task:'اكتب جملة فيها تناقض بـ but.',hint:'The lesson is long, but it is useful.',min:9},
+   {id:'s3d3',task:'اكتب جملة فيها نتيجة بـ so.',hint:'I forgot my book, so I shared with my friend.',min:9},
+   {id:'s3d4',task:'اكتب جملة فيها اختيار بـ or.',hint:'You can study at home, or you can join a study group.',min:9}
+  ]},
+ {id:'s4',title:'الدرجة ٤: الجملة المعقدة',sub:'جملة رئيسية + جملة تابعة بـ because, although, when, if, which, who.',
+  lesson:'الجملة المعقدة بتوصل فكرة بفكرة تانية مش متساوية معاها. أدواتها: because (سبب)، although (تنازل)، when (وقت)، if (شرط)، which/who (وصف). الجملة التابعة ما تقفش لوحدها: «Because I was tired» لوحدها ناقصة.',
+  drills:[
+   {id:'s4d1',task:'اكتب جملة سبب بـ because.',hint:'I study every day because I want to write well.',min:10},
+   {id:'s4d2',task:'اكتب جملة تنازل بـ although.',hint:'Although English is difficult, I enjoy it.',min:10},
+   {id:'s4d3',task:'اكتب جملة شرط بـ if.',hint:'If you practise daily, you will improve.',min:10},
+   {id:'s4d4',task:'اكتب جملة فيها which أو who.',hint:'My teacher, who speaks slowly, explains everything.',min:10}
+  ]},
+ {id:'s5',title:'الدرجة ٥: جملة طويلة متدفقة',sub:'١٨ كلمة أو أكتر، وفيها أكتر من فكرة وأداة ربط واحدة.',
+  lesson:'الجملة الطويلة الحلوة مش كلمات متراكمة: هي فكرة رئيسية، وبعدها تفصيل أو سبب، وبتترابط بأداة. مثال من المنهج: «Although social media may affect some teenagers’ confidence, the studies suggest that the effect depends on how much time they spend online.»',
+  drills:[
+   {id:'s5d1',task:'اكتب جملة ١٨ كلمة على الأقل عن السوشيال ميديا، فيها although أو because.',hint:'Although ... , the studies suggest that ...',min:18},
+   {id:'s5d2',task:'اكتب جملة طويلة عن التعليم الفني أو المهارات، فيها which أو that.',hint:'Vocational education, which ... , gives students ...',min:18},
+   {id:'s5d3',task:'اكتب جملة طويلة عن البيئة، فيها because of أو so that.',hint:'Many cities are investing in public transport because ...',min:18}
+  ]},
+ {id:'s6',title:'الدرجة ٦: فقرة قصيرة',sub:'٣–٥ جمل: جملة رئيسية، دعم، وخلاصة.',
+  lesson:'الفقرة مش جمل ورا بعض. جملة أولى تقول الفكرة، وجملتين أو تلاتة يدعموها بمثال أو سبب، وجملة أخيرة تقفل. استعمل أدوات: Firstly, For example, However, Therefore.',
+  drills:[
+   {id:'s6d1',task:'اكتب فقرة ٣ جمل عن يومك في المدرسة.',hint:'My school day starts early. First, ... For these reasons, ...',min:25},
+   {id:'s6d2',task:'اكتب فقرة ٣ جمل: رأيك في وقت الشاشة.',hint:'In my opinion, ... This is because ... Therefore, ...',min:25},
+   {id:'s6d3',task:'اكتب فقرة ٣ جمل: مشكلة في حيّك وحل.',hint:'One problem in my area is ... A practical solution would be ...',min:25}
+  ]}
+];
+
+function words(t){return (t.trim().match(/[A-Za-z][A-Za-z'’\-]*/g)||[]);}
+function sentences(t){return t.split(/[.!?]+/).map(s=>s.trim()).filter(Boolean);}
+function countVerbs(t){const ws=words(t).map(w=>w.toLowerCase());return ws.filter(w=>VERBS.indexOf(w)>=0).length;}
+function hasAny(t,list){const low=' '+t.toLowerCase()+' ';return list.some(k=>low.indexOf(' '+k+' ')>=0);}
+function gradeCheck(text,rungId){
+  const out={issues:[],notes:[]};
+  const w=words(text).length, ss=sentences(text);
+  const base=ruleCorrect(text);
+  base.issues.forEach(i=>out.issues.push({why:i.why,wrong:i.wrong,right:i.right}));
+  if(w<3)out.notes.push('اكتب جملة كاملة على الأقل (٣ كلمات).');
+  if(countVerbs(text)===0&&w>2){out.verbMissing=true;out.issues.push({why:'الجملة ناقصة فعل. الإنجليزي محتاج فعل في كل جملة: is / has / likes / went… ضيف الفعل بعد الفاعل مباشرة.',wrong:'',right:''});}
+  ss.forEach(s=>{
+    const n=words(s).length;
+    if(n>34)out.issues.push({why:'الجملة دي '+n+' كلمة، وده طويل على قارئ. قسّمها لجملتين.',wrong:'',right:''});
+  });
+  const rung=RUNGS.find(r=>r.id===rungId)||{};
+  const need=rungId;
+  if(need==='s3'&&!hasAny(text,COORD))out.notes.push('الدرجة دي محتاجة أداة ربط: and / but / so / or.');
+  if(need==='s4'&&!hasAny(text,SUBORD))out.notes.push('الدرجة دي محتاجة أداة ربط تابعة: because / although / when / if / which / who.');
+  if(need==='s5'){
+    if(!hasAny(text,SUBORD.concat(COORD)))out.notes.push('ضيف أداة ربط واحدة على الأقل عشان الجملة تترابط.');
+    if(w<16)out.notes.push('لسه الجملة قصيرة ('+w+' كلمة). الهدف ١٨ كلمة بأفكار مترابطة، مش حشو.');
+  }
+  if(need==='s6'){
+    if(ss.length<3)out.notes.push('الفقرة محتاجة ٣ جمل على الأقل.');
+    if(!hasAny(text,['first','firstly','second','finally','therefore','however','for example','in conclusion']))out.notes.push('ضيف أداة ترتيب: Firstly / For example / Therefore.');
+  }
+  return {corrected:base.corrected,issues:out.issues,notes:out.notes,words:w,sentences:ss.length,verbMissing:!!out.verbMissing};
+}
+
+function viewSentences(app){
+  navActive('sent');
+  let h=crumb([{t:'الرئيسية',href:'#/'},{t:'مسار الجملة'}]);
+  h+='<h1>مسار الجملة</h1><p class="muted">من جملة بسيطة صحيحة لجملة طويلة متدفقة لفقرة قصيرة. التصحيح بيشتغل وانت بتكتب، وكل خطأ بيطلعلك سببه والنسخة الأفضل.</p>';
+  h+='<div class="list">';
+  RUNGS.forEach((r,i)=>{
+    const done=(r.drills||[]).filter(d=>P.done['s:'+d.id]).length;
+    h+='<a class="row'+(done===r.drills.length?' done':'')+'" href="#/sent/'+r.id+'"><span class="n">'+num(i+1)+'</span><span class="t"><b>'+esc(r.title)+'</b><small>'+esc(r.sub)+' · '+num(done)+'/'+num(r.drills.length)+'</small></span></a>';
+  });
+  h+='</div>'+nextCard();
+  app.innerHTML=h;
+}
+
+function viewRung(app,id){
+  navActive('sent');
+  const r=RUNGS.find(x=>x.id===id); if(!r){location.hash='#/sentences';return;}
+  const i=RUNGS.indexOf(r), nx=RUNGS[i+1];
+  let h=crumb([{t:'مسار الجملة',href:'#/sentences'},{t:r.title}]);
+  h+='<h1>'+esc(r.title)+'</h1><p class="muted">'+esc(r.sub)+'</p>';
+  h+='<div class="card"><p>'+esc(r.lesson)+'</p></div>';
+  r.drills.forEach((d,k)=>{
+    h+='<div class="card" id="drill-'+d.id+'"><h3>'+num(k+1)+'. '+esc(d.task)+'</h3>';
+    h+='<div class="small muted en">'+wrapEn(d.hint)+speakBtn(d.hint)+'</div>';
+    h+='<textarea class="sent-in" data-d="'+d.id+'" data-r="'+r.id+'" data-min="'+d.min+'" placeholder="Write your sentence here..."></textarea>';
+    h+='<div class="kv small" style="margin-top:.35rem"><span>كلمات: <b data-wc="'+d.id+'">'+num(0)+'</b></span><span data-st="'+d.id+'"></span></div>';
+    h+='<div class="sent-out" id="out-'+d.id+'"></div>';
+    h+='<div class="btn-row"><button class="btn" data-ai="'+d.id+'">تصحيح أعمق بالذكاء الاصطناعي</button></div></div>';
+  });
+  if(nx)h+='<a class="card cta" href="#/sent/'+nx.id+'"><b>الدرجة الجاية: '+esc(nx.title)+'</b><span>'+esc(nx.sub)+'</span></a>';
+  else h+=nextCard();
+  app.innerHTML=h;
+
+  document.querySelectorAll('.sent-in').forEach(ta=>{
+    let tmr=null;
+    const run=()=>{
+      const d=r.drills.find(x=>x.id===ta.dataset.d);
+      const val=ta.value;
+      const res=gradeCheck(val,r.id);
+      document.querySelector('[data-wc="'+d.id+'"]').textContent=num(res.words);
+      const st=document.querySelector('[data-st="'+d.id+'"]');
+      st.innerHTML=res.words>=d.min?('<span class="chip ok">الطول مناسب</span>'):('<span class="chip">محتاج '+num(Math.max(0,d.min-res.words))+' كلمة كمان</span>');
+      renderSent(res,val,d,r,document.getElementById('out-'+d.id));
+      if(res.words>=d.min&&res.issues.length===0){
+        P.done['s:'+d.id]=P.done['s:'+d.id]||{score:1,total:1,ts:Date.now()};
+        saveP();
+      }
+    };
+    ta.addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(run,450);});
+  });
+  document.querySelectorAll('[data-ai]').forEach(b=>{
+    b.onclick=async()=>{
+      const d=r.drills.find(x=>x.id===b.dataset.ai);
+      const ta=document.querySelector('.sent-in[data-d="'+d.id+'"]');
+      const out=document.getElementById('out-'+d.id);
+      if(!ta.value.trim()){toast('اكتب جملة الأول.');return;}
+      out.innerHTML='<div class="small muted">بصحح بالذكاء الاصطناعي…</div>';
+      try{
+        const res=await aiCorrect(ta.value);
+        renderSent({corrected:res.corrected,issues:res.issues,notes:[],words:words(ta.value).length,sentences:sentences(ta.value).length},ta.value,d,r,out,'ai');
+      }catch(e){
+        const res=gradeCheck(ta.value,r.id);
+        renderSent(res,ta.value,d,r,out,'rules','الخدمة مشغولة، ده تصحيح القواعد المحلي.');
+      }
+    };
+  });
+}
+
+function renderSent(res,mine,d,r,out,mode,note){
+  if(!out)return;
+  let h='';
+  if(note)h+='<div class="warnbox small">'+esc(note)+'</div>';
+  if(res.issues.length||res.notes.length){
+    h+='<div class="fixbox"><div class="small muted">'+(res.verbMissing?'الجملة بعد تصحيح الحروف والنقطة — لسه محتاجة فعل':'النسخة الأفضل')+'</div><div class="en">'+wrapEn(res.corrected)+'</div>'+speakBtn(res.corrected)+'</div>';
+    res.issues.forEach(it=>{
+      h+='<div class="issue">';
+      if(it.wrong||it.right)h+='<div class="io"><span class="x">'+esc(it.wrong||'—')+'</span><span>←</span><span class="v">'+esc(it.right||'—')+'</span></div>';
+      h+='<div class="iw">'+esc(String(it.why||'').replace(/^\s*(غلط|صح)\s*[:：]\s*/,''))+'</div></div>';
+    });
+    res.notes.forEach(n=>{h+='<div class="why">'+esc(n)+'</div>';});
+  } else {
+    h+='<div class="okbox">جملة سليمة. '+((res.words>=d.min)?'والطول كويس — كمّل للّي بعدها.':'ضيف تفصيل صغير عشان توصل لطول الدرجة.')+'</div>';
+    h+='<div class="fixbox"><div class="small muted">جملتك</div><div class="en">'+wrapEn(res.corrected)+'</div></div>';
+  }
+  if(mode==='ai')h+='<div class="small muted">تصحيح بالذكاء الاصطناعي.</div>';
+  out.innerHTML=h;
+}
+
+;
+/* ==== app-write.js ==== */
+/* مصحح الكتابة: قواعد محلية + الذكاء الاصطناعي عبر البروكسي، وتفسير عربي لكل خطأ */
+const SYS_PROMPT='أنت مصحح لغة إنجليزية لطالب مصري في الصف الثاني الثانوي (بكالوريا)، مستواه ضعيف ويحتاج شرحًا بالعربي. صحح النص الإنجليزي وأعد النتيجة في صيغة JSON فقط بدون أي كلام قبله أو بعده، بالشكل التالي: {"corrected":"النص المصحح كاملًا","issues":[{"wrong":"الكلمة أو العبارة الغلط كما وردت","right":"التصحيح","why":"سبب الخطأ بالعربي المبسط مع اسم القاعدة"}]} . قواعد: اشرح كل خطأ بالعربي الفصيح المبسط في ٤٠ كلمة كحد أقصى، واذكر القاعدة (مثل: زمن الفعل، الجمع، حرف جر، ترتيب الكلمات). لا تعلّق على الأسلوب إن لم يكن خطأً نحويًا أو إملائيًا. لا تترجم النص. اكتب corrected بالنص الإنجليزي الصحيح فقط. إن لم يوجد خطأ، اجعل issues مصفوفة فارغة.';
+
+const RULES=[
+ {re:/\bi\b/g,to:'I',why:'الضمير I بيتكتب بحرف كبير دايمًا، في أي مكان في الجملة.'},
+ {re:/\bim\b/gi,to:"I'm",why:"الاختصار I'm محتاج apostrophe والحرف I كبير."},
+ {re:/\bdont\b/gi,to:"don't",why:"النفي المختصر محتاج apostrophe: don't."},
+ {re:/\bdoesnt\b/gi,to:"doesn't",why:"النفي المختصر محتاج apostrophe: doesn't."},
+ {re:/\bdidnt\b/gi,to:"didn't",why:"النفي المختصر محتاج apostrophe: didn't."},
+ {re:/\bcant\b/gi,to:"can't",why:"النفي المختصر محتاج apostrophe: can't."},
+ {re:/\bisnt\b/gi,to:"isn't",why:"النفي المختصر محتاج apostrophe: isn't."},
+ {re:/\bwasnt\b/gi,to:"wasn't",why:"النفي المختصر محتاج apostrophe: wasn't."},
+ {re:/\bwerent\b/gi,to:"weren't",why:"النفي المختصر محتاج apostrophe: weren't."},
+ {re:/\bhavent\b/gi,to:"haven't",why:"النفي المختصر محتاج apostrophe: haven't."},
+ {re:/\bhasnt\b/gi,to:"hasn't",why:"النفي المختصر محتاج apostrophe: hasn't."},
+ {re:/\bwouldnt\b/gi,to:"wouldn't",why:"النفي المختصر محتاج apostrophe: wouldn't."},
+ {re:/\bshouldnt\b/gi,to:"shouldn't",why:"النفي المختصر محتاج apostrophe: shouldn't."},
+ {re:/\bcouldnt\b/gi,to:"couldn't",why:"النفي المختصر محتاج apostrophe: couldn't."},
+ {re:/\b(i|we|they|you)\s+(am|is|are)\s+(go|eat|play|study|work|live|like|want|need)\b/gi,to:m=>m[1]+' '+m[3],why:'فعل be مابيجيش قبل الفعل العادي. إما be + فعل+ing أو الفعل لوحده.'},
+ {re:/\b(he|she|it)\s+don'?t\b/gi,to:m=>m[1]+" doesn't",why:'مع he/she/it بنستخدم doesn\'t مش don\'t.'},
+ {re:/\b(he|she|it)\s+(go|do|have|watch|study|play|like|want|need|work|eat|read|write)\b/gi,to:m=>m[1]+' '+third(m[2]),why:'مع he/she/it الفعل بياخد s في المضارع البسيط (goes, has, studies).'},
+ {re:/\bdidn'?t\s+(went|saw|ate|took|made|had|got|came|said|knew|thought|gave|told|found|bought|wrote|spoke|ran|began|felt|left)\b/gi,to:m=>"didn't "+BASE[m[1].toLowerCase()],why:"بعد didn't الفعل بيرجع للمصدر، لأن didn't شايلة الماضي."},
+ {re:/\bI\s+have\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty)\s+years?\b/gi,to:m=>'I am '+m[1]+' years old',why:'العمر في الإنجليزي بفعل be: I am 18 years old، مش I have 18 years.'},
+ {re:/\bI\s+am\s+agree\b/gi,to:'I agree',why:'agree فعل، مش صفة، فمش بنحط قبله am.'},
+ {re:/\bI('m|\s+am)\s+(disagree|agree)\b/gi,to:m=>'I '+m[2],why:'agree و disagree أفعال، فبنقول I agree مش I am agree.'},
+ {re:/\benglish\b/g,to:'English',why:'أسماء اللغات والجنسيات بتتكتب بحرف كبير: English.'},
+ {re:/\b(egypt|egyptian|arabic|cairo|mansoura|alexandria)\b/gi,to:m=>m[1].charAt(0).toUpperCase()+m[1].slice(1).toLowerCase(),why:'أسماء البلاد والمدن واللغات بتتكتب بحرف كبير.'},
+ {re:/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/gi,to:m=>m[1].charAt(0).toUpperCase()+m[1].slice(1).toLowerCase(),why:'أيام الأسبوع بتتكتب بحرف كبير.'},
+ {re:/\b(january|february|march|april|may|june|july|august|september|october|november|december)\b/gi,to:m=>m[1].charAt(0).toUpperCase()+m[1].slice(1).toLowerCase(),why:'أسماء الشهور بتتكتب بحرف كبير.'},
+ {re:/\b(informations|advices|equipments|furnitures|homeworks|knowledges|researches|moneys|peoples|softwares|luggages|newses)\b/gi,to:m=>UNCOUNT[m[1].toLowerCase()]||m[1],why:'الكلمة دي غير معدودة في الإنجليزي، فمالهاش جمع بـ s.'},
+ {re:/\balot\b/gi,to:'a lot',why:'a lot بتتكتب كلمتين منفصلتين.'},
+ {re:/\bI\s+very\s+(like|love|enjoy)\b/gi,to:m=>'I really '+m[1],why:'very مابتحطش قبل الفعل؛ الصح really like أو like … very much.'},
+ {re:/\bdiscuss\s+about\b/gi,to:'discuss',why:'discuss بتاخد مفعولًا مباشرًا: discuss the problem، من غير about.'},
+ {re:/\bexplain\s+me\b/gi,to:'explain to me',why:'explain بتاخد to قبل الشخص: explain to me.'},
+ {re:/\bdepend\s+of\b/gi,to:'depend on',why:'depend بتاخد on مش of.'},
+ {re:/\bmarried\s+with\b/gi,to:'married to',why:'married to، مش married with.'},
+ {re:/\blisten\s+(music|songs|the radio|the teacher|me|him|her|them)\b/gi,to:m=>'listen to '+m[1],why:'listen بتاخد to قبل اللي بتسمعه.'},
+ {re:/\bafraid\s+from\b/gi,to:'afraid of',why:'afraid of، مش afraid from.'},
+ {re:/\binterested\s+about\b/gi,to:'interested in',why:'interested in، مش interested about.'},
+ {re:/\bdifferent\s+than\b/gi,to:'different from',why:'different from، مش different than (في الكتابة الرسمية).'},
+ {re:/\bin\s+the\s+same\s+time\b/gi,to:'at the same time',why:'التعبير الصح at the same time.'},
+ {re:/\b(according to me|from my opinion)\b/gi,to:'in my opinion',why:'التعبير الصح in my opinion.'},
+ {re:/\bmake\s+a\s+research\b/gi,to:'do research',why:'بنقول do research، و research غير معدودة.'},
+ {re:/\bdo\s+a\s+mistake\b/gi,to:'make a mistake',why:'بنقول make a mistake.'},
+ {re:/\bI\s+born\b/gi,to:'I was born',why:'I was born in… — المبني للمجهول محتاج was.'},
+ {re:/\bmore\s+better\b/gi,to:'better',why:'better اسمه بالفعل تفضيل، فمش بنحط قبله more.'},
+ {re:/\bmost\s+best\b/gi,to:'best',why:'best تفضيل أعلى، من غير most.'},
+ {re:/\bcan\s+able\s+to\b/gi,to:'can',why:'can و be able to نفس المعنى، مش بنجمعهم.'},
+ {re:/\b(should|must|can|will)\s+to\b/gi,to:m=>m[1],why:'الأفعال الناقصة (should, must, can, will) بتاخد الفعل بعدها من غير to.'},
+ {re:/\bdespite\s+of\b/gi,to:'despite',why:'despite من غير of.'},
+ {re:/\bthe\s+most\s+of\b/gi,to:'most of',why:'most of، من غير the.'},
+ {re:/\bsince\s+(\d+)\s+(years?|months?|days?|weeks?)\b/gi,to:m=>'for '+m[1]+' '+m[2],why:'المدة بتاخد for، و since بتيجي مع نقطة بداية (since 2020).'},
+ {re:/\bevery\s+(days|weeks|months|years|times)\b/gi,to:m=>'every '+m[1].replace(/s$/,''),why:'every + مفرد: every day, every week.'},
+ {re:/\bmuch\s+(people|students|books|things|words|problems)\b/gi,to:m=>'many '+m[1],why:'much لغير المعدود، و many للمعدود.'},
+ {re:/\bmany\s+(information|money|water|food|homework|advice)\b/gi,to:m=>'much '+m[1],why:'many للمعدود، و much لغير المعدود.'},
+ {re:/\bpeaple\b|\bpoeple\b/gi,to:'people',why:'الكتابة الصح people.'},
+ {re:/\bthe\s+life\b(?!\s+of)/gi,to:'life',why:'life بشكل عام من غير the.'},
+ {re:/\b(\w+)\s+\1\b/gi,to:m=>m[1],why:'الكلمة اتكررت مرتين ورا بعض.'},
+ {re:/\s+([,.!?;:])/g,to:m=>m[1],why:'مفيش مسافة قبل علامة الترقيم.'},
+ {re:/([,.!?;:])(?=[A-Za-z])/g,to:m=>m[1]+' ',why:'بعد علامة الترقيم لازم مسافة.'},
+ {re:/\u060C/g,to:',',why:'الفاصلة العربية «،» لازم تبقى فاصلة إنجليزية , في النص الإنجليزي.'},
+ {re:/\u061F/g,to:'?',why:'علامة الاستفهام العربية «؟» لازم تبقى ?'},
+ {re:/\s{2,}/g,to:' ',why:'في مسافات زيادة.'}
+];
+const BASE={went:'go',saw:'see',ate:'eat',took:'take',made:'make',had:'have',got:'get',came:'come',said:'say',knew:'know',thought:'think',gave:'give',told:'tell',found:'find',bought:'buy',wrote:'write',spoke:'speak',ran:'run',began:'begin',felt:'feel',left:'leave'};
+const UNCOUNT={informations:'information',advices:'advice',equipments:'equipment',furnitures:'furniture',homeworks:'homework',knowledges:'knowledge',researches:'research',moneys:'money',peoples:'people',softwares:'software',luggages:'luggage',newses:'news'};
+function third(v){const x=v.toLowerCase();
+  if(x==='have')return 'has'; if(x==='go')return 'goes'; if(x==='do')return 'does';
+  if(/(ch|sh|s|x|o)$/.test(x))return x+'es';
+  if(/[^aeiou]y$/.test(x))return x.slice(0,-1)+'ies';
+  return x+'s';}
+const SPELL=[['recieve','receive'],['becuase','because'],['becuse','because'],['beacuse','because'],['becouse','because'],['becaues','because'],['thier','their'],['definately','definitely'],['seperate','separate'],['enviroment','environment'],['goverment','government'],['tommorow','tomorrow'],['tomorow','tomorrow'],['wich','which'],['freind','friend'],['allways','always'],['untill','until'],['allready','already'],['diffrent','different'],['diffecult','difficult'],['studing','studying'],['writeing','writing'],['writting','writing'],['begining','beginning'],['occured','occurred'],['stoped','stopped'],['tryed','tried'],['developement','development'],['arguement','argument'],['neccessary','necessary'],['accomodation','accommodation'],['responsable','responsible'],['sucessful','successful'],['succesful','successful'],['enviromental','environmental'],['happend','happened'],['useing','using'],['makeing','making'],['runing','running'],['swiming','swimming'],['litle','little'],['plz','please'],['becuase of','because of'],['oppurtunity','opportunity'],['neccessery','necessary'],['knowlege','knowledge'],['wellbeing','well-being']];
+SPELL.forEach(p=>{RULES.push({re:new RegExp('\\b'+p[0]+'\\b','gi'),to:p[1],why:'خطأ إملائي: الكتابة الصح '+p[1]+'.'});});
+
+function ruleCorrect(text){
+  let out=String(text||'').replace(/[\u2019\u2018\u02BC]/g,"'"); const issues=[];
+  RULES.forEach(r=>{
+    out=out.replace(r.re,function(){
+      const m=arguments, matched=m[0];
+      const rep=(typeof r.to==='function')?r.to(m):r.to;
+      if(rep&&rep!==matched){issues.push({wrong:matched,right:rep,why:r.why});return rep;}
+      return matched;
+    });
+  });
+  const cap=out.replace(/(^|[.!?]\s+)([a-z])/g,(m,p,c)=>p+c.toUpperCase());
+  if(cap!==out){issues.push({wrong:'',right:'',why:'كل جملة لازم تبدأ بحرف كبير.'});out=cap;}
+  if(out.trim()&&!/[.!?]$/.test(out.trim())){issues.push({wrong:'',right:'',why:'الجملة لازم تنتهي بنقطة.'});out=out.trim()+'.';}
+  out.split(/[.!?]+/).forEach(s=>{
+    const n=s.trim().split(/\s+/).filter(Boolean).length;
+    if(n>34)issues.push({wrong:'',right:'',why:'في جملة من '+n+' كلمة. قسّمها لجملتين عشان تبقى واضحة.'});
+  });
+  return {corrected:out.trim(),issues:issues};
+}
+
+async function proxyCall(messages,maxTokens,timeoutMs){
+  const budget=timeoutMs||24000, started=Date.now();
+  let lastErr=null;
+  for(let attempt=0;attempt<3;attempt++){
+    const left=budget-(Date.now()-started);
+    if(left<3000)break;
+    const ctrl=new AbortController();
+    const timer=setTimeout(()=>ctrl.abort(),left);
+    try{
+      const res=await fetch(PROXY+'/generate',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({messages:messages,max_tokens:maxTokens||800,temperature:0.2}),signal:ctrl.signal});
+      if(res.ok){
+        const data=await res.json();
+        const text=data.text||data.content||(data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content)||'';
+        if(text)return String(text);
+        lastErr=new Error('empty');
+      } else {
+        lastErr=new Error('HTTP '+res.status);
+        let wait=1500;
+        try{const j=await res.json(); if(j&&j.retry_after)wait=Math.min(6000,j.retry_after*1000+400);}catch(e){}
+        if(res.status===429||res.status>=500){await new Promise(r=>setTimeout(r,wait));continue;}
+        throw lastErr;
+      }
+    } catch(e){ lastErr=e; if(e&&e.name==='AbortError')break; await new Promise(r=>setTimeout(r,1200)); }
+    finally{ clearTimeout(timer); }
+  }
+  throw lastErr||new Error('proxy failed');
+}
+function extractJSON(s){
+  const a=s.indexOf('{'), b=s.lastIndexOf('}');
+  if(a<0||b<=a)return null;
+  try{return JSON.parse(s.slice(a,b+1));}catch(e){}
+  const fixed=s.slice(a,b+1).replace(/,\s*}/g,'}').replace(/,\s*]/g,']');
+  try{return JSON.parse(fixed);}catch(e){return null;}
+}
+async function aiCorrect(text){
+  const raw=await proxyCall([{role:'system',content:SYS_PROMPT},{role:'user',content:'النص:\n'+text}],900,24000);
+  const j=extractJSON(raw);
+  if(!j||typeof j.corrected!=='string')throw new Error('bad json');
+  const issues=Array.isArray(j.issues)?j.issues.filter(i=>i&&(i.why||i.right)).map(i=>({wrong:i.wrong||'',right:i.right||'',why:i.why||''})):[];
+  return {corrected:j.corrected,issues:issues};
+}
+async function aiExplain(word){
+  try{
+    const raw=await proxyCall([{role:'system',content:'أنت مدرس إنجليزي لطالب مصري مبتدئ. اشرح الكلمة الإنجليزية المطلوبة بالعربي في ٢٥ كلمة كحد أقصى: معناها، ونوعها (اسم/فعل/صفة)، وجملة إنجليزية قصيرة كمثال. بدون مقدمات.'},{role:'user',content:'الكلمة: '+word}],300,20000);
+    return raw.trim().slice(0,600);
+  }catch(e){return '';}
+}
+
+const SAMPLES=[
+ 'i am go to school every day. he don\'t like english becuase it is diffecult. I have 16 years. i want to learn english for my future, and i think it is very important for me and i will study it every day and i will read books and i will watch videos and i will practise writing becuse writing is important and i need it in the exam and in my life.',
+ 'Social media have many advantage. people use it all the time. In my opinion, social media is very important becuase it help us to communicate with our friends. Also, we can learn many informations from it. However, some people say it is bad. I think we should to use it carefully and not spend alot of time on it.'
+];
+
+function viewWrite(app){
+  navActive('write');
+  const q=new URLSearchParams(location.hash.split('?')[1]||'');
+  const topic=q.get('t')||'';
+  let h=crumb([{t:'الرئيسية',href:'#/'},{t:'صحّح كتابتك'}]);
+  h+='<h1>صحّح كتابتك</h1><p class="muted">اكتب بالإنجليزي — جملة أو فقرة — والموقع يصحح، ويشرح لك بالعربي سبب كل خطأ، ويديك الجملة الصح.</p>';
+  if(topic)h+='<div class="okbox">الموضوع: '+esc(topic)+'</div>';
+  h+='<div class="card"><textarea id="wtext" placeholder="Write here in English..."></textarea>';
+  h+='<div class="kv small" style="margin-top:.4rem"><span>كلمات: <b id="wc">0</b></span><span>جمل: <b id="sc">0</b></span><span id="wb"></span></div>';
+  h+='<div class="btn-row"><button class="btn primary" id="btnAI">صحّح بالذكاء الاصطناعي</button><button class="btn" id="btnRules">إصلاح سريع بالقواعد</button><button class="btn ghost" id="btnSample">حط مثال فيه أخطاء</button><button class="btn ghost" id="btnClear">مسح</button></div>';
+  h+='<div class="small muted">النص بيتبعت لخدمة التصحيح بالذكاء الاصطناعي (بروكسي مجاني) ويرجع منه التصحيح. لو الخدمة مشغولة، بيشتغل المصحح المحلي بالقواعد بدل منها.</div></div>';
+  h+='<div id="wout"></div>';
+  h+='<div class="card flat"><h3>إزاي تكتب فقرة تاخد درجة</h3><ul><li>جملة أولى تقول فكرتك، وبعدها سبب أو مثال، وفي الآخر خلاصة.</li><li>جملة واحدة لكل فكرة، ولو الجملة طويلة قسّمها.</li><li>استخدم أدوات ربط: Firstly, However, Therefore.</li><li>راجع: كل جملة فيها فعل، وأول الجملة حرف كبير، وآخرها نقطة.</li></ul>'+nextCard()+'</div>';
+  app.innerHTML=h;
+  const ta=document.getElementById('wtext'); if(topic)ta.value='';
+  const upd=()=>{
+    const t=ta.value.trim();
+    const w=t?t.split(/\s+/).length:0, s=t?t.split(/[.!?]+/).filter(x=>x.trim()).length:0;
+    document.getElementById('wc').textContent=w;
+    document.getElementById('sc').textContent=s;
+    const b=document.getElementById('wb'); const L=level();
+    const target=L>=3?'١٥٠–١٨٠ كلمة (مستوى المنهج)':(L===2?'٦٠–٨٠ كلمة':'٣–٥ جمل');
+    b.innerHTML=w?'الهدف لمستواك: <b>'+target+'</b>':'';
+  };
+  ta.addEventListener('input',upd); upd();
+  document.getElementById('btnClear').onclick=()=>{ta.value='';upd();document.getElementById('wout').innerHTML='';};
+  document.getElementById('btnSample').onclick=()=>{ta.value=SAMPLES[Math.floor(Math.random()*SAMPLES.length)];upd();};
+  document.getElementById('btnRules').onclick=()=>runCorrect(ta.value,false);
+  document.getElementById('btnAI').onclick=()=>runCorrect(ta.value,true);
+}
+
+async function runCorrect(text,useAI){
+  const out=document.getElementById('wout');
+  if(!text||text.trim().length<3){out.innerHTML='<div class="card warnbox">اكتب جملة كاملة الأول (٣ كلمات على الأقل).</div>';return;}
+  const local=ruleCorrect(text);
+  if(!useAI){renderResult(out,text,local,'rules');return;}
+  out.innerHTML='<div class="card"><span class="badge ai">بيصحح بالذكاء الاصطناعي…</span> <span class="small muted">ممكن ياخد ١٠–٢٠ ثانية.</span></div>';
+  try{
+    const r=await aiCorrect(text);
+    renderResult(out,text,r,'ai');
+  }catch(e){
+    renderResult(out,text,local,'rules','الخدمة مشغولة أو ماردّتش في الوقت. ده تصحيح بالقواعد المحلية، وبيغطي الأخطاء الشائعة والإملاء والترقيم.');
+  }
+}
+
+function renderResult(out,original,r,mode,note){
+  const w=original.trim().split(/\s+/).filter(Boolean).length;
+  const sc=Math.max(0,100-r.issues.length*8);
+  let h='<div class="card">';
+  h+='<div class="kv"><span class="badge '+(mode==='ai'?'ai':'rules')+'">'+(mode==='ai'?'تصحيح بالذكاء الاصطناعي':'تصحيح بالقواعد المحلية')+'</span><span class="small muted">'+w+' كلمة · '+r.issues.length+' ملاحظة · تقدير: '+sc+'/١٠٠</span></div>';
+  if(note)h+='<div class="warnbox small" style="margin-top:.5rem">'+esc(note)+'</div>';
+  h+='<h3 style="margin-top:.7rem">الجملة الصح</h3><div class="fixbox"><div class="en">'+wrapEn(r.corrected)+'</div></div>';
+  h+='<div class="btn-row"><button class="btn" id="copyFix">انسخ التصحيح</button>'+speakBtn(r.corrected)+'</div>';
+  if(r.issues.length){
+    h+='<h3>الأخطاء وسببها</h3>';
+    r.issues.forEach(it=>{
+      h+='<div class="issue">';
+      if(it.wrong||it.right)h+='<div class="io"><span class="x">'+esc(it.wrong||'—')+'</span><span>←</span><span class="v">'+esc(it.right||'—')+'</span></div>';
+      h+='<div class="iw">'+esc(String(it.why||'').replace(/^\s*(غلط|صح)\s*[:：]\s*/,''))+'</div></div>';
+    });
+  } else {
+    h+='<div class="okbox">مافيش أخطاء واضحة في النص. جرّب تكتب فقرة أطول أو جملة أعقد.</div>';
+  }
+  h+='</div>';
+  out.innerHTML=h;
+  const cf=document.getElementById('copyFix');
+  if(cf)cf.onclick=async()=>{try{await navigator.clipboard.writeText(r.corrected);toast('اتنسخ.');}catch(e){toast('النسخ مش متاح، اختار النص يدويًا.');}};
+  P.writing.unshift({ts:Date.now(),text:original.slice(0,400),corrected:r.corrected.slice(0,400),n:r.issues.length,mode:mode});
+  P.writing=P.writing.slice(0,20); saveP();
+}
+
+/* ---------- تقدمي ---------- */
+function viewMe(app){
+  navActive('me');
+  const dc=doneCount(), total=PATH.length, L=level();
+  let h=crumb([{t:'الرئيسية',href:'#/'},{t:'تقدمي'}]);
+  h+='<h1>تقدمي</h1>';
+  h+='<div class="card"><div class="kv"><span>الخطوات: <b>'+dc+'/'+total+'</b></span><span>المستوى: <b>'+lvlName(L)+'</b></span><span>XP: <b>'+P.xp+'</b></span></div>'+bar(dc,total)+'</div>';
+  h+='<div class="card"><h3>المهارات</h3>';
+  Object.keys(P.skills).forEach(k=>{
+    const s=P.skills[k], a=pct(s[0],s[1]);
+    h+='<div class="kv small" style="justify-content:space-between"><span>'+({vocab:'المفردات',grammar:'القواعد',writing:'الكتابة',reading:'القراءة'}[k]||k)+'</span><span>'+a+'% ('+s[1]+' سؤال)</span></div>'+bar(s[0],s[1]);
+  });
+  h+='</div>';
+  if(typeof RUNGS!=='undefined'){
+    const tot=RUNGS.reduce((a,r)=>a+r.drills.length,0);
+    const dn=RUNGS.reduce((a,r)=>a+r.drills.filter(d=>P.done['s:'+d.id]).length,0);
+    h+='<div class="card"><h3>مسار الجملة</h3><div class="kv small" style="justify-content:space-between"><span>تمارين الجملة</span><span>'+num(dn)+'/'+num(tot)+'</span></div>'+bar(dn,tot);
+    RUNGS.forEach((r,i)=>{const d=r.drills.filter(x=>P.done['s:'+x.id]).length;
+      h+='<div class="kv small" style="justify-content:space-between"><span>'+num(i+1)+'. '+esc(r.title)+'</span><span>'+num(d)+'/'+num(r.drills.length)+'</span></div>';});
+    h+='<a class="btn" href="#/sentences">افتح مسار الجملة</a></div>';
+  }
+  h+='<div class="card"><h3>الوحدات</h3>';
+  CUR.forEach(u=>{const d=u.lessons.filter(l=>isDone('c:'+u.n+':'+l.code)).length;
+    h+='<div class="kv small" style="justify-content:space-between"><span class="en">Unit '+u.n+'</span><span>'+d+'/'+u.lessons.length+'</span></div>'+bar(d,u.lessons.length);});
+  h+='</div>';
+  if(P.words.length){h+='<div class="card"><h3>كلماتي ('+P.words.length+')</h3><table><tr><th>الكلمة</th><th>المعنى</th></tr>'+P.words.slice(0,40).map(x=>'<tr><td class="w">'+wrapEn(x.w)+speakBtn(x.w)+'</td><td>'+esc(x.ar||'—')+'</td></tr>').join('')+'</table></div>';}
+  if(P.writing.length){h+='<div class="card"><h3>آخر تصحيحاتك</h3>'+P.writing.slice(0,5).map(x=>'<details><summary>'+new Date(x.ts).toLocaleString('ar-EG')+' · '+x.n+' ملاحظة</summary><div class="fixbox"><div class="en">'+wrapEn(x.corrected)+'</div></div><div class="small muted en">'+esc(x.text)+'</div></details>').join('')+'</div>';}
+  h+='<div class="btn-row"><a class="btn primary" href="#/practice">تدريب ذكي</a><a class="btn" href="#/write">صحّح كتابتك</a><button class="btn ghost" id="resetP">تصفير التقدم</button></div>';
+  h+='<div class="card flat small muted">كل ده محفوظ في المتصفح ده. لو مسحت بيانات المتصفح، التقدم بيروح.</div>';
+  app.innerHTML=h;
+  document.getElementById('resetP').onclick=()=>{if(confirm('متأكد إنك عايز تصفّر تقدمك؟')){P=defP();saveP();viewMe(app);}};
+}
+
+/* ---------- تشغيل ---------- */
+document.addEventListener('click',e=>{
+  const w=e.target.closest('.w'); if(w){e.preventDefault();openWord(w.dataset.w);return;}
+  const s=e.target.closest('.speak'); if(s){e.preventDefault();speak(s.dataset.say);return;}
+  const c=e.target.closest('[data-copy]'); if(c){e.preventDefault();
+    try{navigator.clipboard.writeText(c.dataset.copy).then(()=>toast('اتنسخ.')).catch(()=>toast('النسخ مش متاح.'));}catch(err){toast('النسخ مش متاح.');}
+    return;}
+});
+window.addEventListener('hashchange',go);
+document.body.insertAdjacentHTML('beforeend',sheetHTML());
+go();
+
+</script>
+</body>
+</html>
