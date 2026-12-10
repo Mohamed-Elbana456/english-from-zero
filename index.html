@@ -3416,6 +3416,10 @@ const RULES=[
  {re:/\b(i|we|they|you)\s+(am|is|are)\s+(go|eat|play|study|work|live|like|want|need)\b/gi,to:m=>m[1]+' '+m[3],why:'فعل be مابيجيش قبل الفعل العادي. إما be + فعل+ing أو الفعل لوحده.'},
  {re:/\b(he|she|it)\s+don'?t\b/gi,to:m=>m[1]+" doesn't",why:'مع he/she/it بنستخدم doesn\'t مش don\'t.'},
  {re:/\b(he|she|it)\s+(go|do|have|watch|study|play|like|want|need|work|eat|read|write)\b/gi,to:m=>m[1]+' '+third(m[2]),why:'مع he/she/it الفعل بياخد s في المضارع البسيط (goes, has, studies).'},
+ {re:/\b(i|we|they|you)\s+(goes|does|has|watches|studies|plays|likes|wants|needs|works|eats|reads|writes|takes|makes|gives|says|knows|thinks|comes|sees|lives|loves|helps|tries|starts|finishes|teaches|watches)\b/gi,to:m=>m[1]+' '+base(m[2]),why:'مع I / we / they / you الفعل مابياخدش s: they go، مش they goes.'},
+ {re:/\b(they|we|you)\s+was\b/gi,to:m=>m[1]+' were',why:'مع they / we / you بنستخدم were مش was.'},
+ {re:/\b(he|she|it)\s+were\b/gi,to:m=>m[1]+' was',why:'مع he / she / it بنستخدم was مش were.'},
+ {re:/\b(students|people|children|teachers|friends|parents|boys|girls|countries|companies|schools|families|workers|players|readers|writers|users|adults|teenagers|teenages|citizens|farmers|doctors|nurses|scientists|researchers)\s+(goes|does|has|studies|plays|likes|wants|needs|works|eats|reads|writes|makes|takes|gives|says|knows|thinks|lives|helps|tries|starts|finishes|teaches)\b/gi,to:m=>m[1]+' '+base(m[2]),why:'الفاعل جمع، فالفعل ماياخدش s: the students study، مش the students studies.'},
  {re:/\bdidn'?t\s+(went|saw|ate|took|made|had|got|came|said|knew|thought|gave|told|found|bought|wrote|spoke|ran|began|felt|left)\b/gi,to:m=>"didn't "+BASE[m[1].toLowerCase()],why:"بعد didn't الفعل بيرجع للمصدر، لأن didn't شايلة الماضي."},
  {re:/\bI\s+have\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty)\s+years?\b/gi,to:m=>'I am '+m[1]+' years old',why:'العمر في الإنجليزي بفعل be: I am 18 years old، مش I have 18 years.'},
  {re:/\bI\s+am\s+agree\b/gi,to:'I agree',why:'agree فعل، مش صفة، فمش بنحط قبله am.'},
@@ -3461,6 +3465,13 @@ const RULES=[
 ];
 const BASE={went:'go',saw:'see',ate:'eat',took:'take',made:'make',had:'have',got:'get',came:'come',said:'say',knew:'know',thought:'think',gave:'give',told:'tell',found:'find',bought:'buy',wrote:'write',spoke:'speak',ran:'run',began:'begin',felt:'feel',left:'leave'};
 const UNCOUNT={informations:'information',advices:'advice',equipments:'equipment',furnitures:'furniture',homeworks:'homework',knowledges:'knowledge',researches:'research',moneys:'money',peoples:'people',softwares:'software',luggages:'luggage',newses:'news'};
+function base(v){const x=v.toLowerCase();
+  if(x==='has')return 'have'; if(x==='does')return 'do'; if(x==='goes')return 'go';
+  if(x==='is')return 'are';
+  if(/ies$/.test(x))return x.slice(0,-3)+'y';
+  if(/(ches|shes|sses|xes|zes|oes)$/.test(x))return x.slice(0,-2);
+  if(/es$/.test(x)&&/(ch|sh|ss|x|z|o)es$/.test(x))return x.slice(0,-2);
+  return x.replace(/s$/,'');}
 function third(v){const x=v.toLowerCase();
   if(x==='have')return 'has'; if(x==='go')return 'goes'; if(x==='do')return 'does';
   if(/(ch|sh|s|x|o)$/.test(x))return x+'es';
