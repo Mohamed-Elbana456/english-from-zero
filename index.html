@@ -1034,7 +1034,7 @@ function gradeRule(text,ruleId){
     }
   });
   let corrected=base.corrected;
-  issues.forEach(i=>{if(i.wrong&&i.right&&i.wrong!==i.right){try{corrected=corrected.replace(new RegExp(i.wrong.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),i.right);}catch(e){}}});
+  issues.forEach(i=>{if(i.wrong&&i.right&&i.wrong!==i.right){try{const esc=i.wrong.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const pre=/^[A-Za-z0-9]/.test(i.wrong)?'\\b':'';const post=/[A-Za-z0-9]$/.test(i.wrong)?'\\b':'';corrected=corrected.replace(new RegExp(pre+esc+post,'i'),i.right);}catch(e){}}});
   corrected=corrected.replace(/\bi\b/g,'I').replace(/(^|[.!?]\s+)([a-z])/g,(m,a,b)=>a+b.toUpperCase());
   const w=(text.trim().match(/[A-Za-z][A-Za-z'’\-]*/g)||[]).length;
   return {corrected:corrected,issues:issues,notes:notes,words:w};
