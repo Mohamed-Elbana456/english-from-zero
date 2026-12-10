@@ -188,6 +188,14 @@ li{margin:.2rem 0}
 .chk input{margin-top:.25rem}
 .chips .chip.en{font-family:ui-monospace,monospace}
 
+/* شرح ثنائي اللغة: الإنجليزي الأول ثم العربي */
+.bi{margin:.35rem 0 .1rem}
+.bi-en,.bi-ar{position:relative;padding:.5rem .6rem .5rem 2.6rem;border-radius:10px;margin:.35rem 0;line-height:1.75}
+.bi-en{direction:ltr;text-align:left;background:rgba(90,150,255,.09);border:1px solid rgba(90,150,255,.22);font-size:1rem}
+.bi-ar{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);padding:.5rem 2.6rem .5rem .6rem}
+.bilab{position:absolute;left:.5rem;top:.55rem;font-size:.62rem;letter-spacing:.08em;opacity:.65;font-weight:700}
+.bi-ar .bilab{left:auto;right:.5rem}
+
 </style>
 </head>
 <body>
@@ -786,9 +794,9 @@ const GRAM=[
 {
  id:'g1', title:'الضمائر وفعل to be', sub:'I am / you are / he is — أول حاجة تتبني عليها كل جملة.',
  goal:'تعرف ضمائر الفاعل، وتختار am / is / are الصح، وتنفي وتختصر.',
- why:'كل جملة إنجليزي ليها فاعل وفعل. أول فعل تتعلمه هو to be (يكون): am / is / are. مع I بنقول am، مع he / she / it بنقول is، ومع you / we / they بنقول are. النفي بنحط not بعد الفعل: I am not tired. والاختصار في الكلام: I\'m، he\'s، they\'re، isn\'t.',
+ whyEn:"Every English sentence needs a subject and a verb. The first verb is to be: am with I, is with he/she/it, are with you/we/they. Put not after the verb for the negative (I am not tired), and use contractions in speech: I'm, he's, they're, isn't.",why:'كل جملة إنجليزي ليها فاعل وفعل. أول فعل تتعلمه هو to be (يكون): am / is / are. مع I بنقول am، مع he / she / it بنقول is، ومع you / we / they بنقول are. النفي بنحط not بعد الفعل: I am not tired. والاختصار في الكلام: I\'m، he\'s، they\'re، isn\'t.',
  table:{head:['الضمير','to be','مثال'],rows:[['I','am','I am a student.'],['he / she / it','is','She is my sister.'],['you / we / they','are','They are at school.']]},
- ex:[{en:'I am sixteen years old.',ar:'عندي ١٦ سنة.'},{en:'He is not from Cairo.',ar:'هو مش من القاهرة.'},{en:'We are ready now.',ar:'إحنا جاهزين دلوقتي.'}],
+ ex:[{en:'I am sixteen years old.',ar:'عندي ١٦ سنة.'},{en:'He is not from Cairo.',ar:'هو مش من القاهرة.'},{en:'We are ready now.',ar:'إحنا جاهزين دلوقتي.'},{en:"She is my teacher.",ar:"\u0647\u064a \u0645\u062f\u0631\u0633\u062a\u064a."},{en:"They are not at home.",ar:"\u0647\u0645 \u0645\u0634 \u0641\u064a \u0627\u0644\u0628\u064a\u062a."}],
  quiz:[
   {q:'اختار الصح: My brother ___ a doctor.',opts:['am','is','are'],a:1,why:['غلط: am مع I بس.','صح: brother = he، فبنقول is.','غلط: are مع you / we / they.']},
   {q:'إزاي ننفي: I am tired؟',opts:['I not am tired.','I am not tired.','I don\'t am tired.'],a:1,why:['غلط: not بتتحط بعد الفعل مش قبله.','صح: am + not. والاختصار I\'m not.','غلط: don\'t بتيجي مع الأفعال العادية، مش مع am / is / are.']},
@@ -806,9 +814,9 @@ const GRAM=[
 {
  id:'g2', title:'a / an / the', sub:'متى نحط a، ومتى an، ومتى the، وإمتى مفيش حاجة خالص.',
  goal:'تختار الأداة الصح قبل الاسم، وتعرف إن الجمع مش بياخد a / an.',
- why:'a قبل كلمة بتبدأ بصوت ساكن: a book, a car. an قبل كلمة بتبدأ بصوت متحرك: an apple, an hour (الـ h ساكتة). the لما الحاجة معروفة أو وحيدة: the sun, the book on the table. ولما تتكلم عن حاجة عامة بالجمع، مفيش أداة: I like books (مش a books).',
+ whyEn:"Use a before a consonant sound (a book), an before a vowel sound (an apple, an hour). Use the when the thing is known or unique (the sun, the teacher). Do not use a or an with plurals in general statements: I like books.",why:'a قبل كلمة بتبدأ بصوت ساكن: a book, a car. an قبل كلمة بتبدأ بصوت متحرك: an apple, an hour (الـ h ساكتة). the لما الحاجة معروفة أو وحيدة: the sun, the book on the table. ولما تتكلم عن حاجة عامة بالجمع، مفيش أداة: I like books (مش a books).',
  table:{head:['الحالة','الأداة','مثال'],rows:[['مفرد ساكن','a','a pen'],['مفرد متحرك','an','an orange'],['معروف / وحيد','the','the teacher, the sky'],['جمع عام','—','I like cats.']]},
- ex:[{en:'I have an English book.',ar:'عندي كتاب إنجليزي.'},{en:'The teacher is in the class.',ar:'المدرس في الفصل.'},{en:'She wants a new phone.',ar:'هي عايزة تليفون جديد.'}],
+ ex:[{en:'I have an English book.',ar:'عندي كتاب إنجليزي.'},{en:'The teacher is in the class.',ar:'المدرس في الفصل.'},{en:'She wants a new phone.',ar:'هي عايزة تليفون جديد.'},{en:"He is an engineer.",ar:"\u0647\u0648 \u0645\u0647\u0646\u062f\u0633."},{en:"The book on the desk is mine.",ar:"\u0627\u0644\u0643\u062a\u0627\u0628 \u0627\u0644\u0644\u064a \u0639\u0644\u0649 \u0627\u0644\u062a\u0631\u0627\u0628\u064a\u0632\u0629 \u0628\u062a\u0627\u0639\u064a."}],
  quiz:[
   {q:'اختار الصح: I eat ___ apple every day.',opts:['a','an','the'],a:1,why:['غلط: a قبل صوت ساكن.','صح: apple بتبدأ بصوت متحرك، فبنقول an apple.','غلط: the لما الحاجة معروفة، وهنا بتتكلم عن تفاحة أي واحدة.']},
   {q:'اختار الصح: I like ___ books.',opts:['a','an','(مفيش أداة)'],a:2,why:['غلط: a للمفرد بس.','غلط: an للمفرد اللي بيبدأ بحرف متحرك.','صح: كلام عام عن الجمع، فمفيش أداة: I like books.']},
@@ -824,9 +832,9 @@ const GRAM=[
 {
  id:'g3', title:'المفرد والجمع', sub:'إضافة s و es، والجموع الشاذة اللي بتتغير.',
  goal:'تجمع الاسم صح: +s، +es، أو جمع شاذ (children, men, women, people).',
- why:'أغلب الأسماء بتاخد s: book → books. الأسماء اللي بتخلص بـ s / sh / ch / x / o بتاخد es: box → boxes, watch → watches. اللي بتخلص بحرف ساكن + y بتتحول لـ ies: city → cities. وفي جموع شاذة لازم تحفظها: child → children, man → men, woman → women, person → people, foot → feet, tooth → teeth.',
+ whyEn:"Most nouns add s (book - books). Nouns ending in s, sh, ch, x or o add es (box - boxes, watch - watches). A consonant plus y becomes ies (city - cities). Some plurals are irregular: child - children, man - men, woman - women, person - people, foot - feet.",why:'أغلب الأسماء بتاخد s: book → books. الأسماء اللي بتخلص بـ s / sh / ch / x / o بتاخد es: box → boxes, watch → watches. اللي بتخلص بحرف ساكن + y بتتحول لـ ies: city → cities. وفي جموع شاذة لازم تحفظها: child → children, man → men, woman → women, person → people, foot → feet, tooth → teeth.',
  table:{head:['القاعدة','مثال'],rows:[['+s','book → books'],['+es بعد s/sh/ch/x/o','watch → watches'],['ساكن + y → ies','city → cities'],['شاذة','child → children, man → men']]},
- ex:[{en:'I have two brothers.',ar:'عندي أخين.'},{en:'There are three boxes on the shelf.',ar:'فيه تلات صناديق على الرف.'},{en:'The children are playing.',ar:'الأطفال بيلعبوا.'}],
+ ex:[{en:'I have two brothers.',ar:'عندي أخين.'},{en:'There are three boxes on the shelf.',ar:'فيه تلات صناديق على الرف.'},{en:'The children are playing.',ar:'الأطفال بيلعبوا.'},{en:"There are five students in the room.",ar:"\u0641\u064a\u0647 \u062e\u0645\u0633 \u0637\u0644\u0627\u0628 \u0641\u064a \u0627\u0644\u0623\u0648\u0636\u0629."},{en:"I bought two watches.",ar:"\u0627\u0634\u062a\u0631\u064a\u062a \u0633\u0627\u0639\u062a\u064a\u0646."}],
  quiz:[
   {q:'جمع watch؟',opts:['watchs','watches','watchies'],a:1,why:['غلط: watch بتخلص بـ ch فبتاخد es.','صح: watches.','غلط: ies بتيجي بعد ساكن + y زي city.']},
   {q:'جمع child؟',opts:['childs','childes','children'],a:2,why:['غلط: child جمعها شاذ.','غلط: es مش بتتحط هنا.','صح: child → children.']},
@@ -841,9 +849,9 @@ const GRAM=[
 {
  id:'g4', title:'this / that / these / those', sub:'قريب وبعيد، مفرد وجمع.',
  goal:'تفرّق بين this (قريب مفرد) و that (بعيد مفرد) و these (قريب جمع) و those (بعيد جمع).',
- why:'this و these للحاجة القريبة، that و those للبعيدة. this و that مع المفرد، these و those مع الجمع. يعني: this book / these books / that car / those cars. ومتخلطش: this books غلط لأن this مفرد.',
+ whyEn:"this and these point to things near you; that and those point to things further away. this and that are singular; these and those are plural. Never mix them: this book, these books, that car, those cars.",why:'this و these للحاجة القريبة، that و those للبعيدة. this و that مع المفرد، these و those مع الجمع. يعني: this book / these books / that car / those cars. ومتخلطش: this books غلط لأن this مفرد.',
  table:{head:['','قريب','بعيد'],rows:[['مفرد','this','that'],['جمع','these','those']]},
- ex:[{en:'This is my pen.',ar:'ده قلمي.'},{en:'These are my books.',ar:'دي كتبي.'},{en:'Those boys are my friends.',ar:'الولاد دول أصحابي.'}],
+ ex:[{en:'This is my pen.',ar:'ده قلمي.'},{en:'These are my books.',ar:'دي كتبي.'},{en:'Those boys are my friends.',ar:'الولاد دول أصحابي.'},{en:"That car is old.",ar:"\u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u062f\u064a \u0642\u062f\u064a\u0645\u0629."},{en:"These sentences are short.",ar:"\u0627\u0644\u062c\u0645\u0644 \u062f\u064a \u0642\u0635\u064a\u0631\u0629."}],
  quiz:[
   {q:'اختار الصح: ___ books are mine.',opts:['This','These','That'],a:1,why:['غلط: this مع المفرد.','صح: books جمع قريب، فبنقول These.','غلط: that مع المفرد.']},
   {q:'اختار الصح: ___ is my school.',opts:['These','Those','This'],a:2,why:['غلط: these مع الجمع.','غلط: those مع الجمع.','صح: school مفرد، ولو قريب بنقول This.']},
@@ -860,9 +868,9 @@ const GRAM=[
 {
  id:'g5', title:'المضارع البسيط', sub:'الحاجات اللي بتعملها كل يوم، و s اللي بتزيد مع he / she / it.',
  goal:'تكتب المضارع البسيط صح، وتضيف s مع he / she / it، وتستعمل do / does في النفي والسؤال.',
- why:'المضارع البسيط للحقيقة والعادة: I study every day. القاعدة المهمة: مع he / she / it بنضيف s للفعل: he plays, she likes, it works. مع I / you / we / they الفعل بيفضل زي ما هو. وفي النفي والسؤال بنستخدم do / does: I don\'t play — He doesn\'t play — Do you play?',
+ whyEn:"Use the present simple for habits and facts. Add s with he, she and it (she plays). With I, you, we and they the verb does not change. Use do and does for negatives and questions: I don't play, he doesn't play, do you play?",why:'المضارع البسيط للحقيقة والعادة: I study every day. القاعدة المهمة: مع he / she / it بنضيف s للفعل: he plays, she likes, it works. مع I / you / we / they الفعل بيفضل زي ما هو. وفي النفي والسؤال بنستخدم do / does: I don\'t play — He doesn\'t play — Do you play?',
  table:{head:['الفاعل','الفعل','مثال'],rows:[['I / you / we / they','فعل عادي','They play football.'],['he / she / it','فعل + s','She plays football.'],['نفي','don\'t / doesn\'t + فعل','He doesn\'t play.']]},
- ex:[{en:'I go to school every morning.',ar:'أنا بروح المدرسة كل صباح.'},{en:'She studies English at night.',ar:'هي بتدرس إنجليزي بالليل.'},{en:'He doesn\'t like coffee.',ar:'هو مش بيحب القهوة.'}],
+ ex:[{en:'I go to school every morning.',ar:'أنا بروح المدرسة كل صباح.'},{en:'She studies English at night.',ar:'هي بتدرس إنجليزي بالليل.'},{en:'He doesn\'t like coffee.',ar:'هو مش بيحب القهوة.'},{en:"He goes to school by bus.",ar:"\u0647\u0648 \u0628\u064a\u0631\u0648\u062d \u0627\u0644\u0645\u062f\u0631\u0633\u0629 \u0628\u0627\u0644\u0623\u062a\u0648\u0628\u064a\u0633."},{en:"They don't watch TV in the morning.",ar:"\u0647\u0645 \u0645\u0634 \u0628\u064a\u062a\u0641\u0631\u062c\u0648\u0627 \u0639\u0644\u0649 \u0627\u0644\u062a\u0644\u0641\u0632\u064a\u0648\u0646 \u0627\u0644\u0635\u0628\u062d."}],
  quiz:[
   {q:'اختار الصح: My father ___ in a hospital.',opts:['work','works','working'],a:1,why:['غلط: father = he، فلازم s.','صح: works — he works.','غلط: working بتيجي مع am / is / are (مضارع مستمر).']},
   {q:'إزاي ننفي: She likes tea؟',opts:['She doesn\'t like tea.','She don\'t like tea.','She not likes tea.'],a:0,why:['صح: doesn\'t + الفعل الأصلي من غير s.','غلط: مع she بنقول doesn\'t مش don\'t.','غلط: النفي محتاج doesn\'t.']},
@@ -878,9 +886,9 @@ const GRAM=[
 {
  id:'g6', title:'المضارع المستمر', sub:'am / is / are + فعل + ing — للحاجة اللي بتحصل دلوقتي.',
  goal:'تفرّق بين المضارع البسيط والمستمر، وتكتب is / are + ing صح.',
- why:'المستمر للحاجة اللي بتحصل في اللحظة دي أو حوليها: I am studying now. التركيب: am / is / are + فعل + ing. البسيط للعادة، والمستمر للحظة. كلمات بتدلك على المستمر: now, right now, at the moment, look! وزيادة: الفعل اللي آخره e بنشيله (write → writing)، والفعل القصير بنضاعف الحرف (run → running).',
+ whyEn:"Use the present continuous for something happening now: am/is/are + verb-ing. The simple present is for habits; the continuous is for the moment. Verbs ending in e drop it (write - writing); short verbs double the last letter (run - running).",why:'المستمر للحاجة اللي بتحصل في اللحظة دي أو حوليها: I am studying now. التركيب: am / is / are + فعل + ing. البسيط للعادة، والمستمر للحظة. كلمات بتدلك على المستمر: now, right now, at the moment, look! وزيادة: الفعل اللي آخره e بنشيله (write → writing)، والفعل القصير بنضاعف الحرف (run → running).',
  table:{head:['الفاعل','التركيب','مثال'],rows:[['I','am + ing','I am studying.'],['he / she / it','is + ing','She is running.'],['you / we / they','are + ing','They are playing.']]},
- ex:[{en:'I am writing a sentence now.',ar:'أنا بكتب جملة دلوقتي.'},{en:'Look! It is raining.',ar:'بص! الدنيا بتمطر.'},{en:'They are not listening.',ar:'هم مش بيسمعوا.'}],
+ ex:[{en:'I am writing a sentence now.',ar:'أنا بكتب جملة دلوقتي.'},{en:'Look! It is raining.',ar:'بص! الدنيا بتمطر.'},{en:'They are not listening.',ar:'هم مش بيسمعوا.'},{en:"She is writing an email now.",ar:"\u0647\u064a \u0628\u062a\u0643\u062a\u0628 \u0625\u064a\u0645\u064a\u0644 \u062f\u0644\u0648\u0642\u062a\u064a."},{en:"We are not sleeping.",ar:"\u0625\u062d\u0646\u0627 \u0645\u0634 \u0628\u0646\u0627\u0645."}],
  quiz:[
   {q:'اختار الصح: Look! The baby ___ .',opts:['cries','is crying','cry'],a:1,why:['غلط: cries عادة مش لحظة.','صح: Look! معناها دلوقتي، فبنستخدم is crying.','غلط: cry مش معاها is.']},
   {q:'إيه الغلط في: She are studying now؟',opts:['are لازم تبقى is','studying لازم تبقى study','مفيش غلط'],a:0,why:['صح: she → is.','غلط: بعد is بنستخدم ing.','غلط: فيه غلط في are.']},
@@ -896,9 +904,9 @@ const GRAM=[
 {
  id:'g7', title:'الماضي البسيط', sub:'الفعل + ed، والأفعال الشاذة، و did في النفي والسؤال.',
  goal:'تحكي عن حاجة خلصت: فعل + ed أو فعل شاذ، و did في النفي والسؤال.',
- why:'الماضي البسيط لحاجة حصلت وخلصت: yesterday, last week, two days ago. الأفعال العادية بتاخد ed: play → played, watch → watched. الأفعال الشاذة بتتغير: go → went, eat → ate, see → saw, take → took, make → made, buy → bought, come → came. في النفي والسؤال بنستخدم did والفعل يرجع لأصله: I didn\'t go — Did you go?',
+ whyEn:"Use the past simple for a finished action at a past time. Regular verbs add ed (played, watched); irregular verbs change (go - went, see - saw, buy - bought). After didn't and did, use the base verb: I didn't go, did you go?",why:'الماضي البسيط لحاجة حصلت وخلصت: yesterday, last week, two days ago. الأفعال العادية بتاخد ed: play → played, watch → watched. الأفعال الشاذة بتتغير: go → went, eat → ate, see → saw, take → took, make → made, buy → bought, come → came. في النفي والسؤال بنستخدم did والفعل يرجع لأصله: I didn\'t go — Did you go?',
  table:{head:['النوع','مثال'],rows:[['عادي + ed','play → played'],['e في الآخر + d','like → liked'],['شاذ','go → went, see → saw'],['نفي / سؤال','didn\'t go / Did you go?']]},
- ex:[{en:'I visited my grandmother yesterday.',ar:'زرت جدتي أمس.'},{en:'She went to the market last Friday.',ar:'هي راحت السوق الجمعة اللي فاتت.'},{en:'We didn\'t watch the match.',ar:'إحنا ما شفناش الماتش.'}],
+ ex:[{en:'I visited my grandmother yesterday.',ar:'زرت جدتي أمس.'},{en:'She went to the market last Friday.',ar:'هي راحت السوق الجمعة اللي فاتت.'},{en:'We didn\'t watch the match.',ar:'إحنا ما شفناش الماتش.'},{en:"We played football yesterday.",ar:"\u0644\u0639\u0628\u0646\u0627 \u0643\u0648\u0631\u0629 \u0623\u0645\u0633."},{en:"She didn't come to school.",ar:"\u0647\u064a \u0645\u062c\u062a\u0634 \u0627\u0644\u0645\u062f\u0631\u0633\u0629."}],
  quiz:[
   {q:'ماضي go؟',opts:['goed','went','gone'],a:1,why:['غلط: go فعل شاذ مش +ed.','صح: go → went.','غلط: gone بتتبعت مع have / has (present perfect).']},
   {q:'اختار الصح: Yesterday I ___ my homework.',opts:['do','did','does'],a:1,why:['غلط: do مضارع.','صح: did — ماضي do.','غلط: does مضارع مع he / she / it.']},
@@ -914,9 +922,9 @@ const GRAM=[
 {
  id:'g8', title:'السؤال والنفي', sub:'do / does / did، وترتيب السؤال الصح.',
  goal:'تسأل وتنفي في المضارع والماضي من غير ما تخلط بين do و does و did.',
- why:'النفي: don\'t / doesn\'t / didn\'t + الفعل الأصلي. السؤال: Do / Does / Did + الفاعل + الفعل الأصلي؟ يعني Do you like tea? — Does she like tea? — Did they like the film? لاحظ: الفعل بعد does / did بيرجع لأصله من غير s ومن غير ed. وأسئلة wh- بتبدأ بكلمة السؤال: Where do you live?',
+ whyEn:"Negatives: don't, doesn't, didn't + base verb. Questions: Do, Does, Did + subject + base verb. After does and did the verb loses its s and its ed: Does she live here? Did you go home?",why:'النفي: don\'t / doesn\'t / didn\'t + الفعل الأصلي. السؤال: Do / Does / Did + الفاعل + الفعل الأصلي؟ يعني Do you like tea? — Does she like tea? — Did they like the film? لاحظ: الفعل بعد does / did بيرجع لأصله من غير s ومن غير ed. وأسئلة wh- بتبدأ بكلمة السؤال: Where do you live?',
  table:{head:['الزمن','نفي','سؤال'],rows:[['مضارع (I/you/we/they)','don\'t + فعل','Do you ...?'],['مضارع (he/she/it)','doesn\'t + فعل','Does he ...?'],['ماضي','didn\'t + فعل','Did you ...?']]},
- ex:[{en:'Do you speak English?',ar:'بتتكلم إنجليزي؟'},{en:'She doesn\'t eat meat.',ar:'هي مش بتاكل لحمة.'},{en:'Did you see the match?',ar:'شفت الماتش؟'}],
+ ex:[{en:'Do you speak English?',ar:'بتتكلم إنجليزي؟'},{en:'She doesn\'t eat meat.',ar:'هي مش بتاكل لحمة.'},{en:'Did you see the match?',ar:'شفت الماتش؟'},{en:"Does he work here?",ar:"\u0647\u0648 \u0628\u064a\u0634\u062a\u063a\u0644 \u0647\u0646\u0627\u061f"},{en:"I don't understand this word.",ar:"\u0623\u0646\u0627 \u0645\u0634 \u0641\u0627\u0647\u0645 \u0627\u0644\u0643\u0644\u0645\u0629 \u062f\u064a."}],
  quiz:[
   {q:'اختار الصح: ___ she live in Cairo?',opts:['Do','Does','Is'],a:1,why:['غلط: do مع I / you / we / they.','صح: Does she live in Cairo?','غلط: is بتيجي مع الاسم / الصفة مش الفعل العادي.']},
   {q:'إيه الغلط في: Did you went home؟',opts:['went لازم تبقى go','Did لازم تبقى Do','مفيش غلط'],a:0,why:['صح: بعد did الفعل أصلي: Did you go home?','غلط: Did صح لأن الكلام عن الماضي.','غلط: فيه غلط في went.']},
@@ -933,9 +941,9 @@ const GRAM=[
 {
  id:'g9', title:'حروف الجر: in / on / at', sub:'المكان والزمان بأبسط شكل.',
  goal:'تختار in / on / at صح للمكان والوقت.',
- why:'الزمان: at لساعة محددة (at 7 o\'clock, at night)، on ليوم أو تاريخ (on Monday, on 5 May)، in لشهر أو سنة أو فترة (in June, in 2026, in the morning). المكان: in جوه حاجة (in the room, in Cairo)، on على سطح (on the table, on the wall)، at نقطة محددة (at the door, at school).',
+ whyEn:"Time: at a clock time (at 7 o'clock, at night), on a day or date (on Monday, on 5 May), in a month, year or part of the day (in June, in 2026, in the morning). Place: in an enclosed space, on a surface, at a point.",why:'الزمان: at لساعة محددة (at 7 o\'clock, at night)، on ليوم أو تاريخ (on Monday, on 5 May)، in لشهر أو سنة أو فترة (in June, in 2026, in the morning). المكان: in جوه حاجة (in the room, in Cairo)، on على سطح (on the table, on the wall)، at نقطة محددة (at the door, at school).',
  table:{head:['','الاستخدام','مثال'],rows:[['at','ساعة / نقطة','at 7, at night, at school'],['on','يوم / سطح','on Monday, on the table'],['in','شهر / سنة / جوه','in June, in 2026, in the box']]},
- ex:[{en:'I get up at six o\'clock.',ar:'بصحى الساعة ستة.'},{en:'We have English on Sunday.',ar:'عندنا إنجليزي يوم الحد.'},{en:'She was born in 2010.',ar:'هي اتولدت سنة ٢٠١٠.'}],
+ ex:[{en:'I get up at six o\'clock.',ar:'بصحى الساعة ستة.'},{en:'We have English on Sunday.',ar:'عندنا إنجليزي يوم الحد.'},{en:'She was born in 2010.',ar:'هي اتولدت سنة ٢٠١٠.'},{en:"The keys are on the table.",ar:"\u0627\u0644\u0645\u0641\u0627\u062a\u064a\u062d \u0639\u0644\u0649 \u0627\u0644\u062a\u0631\u0627\u0628\u064a\u0632\u0629."},{en:"We meet at the library.",ar:"\u0628\u0646\u062a\u0642\u0627\u0628\u0644 \u0641\u064a \u0627\u0644\u0645\u0643\u062a\u0628\u0629."}],
  quiz:[
   {q:'اختار الصح: The lesson starts ___ 9 o\'clock.',opts:['in','on','at'],a:2,why:['غلط: in للشهر أو السنة.','غلط: on لليوم.','صح: at مع الساعة.']},
   {q:'اختار الصح: My birthday is ___ May.',opts:['in','on','at'],a:0,why:['صح: in مع الشهر.','غلط: on لليوم المحدد (on 5 May).','غلط: at للساعة.']},
@@ -952,9 +960,9 @@ const GRAM=[
 {
  id:'g10', title:'الصفات والمقارنة', sub:'big / bigger / the biggest، و more / most.',
  goal:'تقارن بين حاجتين وتقول الأكبر فيهم.',
- why:'الصفة بتوصف الاسم: a big room. للمقارنة بين اتنين: صفة قصيرة + er + than (bigger than)، أو more + صفة طويلة (more beautiful than). للأكبر في مجموعة: the + صفة + est، أو the most + صفة طويلة. شواذ مهمة: good → better → the best، bad → worse → the worst.',
+ whyEn:"Short adjectives add er and est (big - bigger - the biggest); longer adjectives take more and the most (more useful, the most useful). Irregular forms: good - better - the best, bad - worse - the worst. Compare with than, never with that.",why:'الصفة بتوصف الاسم: a big room. للمقارنة بين اتنين: صفة قصيرة + er + than (bigger than)، أو more + صفة طويلة (more beautiful than). للأكبر في مجموعة: the + صفة + est، أو the most + صفة طويلة. شواذ مهمة: good → better → the best، bad → worse → the worst.',
  table:{head:['النوع','مقارنة','تفضيل'],rows:[['قصيرة','bigger than','the biggest'],['طويلة','more difficult than','the most difficult'],['شاذة','better / worse','the best / the worst']]},
- ex:[{en:'My room is bigger than yours.',ar:'أوضتي أكبر من أوضتك.'},{en:'English is more useful than I thought.',ar:'الإنجليزي أنفع مما كنت فاكر.'},{en:'This is the best lesson in the book.',ar:'ده أحسن درس في الكتاب.'}],
+ ex:[{en:'My room is bigger than yours.',ar:'أوضتي أكبر من أوضتك.'},{en:'English is more useful than I thought.',ar:'الإنجليزي أنفع مما كنت فاكر.'},{en:'This is the best lesson in the book.',ar:'ده أحسن درس في الكتاب.'},{en:"This exercise is easier than the last one.",ar:"\u0627\u0644\u062a\u0645\u0631\u064a\u0646 \u062f\u0647 \u0623\u0633\u0647\u0644 \u0645\u0646 \u0627\u0644\u0644\u064a \u0641\u0627\u062a."},{en:"She is the best student in the class.",ar:"\u0647\u064a \u0623\u062d\u0633\u0646 \u0637\u0627\u0644\u0628\u0629 \u0641\u064a \u0627\u0644\u0641\u0635\u0644."}],
  quiz:[
   {q:'مقارنة big؟',opts:['more big','bigger','biggest'],a:1,why:['غلط: الصفة القصيرة بتاخد er مش more.','صح: bigger than.','غلط: biggest للتفضيل مش للمقارنة بين اتنين.']},
   {q:'اختار الصح: This book is ___ than that one.',opts:['interesting','more interesting','most interesting'],a:1,why:['غلط: محتاج مقارنة.','صح: صفة طويلة → more interesting than.','غلط: most للتفضيل.']},
@@ -970,9 +978,9 @@ const GRAM=[
 {
  id:'g11', title:'ربط الجمل: and / but / so / because', sub:'تحوّل جملتين قصيرتين لجملة واحدة مفهومة.',
  goal:'تستخدم أدوات الربط الأربعة صح، وكل جزء يبقى جملة كاملة.',
- why:'and للإضافة: I like tea, and I like coffee. but للتناقض: The lesson is long, but it is useful. so للنتيجة: I was tired, so I slept early. because للسبب: I study because I want to pass. القاعدة: كل جزء لازم يبقى جملة كاملة (فاعل + فعل). ولو أداة الربط في النص، بنحط فاصلة قبلها في الجمل الطويلة.',
+ whyEn:"and adds information, but contrasts, so shows a result, because gives a reason. Each side of the connector must be a complete sentence with a subject and a verb.",why:'and للإضافة: I like tea, and I like coffee. but للتناقض: The lesson is long, but it is useful. so للنتيجة: I was tired, so I slept early. because للسبب: I study because I want to pass. القاعدة: كل جزء لازم يبقى جملة كاملة (فاعل + فعل). ولو أداة الربط في النص، بنحط فاصلة قبلها في الجمل الطويلة.',
  table:{head:['الأداة','الوظيفة','مثال'],rows:[['and','إضافة','I read, and I write.'],['but','تناقض','It is hard, but I try.'],['so','نتيجة','I was late, so I ran.'],['because','سبب','I ran because I was late.']]},
- ex:[{en:'I like English, and I practise it every day.',ar:'بحب الإنجليزي، وبتدرب عليه كل يوم.'},{en:'The exam was difficult, but I answered everything.',ar:'الامتحان كان صعب، لكن جاوبت على كل حاجة.'},{en:'I went home early because I was tired.',ar:'رحت البيت بدري لأني كنت تعبان.'}],
+ ex:[{en:'I like English, and I practise it every day.',ar:'بحب الإنجليزي، وبتدرب عليه كل يوم.'},{en:'The exam was difficult, but I answered everything.',ar:'الامتحان كان صعب، لكن جاوبت على كل حاجة.'},{en:'I went home early because I was tired.',ar:'رحت البيت بدري لأني كنت تعبان.'},{en:"I was late, so I missed the bus.",ar:"\u0627\u062a\u0623\u062e\u0631\u062a\u060c \u0641\u0636\u0627\u0639 \u0645\u0646\u064a \u0627\u0644\u0623\u062a\u0648\u0628\u064a\u0633."},{en:"Although it was hot, we walked.",ar:"\u0645\u0639 \u0625\u0646 \u0627\u0644\u062c\u0648 \u0643\u0627\u0646 \u062d\u0631\u060c \u0645\u0634\u064a\u0646\u0627."}],
  quiz:[
   {q:'اختار الأداة الصح: I was hungry, ___ I ate something.',opts:['so','because','although'],a:0,why:['صح: النتيجة بعد السبب → so.','غلط: because بتحط السبب بعدها، وهنا الأكل نتيجة.','غلط: although للتنازل.']},
   {q:'اختار الأداة الصح: I stayed home ___ it was raining.',opts:['so','because','but'],a:1,why:['غلط: so للنتيجة.','صح: because + السبب.','غلط: but للتناقض.']},
@@ -988,9 +996,9 @@ const GRAM=[
 {
  id:'g12', title:'اللي بيوصلك للمنهج: have/has + p.p. والوصف بـ who / which', sub:'آخر درجة قبل قواعد الكتاب: الأزمنة المركبة والجمل الوصفية.',
  goal:'تستخدم have / has + التصريف الثالث، وتوصف اسم بـ who / which / that.',
- why:'حاجتين بيفتحوا لك قواعد منهج تانية بكالوريا: (١) المضارع التام: have / has + التصريف الثالث (I have finished, she has gone) لحاجة حصلت ولسه ليها أثر. (٢) الجملة الوصفية: who للناس، which / that للأشياء: The teacher who teaches us is kind. ولما تختصرها بتبقى participial phrase زي قواعد الوحدة الأولى: The students sitting at the back are quiet.',
+ whyEn:"Two structures open the door to the textbook: the present perfect (have or has + past participle) for a past action with a present result, and relative clauses with who for people and which or that for things, which can be shortened to a participial phrase (the students sitting at the back).",why:'حاجتين بيفتحوا لك قواعد منهج تانية بكالوريا: (١) المضارع التام: have / has + التصريف الثالث (I have finished, she has gone) لحاجة حصلت ولسه ليها أثر. (٢) الجملة الوصفية: who للناس، which / that للأشياء: The teacher who teaches us is kind. ولما تختصرها بتبقى participial phrase زي قواعد الوحدة الأولى: The students sitting at the back are quiet.',
  table:{head:['التركيب','مثال'],rows:[['have / has + p.p.','I have finished. / She has gone.'],['who + فعل','The man who called is my uncle.'],['which / that','The book which I read was useful.'],['اختصار وصفي','The students sitting at the back are quiet.']]},
- ex:[{en:'I have finished my homework.',ar:'خلصت واجبي (وأثره لسه موجود).'},{en:'She has lived here for five years.',ar:'هي ساكنة هنا من خمس سنين.'},{en:'The teacher who explains slowly helps us.',ar:'المدرس اللي بيشرح بهدوء بيساعدنا.'}],
+ ex:[{en:'I have finished my homework.',ar:'خلصت واجبي (وأثره لسه موجود).'},{en:'She has lived here for five years.',ar:'هي ساكنة هنا من خمس سنين.'},{en:'The teacher who explains slowly helps us.',ar:'المدرس اللي بيشرح بهدوء بيساعدنا.'},{en:"They have finished the project.",ar:"\u0647\u0645 \u062e\u0644\u0635\u0648\u0627 \u0627\u0644\u0645\u0634\u0631\u0648\u0639."},{en:"The book which you gave me is interesting.",ar:"\u0627\u0644\u0643\u062a\u0627\u0628 \u0627\u0644\u0644\u064a \u0625\u062f\u062a\u0646\u064a \u0625\u064a\u0627\u0647 \u0645\u0645\u062a\u0639."}],
  quiz:[
   {q:'اختار الصح: She ___ finished her work.',opts:['have','has','is'],a:1,why:['غلط: have مع I / you / we / they.','صح: she → has finished.','غلط: is finished معناها حاجة تانية (مبني للمجهول).']},
   {q:'اختار الصح: The book ___ I read was useful.',opts:['who','which','whose'],a:1,why:['غلط: who للناس.','صح: which للأشياء.','غلط: whose للملكية.']},
@@ -1805,7 +1813,8 @@ const DICT={};
   Object.keys(DICT_EXTRA).forEach(k=>{const kk=k.toLowerCase(); if(!DICT[kk])DICT[kk]=DICT_EXTRA[k];});
 })();
 const IRR={went:'go',gone:'go',saw:'see',seen:'see',ate:'eat',eaten:'eat',took:'take',taken:'take',made:'make',had:'have',got:'get',gotten:'get',came:'come',said:'say',knew:'know',known:'know',thought:'think',gave:'give',given:'give',told:'tell',found:'find',bought:'buy',wrote:'write',written:'write',spoke:'speak',spoken:'speak',ran:'run',began:'begin',begun:'begin',felt:'feel',left:'leave',brought:'bring',built:'build',broke:'break',broken:'break',chose:'choose',chosen:'choose',drove:'drive',driven:'drive',fell:'fall',fallen:'fall',flew:'fly',flown:'fly',forgot:'forget',forgotten:'forget',grew:'grow',grown:'grow',heard:'hear',kept:'keep',led:'lead',lost:'lose',meant:'mean',met:'meet',paid:'pay',sold:'sell',sent:'send',spent:'spend',swam:'swim',threw:'throw',thrown:'throw',understood:'understand',wore:'wear',worn:'wear',won:'win',became:'become',held:'hold',stood:'stand',taught:'teach',lay:'lie',sat:'sit',slept:'sleep',felt2:'feel',was:'be',were:'be',is:'be',are:'be',am:'be',been:'be',has:'have',does:'do',did:'do',doing:'do',having:'have',being:'be',better:'good',best:'good',worse:'bad',worst:'bad'};
-function lookup(w){  let x=String(w||'').toLowerCase().replace(/[\u2019']/g,"'").replace(/^[^a-z]+|[^a-z]+$/g,'');
+function lookup(w){
+  let x=String(w||'').toLowerCase().replace(/[\u2019']/g,"'").replace(/^[^a-z]+|[^a-z]+$/g,'');
   if(!x)return null;
   const tries=[x];
   if(IRR[x])tries.push(IRR[x]);
@@ -1923,6 +1932,14 @@ function go(){
   }
 }
 
+
+/* ---------- شرح ثنائي اللغة: الإنجليزي الأول وبعده العربي ---------- */
+function bi(en,ar){
+  let h='<div class="bi">';
+  if(en)h+='<div class="bi-en"><span class="bilab">EN</span>'+esc(en)+'</div>';
+  if(ar)h+='<div class="bi-ar"><span class="bilab">AR</span>'+esc(ar)+'</div>';
+  h+='</div>';return h;
+}
 /* ---------- الرئيسية ---------- */
 function viewHome(app){
   navActive('home');
@@ -2045,7 +2062,7 @@ function viewRule(app,id){
   const key='g:'+g.id;
   let h=crumb([{t:'قواعد من الصفر',href:'#/grammar'},{t:g.title}]);
   h+='<h1>'+esc(g.title)+'</h1><p class="muted">'+esc(g.sub)+'</p>';
-  h+='<div class="card"><div class="small muted">الهدف</div><p>'+esc(g.goal||'')+'</p><div class="small muted">الشرح</div><p>'+esc(g.why)+'</p></div>';
+  h+='<div class="card"><div class="small muted">الهدف · Goal</div><p>'+esc(g.goal||'')+'</p><div class="small muted">الشرح · Explanation</div>'+bi(g.whyEn||'',g.why)+'</div>';
   if(g.table){
     h+='<div class="card"><h3>الخلاصة في جدول</h3><table><tr>'+g.table.head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr>';
     g.table.rows.forEach(r=>{h+='<tr>'+r.map((c,ci)=>'<td'+(ci===r.length-1?'':' class="w"')+'>'+(ci===r.length-1?wrapEn(c):esc(c))+'</td>').join('')+'</tr>';});
